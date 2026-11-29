@@ -5,11 +5,13 @@ import Header from './components/Header.astro';
 import Footer from './components/Footer.astro';
 import CartDrawer from './components/CartDrawer.astro';
 import { COPY } from './data';
+import { imgSize } from './imgsize';
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
+  imageAlt?: string;
   jsonld?: object[];
   noHeader?: boolean;
   noindex?: boolean;
@@ -29,6 +31,10 @@ const sfx = siteConfig.titleSuffix;
 const fullTitle = !title ? `${sfx}: ${COPY.homeTitle}` : `${title} | ${sfx}`.length <= 60 ? `${title} | ${sfx}` : title;
 const canonical = new URL(Astro.url.pathname, siteConfig.siteUrl).href;
 const ogImage = new URL(image, siteConfig.siteUrl).href;
+// Link previews: crawlers size the first preview from the declared dimensions (read from the file in public/;
+// left out for an image on another host). The alt is the page's own title, or the brand on the home page.
+const ogSize = imgSize(image);
+const ogAlt = Astro.props.imageAlt || title || siteConfig.brandName;
 ---
 <!doctype html>
 <html lang="en">
@@ -48,7 +54,12 @@ const ogImage = new URL(image, siteConfig.siteUrl).href;
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    {ogSize && <meta property="og:image:width" content={String(ogSize.width)} />}
+    {ogSize && <meta property="og:image:height" content={String(ogSize.height)} />}
+    <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
     {siteConfig.fbDomainVerification && (
       <meta name="facebook-domain-verification" content={siteConfig.fbDomainVerification} />
     )}

@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import { towns, resolveTownSlug } from './src/config/towns.mjs';
 import hiddenProducts from './src/v2/hidden.json';
+import { slashLinks } from './src/v2/slash-links.mjs';
 
 // One codebase, many towns. The town for this build comes from PUBLIC_TOWN (set per Vercel project),
 // or from a git branch named `town/<slug>` (so pushing that branch yields a private Vercel preview).
@@ -24,6 +25,7 @@ const v2NotFound = {
   name: 'v2-404',
   hooks: {
     'astro:build:done': async ({ dir }) => {
+      slashLinks(dir);   // internal links in the canonical trailing-slash form (src/v2/slash-links.mjs)
       for (const [slug, rel] of Object.entries(TOWN_ONLY_ASSETS)) {
         if (slug !== townSlug) fs.rmSync(new URL(rel, dir), { recursive: true, force: true });
       }
@@ -45,6 +47,18 @@ const v2NotFound = {
   },
 };
 
+// Sitemap image entries: a page's own share image (og:image), read from the built HTML, for pages that have one of
+// their own (product, place and name pages). Pages that carry the site-wide og.jpg get no entry. No <lastmod>: the
+// build has no true per-page date, and a build date on every URL is what Google and Bing say they disregard.
+const sitemapImage = (item) => {
+  try {
+    const html = fs.readFileSync(new URL(`./dist${new URL(item.url).pathname}index.html`, import.meta.url), 'utf8');
+    const og = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+    if (og && !/\/og\.jpg$/.test(og)) item.img = [{ url: og }];
+  } catch { /* no built page for this URL: plain entry */ }
+  return item;
+};
+
 // https://astro.build/config
 export default defineConfig({
   // v2 towns inline their stylesheet (removes a render-blocking request); the original layout is unchanged.
@@ -52,7 +66,7 @@ export default defineConfig({
   site: town.siteUrl,
   // Old URLs a town's earlier layout published, sent to their v2 pages (src/config/towns.mjs).
   redirects: town.redirects || {},
-  integrations: [tailwind({ applyBaseStyles: false }), sitemap({ filter: (page) => !page.includes('/404') && !hiddenProducts.some((h) => page.endsWith(`/products/${h}/`)) }), v2NotFound],
+  integrations: [tailwind({ applyBaseStyles: false }), sitemap({ filter: (page) => !page.includes('/404') && !hiddenProducts.some((h) => page.endsWith(`/products/${h}/`)), serialize: sitemapImage }), v2NotFound],
   image: {
     // Disable image optimization - serve original PNGs with transparency
     service: {

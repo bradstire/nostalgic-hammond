@@ -2,6 +2,7 @@
 // Hammond home hero: the photo the original site led with (a band on the Cave Tangi floor, its 1938 medallion in front),
 // full-bleed under the headline. A dark scrim keeps the text legible (contrast checked on the rendered page).
 import { FREE_SHIP, SHIP_MAKE } from '../../data';
+import HeroPicks from '../../components/HeroPicks.astro';
 import './hammond.css';
 const check = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const WIDE = '/images/hm/hero/rocks-wide';
@@ -31,6 +32,7 @@ const TALL = '/images/hm/hero/rocks-tall';
   </div>
 </section>
 <div class="hb-wrap">
+  <HeroPicks />
   <ul class="hb-trust hm-trust">
     <li><Fragment set:html={check} />Free US shipping on ${FREE_SHIP}+</li>
     <li><Fragment set:html={check} />Made to order, ships in {SHIP_MAKE} days</li>

@@ -17,10 +17,12 @@ const altCut = !p.detail && alt2 ? isCut(alt2.url) : false;
 const typeLabel = p.type === 'Framed print' ? 'Print' : p.type;
 const swatches = p.family.length > 1 ? p.family.map((f) => ({ name: f.label, hex: f.hex })) : p.colors;
 const swLabel = swatches.length > 1 ? `${swatches.length} colors: ${swatches.map((c) => c.name).join(', ')}` : '';
+// No variant in stock at build time (Printful's sync): say so on the card; v2.css shows such cards last in a grid.
+const soldOut = !p.available;
 ---
-<a class="hb-card" href={`/products/${p.handle}`}>
+<a class="hb-card" href={`/products/${p.handle}`} data-soldout={soldOut ? 'true' : undefined}>
   <div class={`hb-card__media${altCut ? ' hb-card__media--swap' : ''}`}>
-    {badge && <span class="hb-badge">{badge}</span>}
+    {soldOut ? <span class="hb-badge">Sold out</span> : badge && <span class="hb-badge">{badge}</span>}
     {detailFirst ? (
       <Fragment>
         <img src={`${p.detail}-540.webp`} srcset={`${p.detail}-360.webp 360w, ${p.detail}-540.webp 540w, ${p.detail}-800.webp 800w`} sizes={sizes}

@@ -16,8 +16,11 @@ const placeCta = (slug: string) => {
 const jsonld = [{
   '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: siteConfig.siteUrl + '/' },
-    { '@type': 'ListItem', position: 2, name: 'Places', item: `${siteConfig.siteUrl}/places` },
+    { '@type': 'ListItem', position: 2, name: 'Places', item: `${siteConfig.siteUrl}/places/` },
   ],
+}, {
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Shop by place', url: `${siteConfig.siteUrl}/places/`,
+  mainEntity: { '@type': 'ItemList', numberOfItems: PLACES.length + NAMES.length, itemListElement: [...PLACES, ...NAMES].map((pl, i) => ({ '@type': 'ListItem', position: i + 1, url: `${siteConfig.siteUrl}/places/${pl.slug}/`, name: pl.name })) },
 }];
 ---
 <V2Layout title="Shop by place" description={COPY.placesDesc} jsonld={jsonld}>

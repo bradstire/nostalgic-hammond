@@ -49,20 +49,24 @@ const PLACES: Place[] = [
     name: 'Strawberry Stadium',
     short: 'Strawberry Stadium',
     era: '1937',
-    line: 'Built by the WPA and named for the strawberry farmers.',
+    line: 'Built by the WPA in 16 weeks and named to honor local farmers.',
     story: [
-      // [repo] product copy
-      'Strawberry Stadium was built in 1937 as a WPA project at Southeastern Louisiana College, and named for the area\'s strawberry farmers.',
+      // [repo] product copy; name wording per the source ("to honor local farmers")
+      'Strawberry Stadium was built in 1937 as a WPA project at Southeastern Louisiana College, and named to honor local farmers.',
+      // Q57: Wikipedia, read 2026-11-28
+      'Ground was broken on May 12, 1937, and construction took just 16 weeks. The stadium opened on September 17, 1937, with a game against Louisiana State University and the governor in the stands.',
+      'Hammond High School played its football there from 1937 to 1995. It is still the home of Southeastern\'s Lions.',
       // [repo] product copy + [art] the card's caption
       'Our framed print is a 1940 linen postcard of the stadium, published by Curt Teich & Co.',
     ],
     facts: [
       { k: 'Built', v: '1937, a WPA project' },
+      { k: 'Opened', v: 'September 17, 1937' },
       { k: 'Postcard', v: '1940, Curt Teich & Co.' },
     ],
     sources: [
       { label: 'Linen postcard, "Strawberry Stadium, Southeastern Louisiana College, Hammond, La.", Curt Teich & Co., 1940' },
-      { label: 'Wikipedia: Strawberry Stadium (built in 1937 under the WPA; named to honor local farmers)', url: 'https://en.wikipedia.org/wiki/Strawberry_Stadium' },
+      { label: 'Wikipedia: Strawberry Stadium (built in 1937 under the WPA; opening game; named to honor local farmers)', url: 'https://en.wikipedia.org/wiki/Strawberry_Stadium' },
     ],
     prefixes: ['strawberry-stadium'],
     tile: 'strawberry-stadium', tone: '#d9cfb8', ink: '#1e1a16',
@@ -191,6 +195,7 @@ const PLACES: Place[] = [
       // [brief] + [art] the drive-in's own ad
       'Rush\'s Drive-In stood at 1722 W. Thomas St. in Hammond. Its own ad called it “Louisiana\'s Finest Drive In.”',
       'Our tee restores that ad, photo and all.',
+      'The ad is nearly all we have. We have found no written history of the drive-in. If you remember it, we\'d love to hear from you.',
     ],
     facts: [{ k: 'Address', v: '1722 W. Thomas St.' }],
     sources: [{ label: 'Rush\'s Drive-In advertisement, “Louisiana\'s Finest Drive In” (clipping shared by locals)' }],
@@ -209,6 +214,7 @@ const PLACES: Place[] = [
       'The Magnolia Inn was a motel and 24-hour restaurant at 1111 W. Thomas St. in Hammond in the 1970s.',
       // [brief] wave 2 art: the sign from a 1970s postcard
       'Our tee redraws its roadside sign from a 1970s postcard.',
+      'The postcard is our only source. We have found no written history of the inn. If you ate there or stayed there, we\'d love to hear from you.',
     ],
     facts: [
       { k: 'Address', v: '1111 W. Thomas St.' },
@@ -308,7 +314,7 @@ const START_HERE = [
 // Site copy where the store description needs more (frame and garment details from the Printful product).
 const DESC_OVERRIDE: Record<string, string> = {
   'greetings-from-hammond': 'A large-letter linen postcard from 1946, published by Curt Teich & Co. The back of the card calls Hammond "the strawberry capital of the world." • Printed on thick enhanced-matte paper • Black wood frame • 8×10, 11×14 or 16×20 in',
-  'strawberry-stadium-framed-poster-12-16': 'A 1940 linen postcard of Strawberry Stadium at Southeastern Louisiana College, published by Curt Teich & Co. The stadium was built in 1937 as a WPA project and named for the area\'s strawberry farmers. • Printed on thick enhanced-matte paper • Black wood frame, 12×16 in',
+  'strawberry-stadium-framed-poster-12-16': 'A 1940 linen postcard of Strawberry Stadium at Southeastern Louisiana College, published by Curt Teich & Co. The stadium was built in 1937 as a WPA project and named to honor local farmers. • Printed on thick enhanced-matte paper • Black wood frame, 12×16 in',
   'cave-tangi-tee-black': 'Drink. Dine. Dance. The Cave Tangi opened in October 1938 on Highway 51, just north of Ponchatoula on the road to Hammond. People still talk about it. • Cotton Heritage MC1082 premium tee • 100% combed ring-spun cotton, 5.5 oz',
   'cave-tangi-tee-white': 'Drink. Dine. Dance. The Cave Tangi opened in October 1938 on Highway 51, just north of Ponchatoula on the road to Hammond. People still talk about it. • Cotton Heritage MC1082 premium tee • 100% combed ring-spun cotton, 5.5 oz',
   'cave-tangi-tee-cream': 'Drink. Dine. Dance. The Cave Tangi opened in October 1938 on Highway 51, just north of Ponchatoula on the road to Hammond. People still talk about it. • Cotton Heritage MC1082 premium tee • 100% combed ring-spun cotton, 5.5 oz',

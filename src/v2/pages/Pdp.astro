@@ -1,7 +1,7 @@
 ---
 import V2Layout from '../V2Layout.astro';
 import ProductCard from '../components/ProductCard.astro';
-import { getCatalog, cdn, srcset, money, storyOf, specsOf, shareImg, localFor, isCut, type V2Product, type V2Image } from '../catalog';
+import { getCatalog, cdn, srcset, money, storyOf, specsOf, shareImg, hasShare, localFor, isCut, type V2Product, type V2Image } from '../catalog';
 import { FREE_SHIP, HOLIDAY_CUTOFF, SIZE_CHART, SOCK_CHART, FRAME_SIZE, MEMBER_LABEL, SHIP_MAKE, SHIP_TRANSIT, NOTE_BY_PREFIX, HIDDEN_FROM_GRID, PAIRS, blankFor, START_HERE, MATE_FALLBACK, nameFor } from '../data';
 import { clip } from '../clip';
 import { siteConfig } from '../../config/site.config';
@@ -46,7 +46,7 @@ const shown = shownFor(multiColor ? defColor : null);
 const first = shown[0] || images[0];
 const imgSrc = (im: { src: string; cdn: boolean }, w: number) => (im.cdn ? cdn(im.src, w) : `${im.src}-${w <= 360 ? 360 : w <= 540 ? 540 : 800}.webp`);
 const imgSet = (im: { src: string; cdn: boolean }) => (im.cdn ? srcset(im.src, [540, 720, 1080, 1440]) : `${im.src}-540.webp 540w, ${im.src}-800.webp 800w`);
-const url = `${siteConfig.siteUrl}/products/${p.handle}`;
+const url = `${siteConfig.siteUrl}/products/${p.handle}/`;
 const note = Object.entries(NOTE_BY_PREFIX).find(([pre]) => p.handle.startsWith(pre))?.[1] || p.place?.note;
 // "Pairs well with": a hat for a tee (or a tee for a hat), from the same place when possible. Together they clear free shipping.
 const pairDef = PAIRS.find((pr) => pr.items.some((it) => famHandles.has(it.h)));
@@ -90,7 +90,7 @@ const jsonld = [
   {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: siteConfig.siteUrl + '/' },
-      ...(p.place ? [{ '@type': 'ListItem', position: 2, name: p.place.short, item: `${siteConfig.siteUrl}/places/${p.place.slug}` }] : []),
+      ...(p.place ? [{ '@type': 'ListItem', position: 2, name: p.place.short, item: `${siteConfig.siteUrl}/places/${p.place.slug}/` }] : []),
       { '@type': 'ListItem', position: p.place ? 3 : 2, name: p.title, item: url },
     ],
   },
@@ -103,9 +103,10 @@ const ownLabel = ownOpts.map((f) => f.label.replace(/\s+tee$/i, '')).filter((l) 
 const seoTitle = p.family.some((f) => f.handle !== p.handle) && ownLabel && ownOpts.length <= 2 ? `${p.baseTitle}, ${ownLabel}` : p.baseTitle;
 (jsonld[0] as any).name = seoTitle;
 const desc = clip(story[0] || `${p.baseTitle} from ${siteConfig.brandName}.`);
-// Share images are opaque JPGs (transparent images render on black in some apps). Without a local -og.jpg copy
-// (towns that read Shopify's CDN directly), use the first opaque Shopify image instead, e.g. the lifestyle photo.
-const ogSrc = p.images.find((i) => localFor(i.url)) || p.images.find((i) => !isCut(i.url)) || p.images[0];
+// Share images are opaque JPGs (transparent images render on black in some apps): the first image with a local
+// -og.jpg copy or a share copy of the front mockup (scripts/share_images.py); failing both, the first opaque
+// Shopify image, e.g. the lifestyle photo.
+const ogSrc = p.images.find((i) => localFor(i.url) || hasShare(i.url)) || p.images.find((i) => !isCut(i.url)) || p.images[0];
 const ogImg = ogSrc ? shareImg(ogSrc.url) : undefined;
 // Towns without a Klaviyo list have no signup form, so no 15% offer either (Footer/Home use the same test).
 const HAS_SIGNUP = !!import.meta.env.PUBLIC_KLAVIYO_LIST;

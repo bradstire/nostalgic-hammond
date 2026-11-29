@@ -2,6 +2,7 @@
 // SFV home hero: the c.1908 Lankershim & Van Nuys Ranchos advertising postcard (CSUN SFVH 2320, "Public domain."),
 // full-bleed under the headline, the same treatment as Hammond's photo hero. The card is also a framed print.
 import { FREE_SHIP, SHIP_MAKE } from '../../data';
+import HeroPicks from '../../components/HeroPicks.astro';
 import './sfv.css';
 const check = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const WIDE = '/images/sfv/hero/ranchos-wide';
@@ -31,6 +32,7 @@ const TALL = '/images/sfv/hero/ranchos-tall';
   </div>
 </section>
 <div class="hb-wrap">
+  <HeroPicks />
   <ul class="hb-trust hm-trust">
     <li><Fragment set:html={check} />Free US shipping on ${FREE_SHIP}+</li>
     <li><Fragment set:html={check} />Made to order, ships in {SHIP_MAKE} days</li>

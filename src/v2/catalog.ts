@@ -1,6 +1,7 @@
 // v2 catalog: one Storefront API call at build time, enriched with place, type and colours.
 import { siteConfig, townSlug } from '../config/site.config';
 import { PLACES, HELD_PREFIXES, TYPE_LABEL, COLOR_HEX, SINGLE_COLOR, FAMILIES, MEMBER_LABEL, TITLE_OVERRIDE, HIDDEN_FROM_GRID, DESC_OVERRIDE, TOWN, FALLBACK_PLACE, TYPE_OVERRIDE, PRODUCT_IMAGES, OPAQUE_IMAGES, type Place } from './data';
+import shareImages from './share-images.json';
 
 export type V2Variant = { id: string; numericId: string; title: string; available: boolean; price: number; options: Record<string, string>; image?: string };
 // cut: a transparent cut-out (gets the .hb-cut drop-shadow); false for opaque photos (Printful's lifestyle view).
@@ -157,7 +158,10 @@ export function srcset(url: string, widths = [360, 540, 720, 1080]): string {
 export const absImg = (url: string) => { const loc = localFor(url); return loc ? `${loc}-1080.webp` : url; };
 // Share/structured-data image: an opaque JPG on the site's tile colour. Shopify now holds transparent PNG mockups,
 // and transparent images render on black or white unpredictably in link previews.
-export const shareImg = (url: string) => { const loc = localFor(url); return loc ? `${loc}-og.jpg` : url + (url.includes('?') ? '&' : '?') + 'width=1200'; };
+// Images with no local cut-out get an opaque copy of the transparent front mockup instead (scripts/share_images.py).
+const SHARE = shareImages as Record<string, string>;
+export const hasShare = (url: string) => !!SHARE[baseName(url)];
+export const shareImg = (url: string) => { const loc = localFor(url); return loc ? `${loc}-og.jpg` : SHARE[baseName(url)] || url + (url.includes('?') ? '&' : '?') + 'width=1200'; };
 export function money(n: number): string {
   return '$' + (Number.isInteger(n) ? n.toFixed(0) : n.toFixed(2));
 }

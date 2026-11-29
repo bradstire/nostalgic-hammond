@@ -1,0 +1,14 @@
+---
+// Text links to a design's other colourways that are sold as their own product (their own URL). Grids show one
+// card per design, so without these a sibling colourway is linked from its lead product page alone.
+import type { V2Product } from '../catalog';
+interface Props { p: V2Product }
+const { p } = Astro.props;
+const sibs = [...new Set(p.family.filter((f) => f.handle !== p.handle).map((f) => f.handle))].map((h) => ({
+  handle: h,
+  label: p.family.filter((f) => f.handle === h).map((f) => f.label.replace(/\s+tee$/i, '')).join(' & '),
+}));
+---
+{sibs.length > 0 && (
+  <p class="hb-also">Also in {sibs.map((s, i) => <Fragment>{i > 0 && ', '}<a href={`/products/${s.handle}`}>{s.label}</a></Fragment>)}</p>
+)}

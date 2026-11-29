@@ -19,7 +19,7 @@
 .hm-hero__cap { position: absolute; right: var(--gutter); bottom: 14px; margin: 0; font-size: 12.5px; color: #f1e7d6; text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
 .hm-trust { justify-content: center; margin: 18px 0 0; }
 @media (max-width: 700px) {
-  .hm-hero { min-height: 600px; align-items: flex-end; }
+  .hm-hero { min-height: 470px; align-items: flex-end; }
   .hm-hero__scrim { background: linear-gradient(180deg, rgba(18, 13, 9, .28) 0%, rgba(18, 13, 9, .52) 24%, rgba(18, 13, 9, .80) 44%, rgba(18, 13, 9, .86) 100%); }
   .hm-hero__in { padding-bottom: 44px; }
   .hm-hero__text { text-align: left; }
@@ -27,7 +27,11 @@
   .hm-hero .hb-hero__ctas { justify-content: flex-start; }
   .hm-hero__cap { left: var(--gutter); right: auto; bottom: 12px; }
   .hm-trust { justify-content: flex-start; }
+  .hm-picks { margin-top: 12px; }
+  .hm-picks a { font-size: 13px; }
+  .hm-picks .hb-picks__p { font-size: 15px; }
 }
+@media (min-width: 701px) { .hm-picks { display: none; } }
 
 .hm-band { background: var(--paper-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .hm-band__in { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }

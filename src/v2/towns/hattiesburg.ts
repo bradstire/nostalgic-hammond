@@ -123,9 +123,18 @@ const PLACES: Place[] = [
     story: [
       'Our Old English H is drawn after the letter on Hattiesburg\'s 1983 basketball jerseys, set in purple and gold.',
       'The Phys. Ed. ringer is our own gym-class design.',
+      'Purple and gold go back at least a century. On Dec. 5, 1924, an undefeated Hattiesburg team beat Louisville 20-14 at Laurel for the state football championship. Businessmen chartered a 12-car train for the 30-mile trip, the school colors that day were purple and gold, and more than 5,000 people watched.',
     ],
-    facts: [{ k: 'Letter after', v: '1983 jerseys' }],
-    sources: [{ label: '1983 Hattiesburg basketball team photograph (letter reference only)' }],
+    facts: [
+      { k: 'Letter after', v: '1983 jerseys' },
+      { k: 'Colors', v: 'Purple and gold' },
+      { k: 'State football title', v: 'Dec. 5, 1924' },
+    ],
+    sources: [
+      { label: '1983 Hattiesburg basketball team photograph (letter reference only)' },
+      { label: 'Rick Cleveland, "A century later, Hattiesburg High plays for a second state title," The Dispatch, Dec. 7, 2024', url: 'https://cdispatch.com/lifestyles/columns-lifestyle/a-century-later-hattiesburg-high-plays-for-a-second-state-title/' },
+      { label: 'Wikipedia: Hattiesburg Public School District (colors and mascot)', url: 'https://en.wikipedia.org/wiki/Hattiesburg_Public_School_District' },
+    ],
     prefixes: ['old-english-h', 'hattiesburg-phys-ed'],
     tile: 'phys-ed', tone: '#f3ecdd', ink: '#1e1a16',
     note: 'Not affiliated with Hattiesburg High School or the Hattiesburg Public School District.',
@@ -139,9 +148,13 @@ const PLACES: Place[] = [
     story: [
       'Our framed prints come from early-1900s postcards in the Cooper Postcard Collection at the Mississippi Department of Archives and History, which states that the collection\'s postcards are in the public domain.',
       'We cleaned up dust and foxing and left the original color and paper alone.',
+      'One card is titled “Main Street, Hattiesburg, Miss.” It shows streetcar tracks, a shop awning and a “Drugs Sodas” sign. The archive dates it only “19xx”.',
+      'The other is “Greetings from Hattiesburg, Miss.” Its small scenes carry the card\'s own captions: Lumber Industry (twice), Cotton Industry, Cement Block Factory and Trucking Industry.',
+      'The archive acquired the collection, about 4,600 cards from 1892 to the 1940s, from Forrest Lamar Cooper in 1991.',
     ],
     facts: [
       { k: 'Collection', v: 'MDAH Cooper Postcard Collection' },
+      { k: 'Cards in the collection', v: 'About 4,600, 1892 to the 1940s' },
       { k: 'Main Street card', v: '1910s (archive date: 19xx)' },
     ],
     sources: [

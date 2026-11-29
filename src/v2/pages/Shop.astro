@@ -1,6 +1,7 @@
 ---
 import V2Layout from '../V2Layout.astro';
 import ProductCard from '../components/ProductCard.astro';
+import Colorways from '../components/Colorways.astro';
 import { getCatalog } from '../catalog';
 import { TYPE_ORDER, TYPE_SLUG, START_HERE, SHOP_ORDER, COPY, livePlaces, storyCount, numWord } from '../data';
 const all = (await getCatalog()).filter((p) => p.lead);
@@ -14,8 +15,8 @@ const sorted = [...all].sort((a, b) => rank(a) - rank(b) || storySort(a, b));
 const types = TYPE_ORDER.filter((t) => all.some((p) => p.type === t));
 import { siteConfig } from '../../config/site.config';
 const jsonld = [{
-  '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Shop all', url: `${siteConfig.siteUrl}/shop`,
-  mainEntity: { '@type': 'ItemList', numberOfItems: sorted.length, itemListElement: sorted.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${siteConfig.siteUrl}/products/${p.handle}`, name: p.baseTitle })) },
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Shop all', url: `${siteConfig.siteUrl}/shop/`,
+  mainEntity: { '@type': 'ItemList', numberOfItems: sorted.length, itemListElement: sorted.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${siteConfig.siteUrl}/products/${p.handle}/`, name: p.baseTitle })) },
 }];
 ---
 <V2Layout title="Shop all" jsonld={jsonld} description={COPY.shopDesc}>
@@ -37,7 +38,7 @@ const jsonld = [{
       <p class="hb-count" data-count-out aria-live="polite">{all.length} designs</p>
       <div class="hb-grid" data-grid>
         {sorted.map((p, i) => (
-          <div data-item data-t={TYPE_SLUG[p.type]} data-p={p.place?.slug || ''}><ProductCard p={p} eager={i < 4} /></div>
+          <div data-item data-t={TYPE_SLUG[p.type]} data-p={p.place?.slug || ''}><ProductCard p={p} eager={i < 4} /><Colorways p={p} /></div>
         ))}
       </div>
       <div class="hb-zero" data-zero hidden>
