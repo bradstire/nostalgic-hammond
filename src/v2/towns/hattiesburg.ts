@@ -49,7 +49,7 @@ const PLACES: Place[] = [
       { label: 'Cloverleaf Mall grand-opening ad, Hattiesburg American, Aug. 27, 1974, p. 25 (Camelot Music in the tenant list)' },
       { label: 'Camelot Music corporate store list, Mar. 15, 1995: store #38, Cloverleaf Mall, 999 Broadway' },
       { label: 'Mississippi Britches newspaper ad, 1987 (clipping)' },
-      { label: 'Mississippi Secretary of State, bicentennial timeline: Cloverleaf Mall opened in 1974', url: 'https://sos.ms.gov/PTV/Bicentennial/inc/html/197.html' },
+      { label: 'Mississippi Secretary of State, bicentennial timeline: Cloverleaf Mall opened in 1974 (the page is no longer online as of Nov. 29, 2026)' },
     ],
     prefixes: ['camelot-music', 'mississippi-britches'],
     tile: 'cloverleaf-mall', tone: '#f6f1e6', ink: '#1e1a16',
@@ -158,7 +158,7 @@ const PLACES: Place[] = [
       { k: 'Main Street card', v: '1910s (archive date: 19xx)' },
     ],
     sources: [
-      { label: 'MDAH Cooper Postcard Collection, PI/1992.0001 (system IDs 90128, 90199)', url: 'https://www.flickr.com/people/mississippi-dept-of-archives-and-history/' },
+      { label: 'MDAH Cooper Postcard Collection, PI/1992.0001 (system IDs 90128, 90199)', url: 'https://da.mdah.ms.gov/series/cooper' },
       { label: 'MDAH record: Main Street, Hattiesburg, Miss. (item 1468)', url: 'https://da.mdah.ms.gov/series/cooper/detail/16985' },
       { label: 'MDAH record: Greetings from Hattiesburg, Miss. (item 1445)', url: 'https://da.mdah.ms.gov/series/cooper/detail/17978' },
       { label: 'MDAH, Cooper Postcard Collection: rights statement', url: 'https://da.mdah.ms.gov/series/cooper/gentech' },

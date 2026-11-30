@@ -482,3 +482,13 @@ body:has(.hb-sticky.is-on) .hb-foot { padding-bottom: 110px; }
 @media (max-width: 900px) and (max-height: 700px) {
   [data-place-hero] picture img { width: 100%; max-height: 240px; object-fit: contain; }
 }
+/* Q84 */
+.hb-drawer__foot .hb-note--short { display: none; margin: 0; }
+@media (max-height: 740px) { .hb-drawer__foot .hb-note.hb-note--short { display: block; } .hb-drawer__foot { padding-top: 10px; gap: 6px; } }
+/* Q78 */
+.hb-foot p a { display: inline-block; padding: 13px 0; margin: -13px 0; }
+.hb-ship { font-size: 15px; }
+/* Q75 */
+.hb-contact__k { font-size: 13px !important; }
+.hb-prose p a:not(.hb-btn), .hb-prose li a:not(.hb-btn) { padding: 12px 0; }
+.hb-prose li > a:first-child { display: inline-block; padding: 9px 0; }
