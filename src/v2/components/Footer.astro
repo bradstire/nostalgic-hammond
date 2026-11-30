@@ -2,6 +2,7 @@
 import { siteConfig } from '../../config/site.config';
 import { COPY, TYPE_ORDER, TYPE_SLUG, typePlural, livePlaces } from '../data';
 import { getCatalog } from '../catalog';
+import { OPERATOR } from '../shared';
 const year = 2026;
 const all = await getCatalog();
 const places = livePlaces(all);
@@ -54,7 +55,7 @@ const HAS_SIGNUP = !!import.meta.env.PUBLIC_KLAVIYO_LIST;
     </div>
     <div class="hb-foot__legal">
       <p style="margin:0" set:html={COPY.footerLegalHtml} />
-      <p style="margin:0">© {year} {siteConfig.brandName} · Secure checkout by Shopify</p>
+      <p style="margin:0">© {year} {siteConfig.brandName} · Operated by {OPERATOR.name}, {OPERATOR.address} · Secure checkout by Shopify</p>
     </div>
   </div>
 </footer>

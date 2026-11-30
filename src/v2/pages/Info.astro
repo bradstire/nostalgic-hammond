@@ -1,5 +1,6 @@
 ---
 import V2Layout from '../V2Layout.astro';
+import { OPERATOR } from '../shared';
 import { FAQ, FREE_SHIP, HOLIDAY_CUTOFF, COPY } from '../data';
 import { siteConfig } from '../../config/site.config';
 // Town-specific /about body (src/v2/towns/<town>/About.astro).
@@ -35,6 +36,8 @@ const jsonld = page === 'faq' ? [{ '@context': 'https://schema.org', '@type': 'F
             <p class="hb-contact__v"><a href={`mailto:${email}`}>{email}</a></p>
             <button class="hb-btn hb-btn--ghost" type="button" data-copy={email}>Copy email address</button>
             <p class="hb-note" role="status" aria-live="polite" data-copy-msg></p>
+            <p class="hb-contact__k" style="margin-top:12px">Mailing address</p>
+            <p style="margin:0">{siteConfig.brandName} is operated by {OPERATOR.name}<br />{OPERATOR.address}</p>
           </div>
           <h2>About an order</h2>
           <p>Include your order number and, if something arrived misprinted or damaged, a photo. We'll send a replacement or refund at no cost. See <a href="/shipping-returns">shipping &amp; returns</a>.</p>

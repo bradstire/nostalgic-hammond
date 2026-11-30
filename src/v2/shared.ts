@@ -1,6 +1,8 @@
 // Storefront v2 constants and types shared by every town. Town content lives in src/v2/towns/<slug>.ts.
 
 export const FREE_SHIP = 60;
+// Business that operates all three shops (and the Shopify checkout). Brad's standing address ruling of 2026-11-09.
+export const OPERATOR = { name: 'Nostalgic Provisions', address: '823 Highland Ave #8, Glendale, CA 91202' };
 // Printful "Holiday order deadlines 2026" (https://www.printful.com/holiday-order-deadlines, read 2026-11-20, Christmas 2026,
 // fulfilled in and shipped to the US, standard shipping): Apparel Dec 09, Home & Living and accessories Dec 10. Deadlines close at
 // end of day Pacific; a mixed order follows its earliest category, so the sites quote Dec 9. Printful calls these estimates and
