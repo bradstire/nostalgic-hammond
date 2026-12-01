@@ -4,6 +4,7 @@ import { siteConfig, town } from '../config/site.config';
 import Header from './components/Header.astro';
 import Footer from './components/Footer.astro';
 import CartDrawer from './components/CartDrawer.astro';
+import Countdown from './components/Countdown.astro';
 import { COPY } from './data';
 import { imgSize } from './imgsize';
 
@@ -111,5 +112,6 @@ const ogAlt = Astro.props.imageAlt || title || siteConfig.brandName;
     </main>
     <Footer />
     <CartDrawer />
+    <Countdown />
   </body>
 </html>
