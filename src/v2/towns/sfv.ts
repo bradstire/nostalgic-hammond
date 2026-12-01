@@ -523,6 +523,55 @@ const NAMES: Place[] = [
     tile: 'mikes-pizza', tileTall: true, tone: '#f6f1e6', ink: '#1e1a16',
     note: 'Not affiliated with any current business using the Mike\'s Pizza name.',
   },
+  {
+    slug: 'jolly-roger',
+    name: 'The Jolly Roger',
+    short: 'The Jolly Roger',
+    era: '1970s menu',
+    line: 'The pirate-ship restaurant with two Valley dining rooms.',
+    story: [
+      'The Jolly Roger was a pirate-theme restaurant with two locations in the Valley, in Sherman Oaks and Canoga Park.',
+      'The Valley Relics Museum, which holds one of its menus from the 1970s, says the chain began in the 1960s, probably in Orange County, and had locations in Los Angeles, Orange County, Bakersfield and Hawaii. The museum adds that it is not known whether this is the same company as the Jolly Roger chain that exists today.',
+      'We have found no street address and no opening or closing date for either Valley restaurant. If you ate at one, tell us where it stood.',
+      'Our tee is traced from the ship on that menu and its hand-cut lettering. The line SHERMAN OAKS · CANOGA PARK under it is ours, set in type.',
+    ],
+    facts: [
+      { k: 'Valley locations', v: 'Sherman Oaks, Canoga Park' },
+      { k: 'Menu dated', v: '1970s' },
+    ],
+    sources: [
+      { label: 'Valley Relics Museum: Menu from The Jolly Roger, Canoga Park and Sherman Oaks, CA (Gorsky Menu Collection, VR/GM/78)', url: 'https://valleyrelicsmuseum.org/archives/items/show/566' },
+    ],
+    prefixes: ['the-jolly-roger'],
+    parent: 'coffee-shops',
+    tile: 'jolly-roger', tileTall: true, tone: '#f6f1e6', ink: '#262220',
+    note: 'Not affiliated with any current business using the Jolly Roger name.',
+  },
+  {
+    slug: 'rustys-hacienda',
+    name: 'Rusty\'s Hacienda',
+    short: 'Rusty\'s Hacienda',
+    era: 'c. 1965 menu',
+    line: 'Mexican food and a cocktail lounge on Lankershim.',
+    story: [
+      'The written record of Rusty\'s Hacienda is thin. The Los Angeles Public Library\'s Menu Collection holds one Rusty\'s Hacienda menu, dated about 1965.',
+      'Everything else we know is printed on the restaurant\'s own advertising: Family Restaurants, Mexican food, a cocktail lounge, banquets, food to go and entertainment, at the No. Hollywood Hacienda, 6439 Lankershim Blvd., near Victory.',
+      'We have found no opening date, no closing date and no owner\'s name. If you remember Rusty\'s, tell us.',
+      'Our tee is traced from that ad as it was printed: the hand-lettered name, the sombrero and the ad\'s own type.',
+    ],
+    facts: [
+      { k: 'On the ad', v: '6439 Lankershim Blvd., near Victory' },
+      { k: 'Library menu', v: 'c. 1965' },
+    ],
+    sources: [
+      { label: 'Los Angeles Public Library, Menu Collection: Rusty\'s Hacienda, circa 1965 (MENU-002225)', url: 'https://tessa2.lapl.org/digital/collection/menus/id/3082' },
+      { label: 'Rusty\'s Hacienda advertisement (the address and the list of what it offered)' },
+    ],
+    prefixes: ['rustys-hacienda'],
+    parent: 'coffee-shops',
+    tile: 'rustys-hacienda', tone: '#f6f1e6', ink: '#8b0000',
+    note: 'Not affiliated with any current business using the Rusty\'s name.',
+  },
 ];
 
 
