@@ -630,6 +630,60 @@ const NAMES: Place[] = [
     tile: 'fm-station', tone: '#101010', ink: '#f4ecdd',
     note: 'Not affiliated with any current business using the FM Station name.',
   },
+  {
+    slug: 'webers-place',
+    name: 'Weber\'s Place',
+    short: 'Weber\'s Place',
+    era: 'Closed 2013',
+    line: 'The Reseda bar on Vanowen.',
+    story: [
+      'Weber\'s Place was a bar at 19312 Vanowen St. in Reseda.',
+      'We have found no record of when a bar called Weber\'s first opened there. Its last owner dates his time there from 2007.',
+      'In 2012 it was the subject of an episode of the television show Bar Rescue, which aired that September, and was renamed Weber\'s Rum Bar and Grill.',
+      'It closed in July 2013. If you drank at Weber\'s before then, tell us when you remember it from.',
+      'Our tee is traced from the bar\'s sign: the swash W, the rest of the name and the PLACE box are the sign\'s own; the address line under it is ours, set in type.',
+    ],
+    facts: [
+      { k: 'Address', v: '19312 Vanowen St., Reseda' },
+      { k: 'Closed', v: 'July 2013' },
+    ],
+    sources: [
+      { label: 'Reality TV Updates: Weber\'s Rum Bar and Grill (Bar Rescue, Season 2)', url: 'https://realitytvupdates.com/bar-rescue/webers-rum-bar-and-grill/' },
+    ],
+    prefixes: ['webers-place'],
+    parent: 'after-dark',
+    tile: 'webers-place', tone: '#2b2a26', ink: '#f4ecdd',
+    note: 'Not affiliated with any current business using the Weber\'s name.',
+  },
+  {
+    slug: 'moby-disc',
+    name: 'Moby Disc',
+    short: 'Moby Disc',
+    era: 'Closed early 2000s',
+    line: 'Imports and used records, and a whale of a store.',
+    story: [
+      'Moby Disc was a small chain of record stores, known, in the LA Weekly\'s words, for odd and often-affordable offerings in imports and used records. One of its branches was in Canoga Park.',
+      'Bob Say, who managed the chain, says it was sold to Djangos.com in 2000. The LA Weekly wrote that it went under soon after it was sold.',
+      'The Daily Bruin reported in February 2002 that the Moby Disc in UCLA\'s Ackerman Union, open since September 2000, had closed.',
+      'Say and Tom Gracyk had worked together at Moby Disc since the early 1980s. In 2003 they opened Freakbeat Records on Ventura Boulevard in Sherman Oaks.',
+      'We have found no founding date and no full list of its stores. If you shopped at one, tell us where it stood.',
+      'Our tee is traced from a Moby Disc record sleeve: the whale, the lettering and "A Whale of a Store!" are the sleeve\'s own; the line under it is ours, set in type.',
+    ],
+    facts: [
+      { k: 'Valley branch', v: 'Canoga Park' },
+      { k: 'Sold', v: '2000' },
+    ],
+    sources: [
+      { label: 'LA Weekly, "Bob Say" (May 9, 2007)', url: 'https://www.laweekly.com/bob-say/' },
+      { label: 'Los Angeles Business Journal, "Slipped Discs" (Jan. 15, 2006)', url: 'https://labusinessjournal.com/news/slipped-discs/' },
+      { label: 'Daily Bruin, "Moby Disc runs out on lease, cites an inability to meet campus needs" (Feb. 11, 2002)', url: 'https://dailybruin.com/2002/02/11/moby-disc-runs-out-on-lease-ci' },
+      { label: 'Patch, "Freakbeat Thrives Through Loyalty, Unconventionality" (Aug. 15, 2012)', url: 'https://patch.com/california/shermanoaks/freakbeat' },
+    ],
+    prefixes: ['moby-disc'],
+    parent: 'records-books',
+    tile: 'moby-disc', tileTall: true, tone: '#d6ebf5', ink: '#003366',
+    note: 'Not affiliated with any current business using the Moby Disc name.',
+  },
 ];
 
 
