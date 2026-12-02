@@ -174,7 +174,7 @@ const PLACES: Place[] = [
     line: 'FM Station, Sasch, Weber\'s, the Sugar Shack and the Pass Club.',
     story: [
       'FM Station, at Victory and Lankershim in North Hollywood, was the Valley\'s hard-rock room until it closed in 1997; it is credited with helping launch Poison and Warrant. Weber\'s Place on Vanowen in Reseda was a dive bar with live music. Sasch, on Ventura in Studio City, billed itself as "L.A.\'s most sophisticated nightclub."',
-      'For the under-21 crowd there was the Sugar Shack, 12458 Magnolia at Whitsett, "L.A.\'s most popular teenage night club" in the 1970s: dancing, games, snacks and a light show. Up in the Santa Susana Pass, just over the county line, the Pass Club dealt cards under four suit panels.',
+      'For the under-21 crowd there was the Sugar Shack, 12458 Magnolia, "L.A.\'s most popular teenage night club" in the 1970s: dancing, games, snacks and a light show. Up in the Santa Susana Pass, just over the county line, the Pass Club dealt cards under four suit panels.',
       'The signs, matchbook and coupon art are traced from the originals; only lines too small to trace are re-set.',
     ],
     facts: [
@@ -185,6 +185,8 @@ const PLACES: Place[] = [
     sources: [
       { label: 'WeHo Online, "Filthy McNasty, icon of the old Sunset Strip, has died" (2016): FM Station', url: 'https://wehoonline.com/2016/04/23/filthy-mcnasty-icon-of-the-old-sunset-strip-has-died/' },
       { label: 'LA Observed, "Filthy McNasty, LA club owner of lore" (April 21, 2016): FM Station at Victory and Lankershim', url: 'https://laobserved.com/archive/2016/04/filthy_mcnasty_la_club_ow.php' },
+      { label: 'Mary Mallory, "Hollywood Heights – Studio City Nightlife," L.A. Daily Mirror (June 14, 2021): Sasch at 11345 Ventura Blvd.', url: 'https://ladailymirror.com/2021/06/14/mary-mallory-hollywood-heights-studio-city-nightlife-3/' },
+      { label: 'Queer Maps: The Sugar Shack, 12458 Magnolia, 1975 to 1978', url: 'https://queermaps.org/place/sugarshack' },
       { label: 'Valley Relics Museum (Facebook): posts on FM Station, Weber\'s Place, Sasch, the Sugar Shack and the Pass Club' },
     ],
     prefixes: ['fm-station', 'webers-place', 'sasch', 'the-sugar-shack', 'the-pass-club'],
@@ -683,6 +685,58 @@ const NAMES: Place[] = [
     parent: 'records-books',
     tile: 'moby-disc', tileTall: true, tone: '#d6ebf5', ink: '#003366',
     note: 'Not affiliated with any current business using the Moby Disc name.',
+  },  {
+    slug: 'sasch',
+    name: 'Sasch',
+    short: 'Sasch',
+    era: '1980s',
+    line: 'L.A.\'s most sophisticated nightclub, on Ventura in Studio City.',
+    story: [
+      'Sasch was a nightclub at 11345 Ventura Blvd. in Studio City.',
+      'The building had been a nightclub since at least the 1940s, Mary Mallory writes: Grace Hayes Lodge, then Larry Potter\'s Supper Club in the 1950s, Bob Eubanks\'s Cinnamon Cinder, where the Beatles gave a press conference on Aug. 23, 1964, the Magic Mushroom, Dick Clark\'s country club the V.I.S. Club from March 1969, and a rock club called Point After.',
+      'By the 1980s it was called Sasch and played rock \'n\' roll and rock videos. A listing she reproduces, for Feb. 22, 1987, has Curves, Rhythm Tramps and Talkin With Roscoe on the bill.',
+      'Sometime after 2000 it became Platinum Live, which closed the year before her article of June 2021.',
+      'Everything here comes from that one article; we have found no record of when the Sasch name began or ended. If you went, tell us the year.',
+      'Our tee is traced from a Sasch matchbook: the script name is the matchbook\'s hand lettering; the tagline and the address under it are set in type, as printed, because they were too small to trace.',
+    ],
+    facts: [
+      { k: 'Address', v: '11345 Ventura Blvd., Studio City' },
+      { k: 'Name in use', v: '1980s' },
+    ],
+    sources: [
+      { label: 'Mary Mallory, "Hollywood Heights – Studio City Nightlife," L.A. Daily Mirror (June 14, 2021)', url: 'https://ladailymirror.com/2021/06/14/mary-mallory-hollywood-heights-studio-city-nightlife-3/' },
+    ],
+    prefixes: ['sasch'],
+    parent: 'after-dark',
+    tile: 'sasch', tone: '#101010', ink: '#f4ecdd',
+    note: 'Not affiliated with any current business using the Sasch name.',
+  },
+  {
+    slug: 'sugar-shack',
+    name: 'The Sugar Shack',
+    short: 'The Sugar Shack',
+    era: '1975–1978',
+    line: 'The teenage night club on Magnolia.',
+    story: [
+      'The Sugar Shack was a teenage night club at 12458 Magnolia Blvd. in North Hollywood, in the part now called Valley Village. Queer Maps, a map of Los Angeles LGBTQ history, dates it 1975 to 1978.',
+      'It was a juice bar. One regular wrote that you had to show ID to prove you were under twenty-one; its DJ, Chuck E. Starr, recalled that it served no alcohol and stayed open till five in the morning.',
+      'The regular remembered a small wood-panelled room with a long bar, an upstairs lounge with a fireplace and pinball machines, and a dance floor under whirling lights and a disco ball, with mirrors on three sides.',
+      'Starr said the club played "The Time Warp" from The Rocky Horror Picture Show and that the formation dance to it was born at the Shack. "Cherry Bomb" by the Runaways, local girls and Shack regulars, filled the floor.',
+      'Before it, Starr said, the building had been other clubs, among them a gay bar called the Outer Limits.',
+      'These memories all come from one page that gathers them; we have found no newspaper record. If you went, tell us what you remember.',
+      'Our tee is traced from a 1970s Sugar Shack coupon: the wood-plank name is the coupon\'s own; the lines above and below it are set in type because they were too small to trace, and the address line is ours.',
+    ],
+    facts: [
+      { k: 'Address', v: '12458 Magnolia Blvd.' },
+      { k: 'Years', v: '1975–1978' },
+    ],
+    sources: [
+      { label: 'Queer Maps: The Sugar Shack (quoting Chuck E. Starr in "We Got the Neutron Bomb," 2001, and a 2014 recollection)', url: 'https://queermaps.org/place/sugarshack' },
+    ],
+    prefixes: ['the-sugar-shack'],
+    parent: 'after-dark',
+    tile: 'sugar-shack', tone: '#e3a42d', ink: '#262220',
+    note: 'Not affiliated with any current business using the Sugar Shack name.',
   },
 ];
 

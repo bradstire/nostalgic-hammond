@@ -46,6 +46,8 @@ TILES = {
     ('sfv', 'fm-station'): ('sfv/wave2/sfv_fm_station.png', '#101010', 0.07),
     ('sfv', 'webers-place'): ('sfv/wave2/sfv_webers_place.png', '#2b2a26', 0.08),
     ('sfv', 'moby-disc'): ('sfv/wave2/sfv_moby_disc.png', '#d6ebf5', 0.07, 900),
+    ('sfv', 'sasch'): ('sfv/wave2/sfv_sasch.png', '#101010', 0.07),
+    ('sfv', 'sugar-shack'): ('sfv/wave2/sfv_sugar_shack.png', '#e3a42d', 0.07),
 }
 for (town, name), (rel, bg, pad, *h) in TILES.items():
     save(contain(rel, hex2(bg), pad, *h), town, name); print('built', town, name)
