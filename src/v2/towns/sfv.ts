@@ -187,6 +187,7 @@ const PLACES: Place[] = [
       { label: 'LA Observed, "Filthy McNasty, LA club owner of lore" (April 21, 2016): FM Station at Victory and Lankershim', url: 'https://laobserved.com/archive/2016/04/filthy_mcnasty_la_club_ow.php' },
       { label: 'Mary Mallory, "Hollywood Heights – Studio City Nightlife," L.A. Daily Mirror (June 14, 2021): Sasch at 11345 Ventura Blvd.', url: 'https://ladailymirror.com/2021/06/14/mary-mallory-hollywood-heights-studio-city-nightlife-3/' },
       { label: 'Queer Maps: The Sugar Shack, 12458 Magnolia, 1975 to 1978', url: 'https://queermaps.org/place/sugarshack' },
+      { label: 'Valley Times photo article, Oct. 14, 1963 (Los Angeles Public Library): the Pass Club and its suit panels', url: 'https://calisphere.org/item/73bd32bb39376c0d356622bfe63e74ed/' },
       { label: 'Valley Relics Museum (Facebook): posts on FM Station, Weber\'s Place, Sasch, the Sugar Shack and the Pass Club' },
     ],
     prefixes: ['fm-station', 'webers-place', 'sasch', 'the-sugar-shack', 'the-pass-club'],
@@ -740,6 +741,31 @@ const NAMES: Place[] = [
     parent: 'after-dark',
     tile: 'sugar-shack', tone: '#e3a42d', ink: '#262220',
     note: 'Not affiliated with any current business using the Sugar Shack name.',
+  },
+  {
+    slug: 'pass-club',
+    name: 'The Pass Club',
+    short: 'The Pass Club',
+    era: 'Pictured 1963',
+    line: 'A hilltop card room just over the county line.',
+    story: [
+      'The Pass Club was a card room on a hilltop in the Santa Susana Pass, on the Ventura County side of the line.',
+      'A Valley Times photo article dated Oct. 14, 1963 describes "a low, square plain building that sits atop a steep hill there" and calls the club "only an ace from the Los Angeles County line," one of six card rooms licensed by Ventura County; others were in Camarillo and Ventura.',
+      'Gordon Dean\'s photo for that article shows a card suit on each front panel of the clubhouse: a heart and a spade on the left, a diamond and a club on the right.',
+      'That photo and its caption are all we have found; we do not know when the club opened or closed. If you played there, tell us the years.',
+      'Our tee is our own drawing after the 1963 photo. The photo shows no sign lettering, so the name is set in type; the locator line is ours.',
+    ],
+    facts: [
+      { k: 'Valley Times article', v: 'Oct. 14, 1963' },
+      { k: 'Licensed by', v: 'Ventura County' },
+    ],
+    sources: [
+      { label: 'Gordon Dean, "Only an ace across county line - card club flourishes on hilltop," Valley Times photo article dated Oct. 14, 1963 (Los Angeles Public Library, Valley Times Collection)', url: 'https://calisphere.org/item/73bd32bb39376c0d356622bfe63e74ed/' },
+    ],
+    prefixes: ['the-pass-club'],
+    parent: 'after-dark',
+    tile: 'pass-club', tone: '#1f6e3c', ink: '#f4ecdd',
+    note: 'Not affiliated with any current business using the Pass Club name.',
   },
 ];
 
