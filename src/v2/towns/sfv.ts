@@ -818,6 +818,33 @@ const NAMES: Place[] = [
     tile: 'june-ellens', tone: '#14171c', ink: '#f4ecdd',
     note: 'Not affiliated with any current business using the June Ellen\'s name.',
   },
+  {
+    slug: 'fantasy-faire',
+    name: 'Fantasy Faire and Magic Music Festival',
+    short: 'Fantasy Faire',
+    era: 'July 15–16, 1967',
+    line: 'Two days of 1967 rock at Devonshire Downs.',
+    story: [
+      'The Fantasy Faire and Magic Music Festival ran on July 15 and 16, 1967, at Devonshire Downs in Northridge. Its poster calls the grounds "Devonshire Meadows."',
+      'CSUN\'s archive, which keeps the Devonshire Downs records, calls it a rock festival "featuring groups like the Doors and Jefferson Airplane" that "had been well tolerated" by the neighbours, unlike the Newport Pop Festival on the same grounds in June 1969.',
+      'Two poster dealers describe the festival poster: it lists the Doors, Jefferson Airplane, Country Joe & the Fish, the Grass Roots, Canned Heat, Iron Butterfly and the B.F.D. Blues Band, and its art is credited to Penny Havard.',
+      'If you were there, tell us who you saw.',
+      'Our tee traces the poster\'s hand lettering and its centre figure, with her rose and stars; it carries no band names.',
+    ],
+    facts: [
+      { k: 'Dates', v: 'July 15–16, 1967' },
+      { k: 'Grounds', v: 'Devonshire Downs, Northridge' },
+    ],
+    sources: [
+      { label: 'CSUN Special Collections & Archives: Devonshire Downs', url: 'https://library.csun.edu/sca/peek-stacks/devonshire-downs' },
+      { label: 'Concert Poster Auction, lot 245308: the 1967 Fantasy Faire poster (dates, bands, art credit)', url: 'https://concertposterauction.com/Listing/Details/245308' },
+      { label: 'GoCollect: Fantasy Faire Magic Music Festival 1967 poster (dates, venue, artist)', url: 'https://gocollect.com/concert-poster/the-doors-jefferson-airplane-fantasy-faire-magic-music-festival-1967' },
+    ],
+    prefixes: ['fantasy-faire'],
+    parent: 'devonshire-downs',
+    tile: 'fantasy-faire', tileTall: true, tone: '#f2d35b', ink: '#262220',
+    note: 'Not affiliated with any current event or business using the Fantasy Faire name.',
+  },
 ];
 
 
