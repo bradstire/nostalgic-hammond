@@ -767,6 +767,57 @@ const NAMES: Place[] = [
     tile: 'pass-club', tone: '#1f6e3c', ink: '#f4ecdd',
     note: 'Not affiliated with any current business using the Pass Club name.',
   },
+  {
+    slug: 'san-fernando-raceway',
+    name: 'San Fernando Raceway',
+    short: 'San Fernando Raceway',
+    era: '1955–1969',
+    line: 'The drag strip locals called “the Pond.”',
+    story: [
+      'San Fernando Raceway opened in 1955 on a triangular sliver of land in the city of San Fernando, bordered by Glenoaks Boulevard, Arroyo Street and Foothill Boulevard, next to the old San Fernando Airport. NHRA calls it one of the first purpose-built drag strips in the country; it opened a few months before Lions.',
+      'Locals called it "the Pond." There was no pond: by the story NHRA tells, a racer said he would rather be "a big fish in a small pond" at San Fernando than race at Lions, and the name stuck.',
+      'Land developers Fritz Burns and Bill Hannon built it after Frank Huszar, of the RCS chassis shop, persuaded them and city officials that a strip would help against street racing. Harry Hibler, later the publisher of Hot Rod, managed it from 1960 until it closed.',
+      'Spectators watched from a parking lot raised above the pits, the left lane was lined with trees, and the shutdown area ran under a bridge with the sand trap beneath it. Planes bound for the airport next door now and then touched down on the strip. In its last years a city rule let open-header cars run only from 12:30 to 3:30 on Sunday afternoons. On Oct. 3, 1965, Paul Sutherland made a world-record pass of 219.54 mph there in the Brissette & Sutherland car.',
+      'It closed late in 1969, after 15 seasons: new neighbours objected to the noise, and the owners took dirt from the 210 freeway works to level the land. By 2008 the site held one of the area\'s largest open-air swap meets.',
+      'Our tee is our own lockup, slab capitals with a checkered band; nothing on it is traced from a sign.',
+    ],
+    facts: [
+      { k: 'Opened', v: '1955' },
+      { k: 'Closed', v: 'Late 1969, after 15 seasons' },
+      { k: 'Record pass', v: '219.54 mph, Oct. 3, 1965' },
+    ],
+    sources: [
+      { label: 'Phil Burgess, "They left their hearts in San Fernando," NHRA National Dragster (June 20, 2008)', url: 'https://www.nhra.com/news/2008/they-left-their-hearts-san-fernando' },
+    ],
+    prefixes: ['san-fernando-raceway'],
+    parent: 'cruise-night',
+    tile: 'san-fernando-raceway', tone: '#f6f1e6', ink: '#262220',
+    note: 'Not affiliated with any current business using the San Fernando Raceway name.',
+  },
+  {
+    slug: 'june-ellens',
+    name: 'June Ellen\'s Donuts',
+    short: 'June Ellen\'s',
+    era: 'Pictured 1972–73',
+    line: 'The donut shop that named a side of the boulevard.',
+    story: [
+      'June Ellen\'s was a donut shop on Van Nuys Boulevard. Its rooftop sign read June Ellen\'s in script over six lit panels spelling DONUTS.',
+      'In November 1973 the CSUN Daily Sundial wrote up Rick McCloskey\'s photo show "Van Nuys Blvd." (the paper spells him McClosky): 500 pictures, all shot on Wednesday nights. He told the paper that the largest crowd on the boulevard, the "low riders," gathered "on the south part of the street known as the June Ellens side."',
+      'That article and McCloskey\'s photos are all we have found; we do not know when the shop opened or closed. If you bought donuts there, tell us the years.',
+      'Our tee redraws the sign from McCloskey\'s 1972 photos: the DONUTS letters are traced from the sign; the script is set in the face of our Cruise Night tee, and the S, cut off in the only usable photo, is set in type. The locator line is ours.',
+    ],
+    facts: [
+      { k: 'Daily Sundial', v: 'Nov. 6, 1973, p. 3' },
+      { k: 'Photographed', v: '1972, Rick McCloskey' },
+    ],
+    sources: [
+      { label: 'Meredith Besser, "1950\'s alive on Van Nuys Blvd.," Northridge Daily Sundial, Nov. 6, 1973, p. 3 (CSUN Oviatt Library)', url: 'https://digital-collections.csun.edu/digital/collection/Sundial/id/16350' },
+    ],
+    prefixes: ['june-ellens'],
+    parent: 'cruise-night',
+    tile: 'june-ellens', tone: '#14171c', ink: '#f4ecdd',
+    note: 'Not affiliated with any current business using the June Ellen\'s name.',
+  },
 ];
 
 
