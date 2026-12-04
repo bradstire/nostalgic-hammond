@@ -38,7 +38,7 @@ const jsonld = [{
   ...(items.length ? { mainEntity: { '@type': 'ItemList', numberOfItems: items.length, itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${siteConfig.siteUrl}/products/${p.handle}/`, name: p.baseTitle })) } } : {}),
 }];
 ---
-<V2Layout title={pl.name.includes(T) ? pl.name : `${pl.name}, ${T}`} description={clip(story[0])} image={`${PLACE_DIR}/${pl.tile}-900.jpg`} jsonld={jsonld}>
+<V2Layout title={pl.seoTitle || (pl.name.includes(T) ? pl.name : `${pl.name}, ${T}`)} description={pl.seoDescription || clip(story[0])} image={`${PLACE_DIR}/${pl.tile}-900.jpg`} jsonld={jsonld}>
   <div class="hb-wrap">
     <nav class="hb-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/places">Places</a></li>{parent && <li><a href={`/places/${parent.slug}`}>{parent.short}</a></li>}<li aria-current="page">{pl.short}</li></ol></nav>
   </div>

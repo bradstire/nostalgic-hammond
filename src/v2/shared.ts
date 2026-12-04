@@ -31,6 +31,8 @@ export type Place = {
   locality?: string;     // town the place was in, when it isn't the site's town (structured data)
   catchAll?: boolean;    // "Around <town>": not counted as a story in headings
   parent?: string;       // NAMES only: slug of the place whose collection this business sits in
+  seoTitle?: string;     // search title where the plain name draws the wrong searcher (e.g. people looking for opening hours)
+  seoDescription?: string; // search snippet to pair with seoTitle (same sources as the story)
 };
 
 // color pins a variant of a multi-colour product; label only names the colour of a single-colour product.

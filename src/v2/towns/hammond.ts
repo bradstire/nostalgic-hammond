@@ -157,6 +157,9 @@ const PLACES: Place[] = [
       { label: 'Hammond Historic District walking tour: the Toggery Shop', url: 'https://hammondhistoricdistrict.org/tour-toggery' },
       { label: 'RoadsideArchitecture.com, Louisiana signs: Toggery Shop (the 1947 fire, the sign, the 2002 closing)', url: 'https://www.roadarch.com/signs/la.html' },
     ],
+    // GSC Nov 4 - Dec 1: 18 impressions, 0 clicks; queries "toggery shop", "toggery hours". Say up front that it is history (Q124).
+    seoTitle: 'The Toggery Shop, Hammond (closed 2002)',
+    seoDescription: 'The Toggery Shop, the men\'s clothier at 105 W. Thomas St. in Hammond, closed in 2002. Its Art Deco neon sign still hangs downtown; our tee and hat follow it.',
     prefixes: ['toggery-shop'],
     tile: 'toggery-shop', tone: '#efe5cf', ink: '#1e1a16',
   },
