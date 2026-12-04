@@ -47,6 +47,12 @@ const first = shown[0] || images[0];
 const imgSrc = (im: { src: string; cdn: boolean }, w: number) => (im.cdn ? cdn(im.src, w) : `${im.src}-${w <= 360 ? 360 : w <= 540 ? 540 : 800}.webp`);
 const imgSet = (im: { src: string; cdn: boolean }) => (im.cdn ? srcset(im.src, [540, 720, 1080, 1440]) : `${im.src}-540.webp 540w, ${im.src}-800.webp 800w`);
 const url = `${siteConfig.siteUrl}/products/${p.handle}/`;
+// US Express (Printful flat rate, "US Express Rate (phone number required)") exists only on these products' delivery profiles:
+// #PF-FRG1001 tees $9.99, #PF-FRG1096 snapbacks $11.99, #PF-FRG1042 dad hats $11.99 (Shopify connector, read 2026-12-04 03:3xZ).
+// Printful: Express is usually 1–3 business days after fulfillment; a cart mixing other items falls back to Standard.
+const EXPRESS_US = new Set(['mississippi-britches-tee', 'sacks-army-store-tee', 'fiesta-club-tee', 'moby-disc-records-tee', 'the-pass-club-tee', 'phils-diner-tee', 'the-sugar-shack-tee', 'fantasy-faire-1967-tee', 'biffs-restaurants-menu-tee', 'builders-emporium-van-nuys-tee',
+  'hub-city-drag-raceway-hat', 'camelot-music-hat', 'camelot-music-hat-dark', 'mississippi-britches-hat', 'albert-speeds-hat', 'old-english-h-hat', 'old-english-h-hat-black', 'culpepper-body-paint-hat', 'casa-de-fresa-hotel-hat', 'toggery-shop-hat', 'van-nuys-blvd-cruise-night-hat',
+  'cave-tangi-dad-hat-black', 'cave-tangi-dad-hat-forest', 'cave-tangi-dad-hat-khaki']);
 const note = Object.entries(NOTE_BY_PREFIX).find(([pre]) => p.handle.startsWith(pre))?.[1] || p.place?.note;
 // "Pairs well with": a hat for a tee (or a tee for a hat), from the same place when possible. Together they clear free shipping.
 const pairDef = PAIRS.find((pr) => pr.items.some((it) => famHandles.has(it.h)));
@@ -146,6 +152,7 @@ const HAS_SIGNUP = !!import.meta.env.PUBLIC_KLAVIYO_LIST;
           <h1 class="hb-h2 hb-pdp__title" set:html={nw(p.baseTitle)} />
           <p class="hb-buy__price" style="margin:12px 0 0" data-price>{money(p.price)}</p>
           <p class="hb-buy__ship">Free US shipping on orders ${FREE_SHIP}+{isHat ? ' · One size, adjustable strap' : ''}{p.type === 'Framed print' && FRAME_SIZE[p.handle] ? ` · ${FRAME_SIZE[p.handle]}` : ''}</p>
+          {EXPRESS_US.has(p.handle) && <p class="hb-note" style="margin:4px 0 0" data-express>US Express shipping is offered at checkout for this item: 1–3 business days after it ships (phone number required).</p>}
         </div>
 
         {isFamily && (
