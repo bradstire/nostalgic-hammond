@@ -6,13 +6,25 @@ import { FREE_SHIP, HOLIDAY_CUTOFF, SIZE_CHART, SOCK_CHART, FRAME_SIZE, MEMBER_L
 import { clip } from '../clip';
 import { siteConfig } from '../../config/site.config';
 import { nw } from '../nw';
+import { SHOP_ORDER } from '../data';
 
 interface Props { p: V2Product }
 const { p } = Astro.props;
 const all = await getCatalog();
 const famHandles = new Set(p.family.map((f) => f.handle).concat(p.handle));
-const samePlace = all.filter((x) => x.lead && !famHandles.has(x.handle) && x.place && x.place.slug === p.place?.slug).slice(0, 4);
-const alsoLike = START_HERE.map((h) => all.find((x) => x.handle === h)!).filter((x) => x && !famHandles.has(x.handle) && x.place?.slug !== p.place?.slug).slice(0, 4);
+// "More from": the place's top two, then the designs that follow this one in the place's order (wrapping), so every design is linked from its neighbours' pages, not only the top four (Q123).
+const placeLeads = all.filter((x) => x.lead && x.place && x.place.slug === p.place?.slug);
+const others = placeLeads.filter((x) => !famHandles.has(x.handle));
+const at = placeLeads.findIndex((x) => famHandles.has(x.handle));
+const ring = at < 0 ? others : [...placeLeads.slice(at + 1), ...placeLeads.slice(0, at)].filter((x) => !famHandles.has(x.handle));
+const samePlace = others.length <= 4 ? others : [...new Set([...others.slice(0, 2), ...ring])].slice(0, 4);
+// "You may also like": three from Start here, then one design from further down the shop order, picked by this page's place in the catalog, so the tail is linked from several pages (Q123).
+const fresh = (x: V2Product | undefined): x is V2Product => !!x && x.lead && !famHandles.has(x.handle) && x.place?.slug !== p.place?.slug;
+const startPicks = START_HERE.map((h) => all.find((x) => x.handle === h)).filter(fresh).slice(0, 3);
+const tail = SHOP_ORDER.filter((h) => !START_HERE.includes(h)).map((h) => all.find((x) => x.handle === h && x.lead)).filter((x): x is V2Product => !!x);
+const pos = Math.max(0, all.findIndex((x) => x.handle === p.handle));
+const tailPick = tail.map((_, k) => tail[(pos + k) % tail.length]).find(fresh);
+const alsoLike = tailPick ? [...startPicks, tailPick] : START_HERE.map((h) => all.find((x) => x.handle === h)).filter(fresh).slice(0, 4);
 // Story text without the not-affiliated sentence (shown once, from the place note).
 const story = storyOf(p).map((s) => s.replace(/\s*Not affiliated[^.]*\./gi, '').trim()).filter(Boolean);
 const specs = specsOf(p);
