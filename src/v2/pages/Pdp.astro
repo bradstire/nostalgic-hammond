@@ -20,10 +20,19 @@ const ring = at < 0 ? others : [...placeLeads.slice(at + 1), ...placeLeads.slice
 const samePlace = others.length <= 4 ? others : [...new Set([...others.slice(0, 2), ...ring])].slice(0, 4);
 // "You may also like": three from Start here, then one design from further down the shop order, picked by this page's place in the catalog, so the tail is linked from several pages (Q123).
 const fresh = (x: V2Product | undefined): x is V2Product => !!x && x.lead && !famHandles.has(x.handle) && x.place?.slug !== p.place?.slug;
-const startPicks = START_HERE.map((h) => all.find((x) => x.handle === h)).filter(fresh).slice(0, 3);
-const tail = SHOP_ORDER.filter((h) => !START_HERE.includes(h)).map((h) => all.find((x) => x.handle === h && x.lead)).filter((x): x is V2Product => !!x);
 const pos = Math.max(0, all.findIndex((x) => x.handle === p.handle));
-const tailPick = tail.map((_, k) => tail[(pos + k) % tail.length]).find(fresh);
+// Two from the top of Start here, then one rotating through the rest of it, so its lower picks are linked too (Q125).
+const startAll = START_HERE.map((h) => all.find((x) => x.handle === h)).filter(fresh);
+const startTop = startAll.slice(0, 2);
+const startRest = startAll.slice(2);
+const startRot = startRest.length ? startRest[pos % startRest.length] : undefined;
+const startPicks = startRot ? [...startTop, startRot] : startAll.slice(0, 3);
+// Towns without a SHOP_ORDER (Hammond, Hattiesburg) rotate through every lead outside Start here, in catalog order (Q125).
+const tail = SHOP_ORDER.length
+  ? SHOP_ORDER.filter((h) => !START_HERE.includes(h)).map((h) => all.find((x) => x.handle === h && x.lead)).filter((x): x is V2Product => !!x)
+  : all.filter((x) => x.lead && !START_HERE.includes(x.handle));
+// Start at a stride of 5 through the tail, so neighbouring pages in the catalog do not all land on the same pick (Q125).
+const tailPick = tail.map((_, k) => tail[(pos * 5 + k) % tail.length]).find(fresh);
 const alsoLike = tailPick ? [...startPicks, tailPick] : START_HERE.map((h) => all.find((x) => x.handle === h)).filter(fresh).slice(0, 4);
 // Story text without the not-affiliated sentence (shown once, from the place note).
 const story = storyOf(p).map((s) => s.replace(/\s*Not affiliated[^.]*\./gi, '').trim()).filter(Boolean);
