@@ -7,7 +7,7 @@ import { clip } from '../clip';
 import { siteConfig } from '../../config/site.config';
 import { nw } from '../nw';
 import { SHOP_ORDER } from '../data';
-import { SHIP_RATE_US, SHIP_RATE_HANDLES } from '../shared';
+import { category as feedCategory, shipRate } from '../ship';
 
 interface Props { p: V2Product }
 const { p } = Astro.props;
@@ -96,6 +96,8 @@ const mateSizes = mate && mateSized ? Object.fromEntries(mate.variants.filter((v
 const mateImg = mate ? ((mateColor && mateVariant?.image) || mate.images[0]?.url) : null;
 const together = mate ? p.price + mate.price : 0;
 const mateHref = mate ? `/products/${mate.handle}${mateColor ? `?color=${encodeURIComponent(mateColor)}` : ''}` : '';
+const shipRates = [...new Set(p.variants.map((v) => shipRate(p, v, feedCategory(p))))];
+const shipOne = shipRates.length === 1 ? shipRates[0] : null;
 const jsonld = [
   {
     '@context': 'https://schema.org', '@type': 'Product', name: p.baseTitle, description: story.join(' ') || p.title,
@@ -108,10 +110,11 @@ const jsonld = [
         ? { '@type': 'Offer', priceCurrency: 'USD', price: p.variants[0].price, itemCondition: 'https://schema.org/NewCondition' }
         : { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: Math.min(...p.variants.map((v) => v.price)), highPrice: Math.max(...p.variants.map((v) => v.price)), offerCount: p.variants.length }),
       availability: p.available ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', url,
-      // US standard rate where Shopify, Merchant Center and checkout agree (Q126; see SHIP_RATE_HANDLES), free from the $60 line.
-      ...(SHIP_RATE_HANDLES.has(p.handle) ? { shippingDetails: {
+      // US rate per item, the same function the Merchant Center feed uses (Printful profile rates, free at $60+): shown only
+      // when every variant ships at one rate (framed prints priced by size around the $60 line carry none). Q126, Q127.
+      ...(shipOne !== null ? { shippingDetails: {
         '@type': 'OfferShippingDetails',
-        shippingRate: { '@type': 'MonetaryAmount', value: Math.min(...p.variants.map((v) => v.price)) >= FREE_SHIP ? 0 : SHIP_RATE_US, currency: 'USD' },
+        shippingRate: { '@type': 'MonetaryAmount', value: shipOne, currency: 'USD' },
         shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'US' },
         deliveryTime: {
           '@type': 'ShippingDeliveryTime',

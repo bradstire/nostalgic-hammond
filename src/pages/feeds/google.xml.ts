@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { town } from '../../config/site.config';
 import { getCatalog, shareImg, storyOf, type V2Product, type V2Variant } from '../../v2/catalog';
 import { HIDDEN_FROM_GRID } from '../../v2/data';
+import { category, shipRate } from '../../v2/ship';
 
 // Google Merchant Center product feed (RSS 2.0 + g: namespace), one item per variant.
 // Links point at this town's own site, not the Shopify storefront (which is password-protected).
@@ -10,25 +11,6 @@ import { HIDDEN_FROM_GRID } from '../../v2/data';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const abs = (u: string) => (u.startsWith('http') ? u : town.siteUrl + (u.startsWith('/') ? u : '/' + u));
-
-// Google product taxonomy IDs.
-function category(p: V2Product): { id: number; apparel: boolean } {
-  const t = `${p.type} ${p.productType} ${p.title}`.toLowerCase();
-  if (/\b(framed )?(print|poster|postcard)s?\b/.test(t)) return { id: 500044, apparel: false }; // Decor > Artwork > Posters, Prints & Visual Artwork
-  if (/\bsocks?\b/.test(t)) return { id: 209, apparel: true };                    // Clothing > Underwear & Socks > Socks
-  if (/\bhats?\b|\bcaps?\b/.test(t)) return { id: 173, apparel: true };          // Clothing Accessories > Hats
-  if (/sweatshirt|hoodie|crew neck/.test(t)) return { id: 5388, apparel: true };     // Clothing > Activewear > Sweatshirts
-  return { id: 212, apparel: true };                                      // Clothing > Shirts & Tops
-}
-
-// US flat rates from the Shopify shipping profiles (Printful), 10-26.
-function shipRate(p: V2Product, v: V2Variant, cat: { id: number }): number {
-  if (v.price >= 60) return 0;
-  if (cat.id === 500044) return /16\D*20|medium/i.test(`${v.title} ${p.title}`) ? 14.49 : 10.89;
-  if (cat.id === 5388) return 8.79;
-  if (cat.id === 173 || cat.id === 209) return 4.69;
-  return 4.95;
-}
 
 function itemXml(p: V2Product, v: V2Variant): string {
   const cat = category(p);
