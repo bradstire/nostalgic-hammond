@@ -312,6 +312,8 @@ const NAMES: Place[] = [
   {
     slug: 'zodys',
     name: 'Zodys',
+    seoTitle: 'Zodys Discount Department Stores (1960–1986), Canoga Park',
+    seoDescription: 'Zodys discount department stores, 1960 to 1986: Canoga Park at 8201 Topanga Canyon Blvd. (1962), Northridge, Burbank, North Hollywood; 37 stores by 1979.',
     short: 'Zodys',
     era: '1960–1986',
     line: 'The discount store under five hexagon letters.',
@@ -338,6 +340,8 @@ const NAMES: Place[] = [
   {
     slug: 'white-front',
     name: 'White Front',
+    seoTitle: 'White Front Stores, Los Angeles Discount Chain (1929–1974)',
+    seoDescription: 'White Front stores, 1929 to 1974: from a Central Avenue grocery to 37 discount stores, with Valley stores in Van Nuys (1957), Canoga Park (1963) and Pacoima.',
     short: 'White Front',
     era: '1929–1974',
     line: 'The discount store behind the giant arch.',
