@@ -424,6 +424,8 @@ const NAMES: Place[] = [
   {
     slug: 'biffs',
     name: 'Biff\'s Restaurants',
+    seoTitle: 'Biff\'s Coffee Shops, Los Angeles (from 1948), Tiny Naylor\'s',
+    seoDescription: 'Biff\'s, Tiny Naylor\'s coffee shops: Hollywood in 1948, then Valley shops at 11146 Magnolia Blvd. and 8510 Van Nuys Blvd. Our tee is traced from its menu cover.',
     short: 'Biff\'s',
     era: 'From 1948',
     line: 'Tiny Naylor\'s coffee shops, two of them in the Valley.',
