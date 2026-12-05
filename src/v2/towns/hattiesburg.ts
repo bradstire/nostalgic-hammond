@@ -27,6 +27,8 @@ const PLACES: Place[] = [
       { label: 'National Park Service, National Register record 08000761 (5320 U.S. Hwy 49 S.)', url: 'https://npgallery.nps.gov/AssetDetail/NRIS/08000761' },
       { label: 'MultifamilyBiz, May 25, 2016: the Village at the Beverly apartments open on the site', url: 'https://www.multifamilybiz.com/news/6946/site_of_former_drivein_theater_becomes_apartment_c' },
     ],
+    seoTitle: 'Beverly Drive-In Theatre, Hattiesburg (1948–2005)',
+    seoDescription: 'The Beverly Drive-In Theatre, 5320 U.S. Hwy 49 S., Hattiesburg: opened May 29, 1948, closed after Katrina in 2005. Our tee is redrawn from its marquee script.',
     prefixes: ['beverly-drive-in'],
     tile: 'beverly-drive-in', tileTall: true, tone: '#14171c', ink: '#f4ecdd',
   },
