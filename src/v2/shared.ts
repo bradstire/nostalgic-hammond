@@ -132,3 +132,32 @@ export type TownContent = {
     startTitle?: string;        // home "Start here" heading; default "Start here: one piece from every story"
   };
 };
+
+// Products whose US standard rate is the same in all three places Google and buyers see it (read 2026-12-05): Shopify's
+// Printful profiles "Tshirts (#PF-FRG1)" and "(#PF-FRG1001)" charge $4.95 (connector), each Merchant Center account's one
+// shipping policy is a flat $4.95, free at $60+, 5–9 days, US (read in the Mac mini's Chrome), and checkout's automatic
+// discount "Free US shipping on orders $60+" matches. Only these carry shippingDetails in their Product JSON-LD (Q126);
+// hats ($4.69), framed prints ($10.89 / $14.49) and the hoodie profile ($8.79) differ from MC's $4.95, so they carry none.
+export const SHIP_RATE_US = 4.95;
+export const SHIP_RATE_HANDLES = new Set<string>([
+  'hammond-phys-ed-ringer-tee', 'cave-tangi-tee-black', 'cave-tangi-tee-cream', 'cave-tangi-tee-white',
+  'retro-sketch-raglan-baby-tee', 'retro-sketch-3-4-sleeve-raglan', 'hattiesburg-phys-ed-ringer-tee',
+  'camelot-music-1974-bag-tee', 'camelot-music-cloverleaf-sign-tee', 'old-english-h-hattiesburg-physical-education-ringer-tee',
+  'old-english-h-phys-ed-ringer-tee', 'old-english-h-pocket-tee-black', 'old-english-h-pocket-tee',
+  'old-english-h-hattiesburg-physical-education-tee-black', 'old-english-h-phys-ed-tee-black', 'sacks-army-store-tee-natural',
+  'albert-speeds-pylon-tee', 'albert-speeds-restaurant-sign-tee-black', 'albert-speeds-restaurant-sign-tee',
+  'culpepper-body-paint-tee', 'culpepper-body-paint-tee-black', 'camelot-music-tri-stripe-tee',
+  'camelot-music-cloverleaf-sign-tee-black', 'hub-city-drag-raceway-tee', 'beverly-drive-in-theatre-tee-natural',
+  'beverly-drive-in-theatre-tee', 'toggery-shop-logo-tee', 'casa-de-fresa-hotel-dixie-home-ad-tee',
+  'galaxy-drive-in-courtesy-pass-tee-natural', 'joy-drive-in-courtesy-pass-tee', 'didi-wa-restaurant-sign-tee',
+  'rushs-drive-in-tee', 'casa-de-fresa-hotel-front-back-tee', 'magnolia-inn-restaurant-sign-tee',
+  'galaxy-drive-in-courtesy-pass-card-tee', 'van-nuys-phys-ed-ringer-tee', 'san-fernando-phys-ed-tee',
+  'san-fernando-raceway-tee', 'van-nuys-blvd-cruise-night-tee', 'valley-music-theatre-tee',
+  'greetings-from-san-fernando-valley-tee-black', 'greetings-from-san-fernando-valley-tee', 'fm-station-north-hollywood-tee',
+  'valley-plaza-sign-tee', 'mikes-pizza-menu-tee', 'gemco-membership-card-tee', 'zodys-canoga-park-tee',
+  'white-front-canoga-park-tee', 'the-jolly-roger-menu-tee', 'leons-steak-house-sign-tee', 'devonshire-downs-tee',
+  'webers-place-reseda-tee', 'sasch-studio-city-tee', 'encino-bowl-sign-tee', 'rustys-hacienda-tee',
+  'dons-restaurant-burbank-tee', 'june-ellens-donuts-tee', 'mississippi-britches-tee', 'sacks-army-store-tee',
+  'fiesta-club-tee', 'moby-disc-records-tee', 'the-pass-club-tee', 'phils-diner-tee', 'the-sugar-shack-tee',
+  'fantasy-faire-1967-tee', 'biffs-restaurants-menu-tee', 'builders-emporium-van-nuys-tee',
+]);

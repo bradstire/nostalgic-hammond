@@ -7,6 +7,7 @@ import { clip } from '../clip';
 import { siteConfig } from '../../config/site.config';
 import { nw } from '../nw';
 import { SHOP_ORDER } from '../data';
+import { SHIP_RATE_US, SHIP_RATE_HANDLES } from '../shared';
 
 interface Props { p: V2Product }
 const { p } = Astro.props;
@@ -101,12 +102,23 @@ const jsonld = [
     image: p.images.slice(0, 6).map((i) => { const s = shareImg(i.url); return s.startsWith('/') ? siteConfig.siteUrl + s : s; }), brand: { '@type': 'Brand', name: siteConfig.brandName }, url,
     category: p.type,
     // One price across the sizes: a single Offer (Google's merchant listings read Offer, not AggregateOffer). Sizes priced
-    // apart (the framed prints) keep the range. No shippingDetails: under the free-shipping line the rate is set at checkout.
+    // apart (the framed prints) keep the range. shippingDetails only where every channel quotes the same rate (below).
     offers: {
       ...(new Set(p.variants.map((v) => v.price)).size === 1
         ? { '@type': 'Offer', priceCurrency: 'USD', price: p.variants[0].price, itemCondition: 'https://schema.org/NewCondition' }
         : { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: Math.min(...p.variants.map((v) => v.price)), highPrice: Math.max(...p.variants.map((v) => v.price)), offerCount: p.variants.length }),
       availability: p.available ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', url,
+      // US standard rate where Shopify, Merchant Center and checkout agree (Q126; see SHIP_RATE_HANDLES), free from the $60 line.
+      ...(SHIP_RATE_HANDLES.has(p.handle) ? { shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingRate: { '@type': 'MonetaryAmount', value: Math.min(...p.variants.map((v) => v.price)) >= FREE_SHIP ? 0 : SHIP_RATE_US, currency: 'USD' },
+        shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'US' },
+        deliveryTime: {
+          '@type': 'ShippingDeliveryTime',
+          handlingTime: { '@type': 'QuantitativeValue', minValue: 2, maxValue: 5, unitCode: 'DAY' },
+          transitTime: { '@type': 'QuantitativeValue', minValue: 3, maxValue: 4, unitCode: 'DAY' },
+        },
+      } } : {}),
       hasMerchantReturnPolicy: {
         '@type': 'MerchantReturnPolicy', applicableCountry: 'US',
         // Made to order: no returns for fit or change of mind (misprints and damage are replaced; see /shipping-returns).
