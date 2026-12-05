@@ -395,6 +395,8 @@ const NAMES: Place[] = [
   {
     slug: 'builders-emporium',
     name: 'Builders Emporium',
+    seoTitle: 'Builders Emporium Hardware Stores (1946–1993), Van Nuys',
+    seoDescription: 'Builders Emporium hardware, 1946 to 1993: from 5960 Sepulveda Blvd. in Van Nuys to 82 Southern California stores. Our tee is traced from a 1961 brochure.',
     short: 'Builders Emporium',
     era: '1946–1993',
     line: 'The Van Nuys hardware store that became a chain.',
