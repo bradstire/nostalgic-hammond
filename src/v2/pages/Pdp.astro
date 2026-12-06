@@ -174,7 +174,7 @@ const HAS_SIGNUP = !!import.meta.env.PUBLIC_KLAVIYO_LIST;
               return (
                 <button type="button" data-thumb={imgSrc(im, 1080)} data-thumbset={imgSet(im)} data-alt={im.alt} data-cut={im.cut ? '1' : '0'} data-color={im.color || undefined}
                   hidden={!!im.color && im.color !== defColor} aria-current={im === first ? 'true' : 'false'} aria-label={`Show image ${set.indexOf(im) + 1} of ${set.length}`}>
-                  <img src={imgSrc(im, 360)} alt="" width="76" height="76" loading="lazy" />
+                  <img src={imgSrc(im, 240)} srcset={im.cdn ? srcset(im.src, [160, 240]) : undefined} sizes="76px" alt="" width="76" height="76" loading="lazy" />
                 </button>
               );
             })}
