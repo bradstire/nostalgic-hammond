@@ -798,6 +798,8 @@ const NAMES: Place[] = [
   {
     slug: 'san-fernando-raceway',
     name: 'San Fernando Raceway',
+    seoTitle: 'San Fernando Raceway, “the Pond” Drag Strip (1955–1969)',
+    seoDescription: 'San Fernando Raceway, “the Pond”: drag strip off Glenoaks Blvd., San Fernando, 1955 to late 1969; 219.54 mph record pass in 1965. Our tee is our own lockup.',
     short: 'San Fernando Raceway',
     era: '1955–1969',
     line: 'The drag strip locals called “the Pond.”',
