@@ -82,7 +82,7 @@ const names = Object.fromEntries(all.map((p) => [p.handle, { t: p.baseTitle, c: 
     setCount(cart?.count || 0);
     if (!cart || cart.count === 0) {
       lines.innerHTML = `<div class="hb-empty"><p>Your cart is empty.</p>
-        <p class="hb-empty__links"><a class="hb-btn hb-btn--primary" href="/shop">Shop the collection</a><a class="hb-btn hb-btn--ghost" href="/#gifts" data-cart-close>Gift pairs that ship free</a></p></div>`;
+        <p class="hb-empty__links"><a class="hb-btn hb-btn--primary" href="/shop/">Shop the collection</a><a class="hb-btn hb-btn--ghost" href="/#gifts" data-cart-close>Gift pairs that ship free</a></p></div>`;
       foot.hidden = true; renderUpsell(0); return;
     }
     foot.hidden = false;
