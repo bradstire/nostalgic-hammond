@@ -1,0 +1,11 @@
+---
+// An <img> that gains an AVIF <source> when the image has local AVIF siblings (Q149); otherwise a plain <img>.
+// The <picture> is display:contents (.hb-pic in v2.css), so layout and the descendant selectors on the <img> are unchanged.
+interface Props { avif?: string; sizes?: string; [k: string]: any }
+const { avif, ...img } = Astro.props;
+---
+{avif ? (
+  <picture class="hb-pic"><source type="image/avif" srcset={avif} sizes={img.sizes} /><img {...img} /></picture>
+) : (
+  <img {...img} />
+)}

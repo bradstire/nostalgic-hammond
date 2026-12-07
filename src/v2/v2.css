@@ -492,3 +492,6 @@ body:has(.hb-sticky.is-on) .hb-foot { padding-bottom: 110px; }
 .hb-contact__k { font-size: 13px !important; }
 .hb-prose p a:not(.hb-btn), .hb-prose li a:not(.hb-btn) { padding: 12px 0; }
 .hb-prose li > a:first-child { display: inline-block; padding: 9px 0; }
+
+/* Q149: <picture> wrappers around product images add no box. */
+.hb-pic { display: contents; } .hb-pic source { display: none; }

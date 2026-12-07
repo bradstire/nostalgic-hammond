@@ -2,7 +2,8 @@
 // Phone-only strip under a photo hero: the first three "Start here" pieces that can be bought, with name and price,
 // so the first screen shows a product (Hattiesburg's hero has its own, hand-labelled strip). Names and prices are the
 // catalog's own; the image is the product's first image, as on its card.
-import { getCatalog, cdn, srcset, money } from '../catalog';
+import { getCatalog, cdn, srcset, money, avifSet } from '../catalog';
+import Pic from './Pic.astro';
 import { START_HERE } from '../data';
 const all = await getCatalog();
 const picks = START_HERE.map((h: string) => all.find((p) => p.handle === h)).filter((p: any) => p && p.available && p.images[0]).slice(0, 3) as typeof all;
@@ -11,7 +12,7 @@ const picks = START_HERE.map((h: string) => all.find((p) => p.handle === h)).fil
   <ul class="hb-picks hm-picks" aria-label="Popular picks">
     {picks.map((p) => (
       <li><a href={`/products/${p.handle}`}>
-        <img class="hb-cut" src={cdn(p.images[0].url, 240)} srcset={srcset(p.images[0].url, [180, 240, 360])} sizes="30vw" width="240" height="240" alt="" decoding="async" />
+        <Pic avif={avifSet(p.images[0].url)} class="hb-cut" src={cdn(p.images[0].url, 240)} srcset={srcset(p.images[0].url, [180, 240, 360])} sizes="30vw" width="240" height="240" alt="" decoding="async" />
         <span class="hb-picks__t">{p.title}</span>
         <span class="hb-picks__p">{money(p.price)}</span>
       </a></li>

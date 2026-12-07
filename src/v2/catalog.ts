@@ -2,6 +2,7 @@
 import { siteConfig, townSlug } from '../config/site.config';
 import { PLACES, HELD_PREFIXES, TYPE_LABEL, COLOR_HEX, SINGLE_COLOR, FAMILIES, MEMBER_LABEL, TITLE_OVERRIDE, HIDDEN_FROM_GRID, DESC_OVERRIDE, TOWN, FALLBACK_PLACE, TYPE_OVERRIDE, PRODUCT_IMAGES, OPAQUE_IMAGES, type Place } from './data';
 import shareImages from './share-images.json';
+import localAvif from './local-avif.json';
 
 export type V2Variant = { id: string; numericId: string; title: string; available: boolean; price: number; options: Record<string, string>; image?: string };
 // cut: a transparent cut-out (gets the .hb-cut drop-shadow); false for opaque photos (Printful's lifestyle view).
@@ -155,6 +156,12 @@ export function srcset(url: string, widths = [360, 540, 720, 1080]): string {
   if (loc) return LOCAL_W.map((w) => `${loc}-${w}.webp ${w}w`).join(', ');
   return widths.map((w) => `${cdn(url, w)} ${w}w`).join(', ');
 }
+// Local images that also have AVIF siblings (scripts/local_avif.py, Q149); served through <picture> (components/Pic.astro).
+const AVIF = new Set<string>(localAvif as string[]);
+/** AVIF srcset for a local image base (e.g. a print close-up) at the given widths, or '' when it has none. */
+export const avifBase = (base: string | null | undefined, widths: number[] = LOCAL_W) => (base && AVIF.has(base) ? widths.map((w) => `${base}-${w}.avif ${w}w`).join(', ') : '');
+/** AVIF srcset matching srcset(url) for a local image, or '' (Shopify CDN images negotiate AVIF themselves). */
+export const avifSet = (url: string) => avifBase(localFor(url));
 export const absImg = (url: string) => { const loc = localFor(url); return loc ? `${loc}-1080.webp` : url; };
 // Share/structured-data image: an opaque JPG on the site's tile colour. Shopify now holds transparent PNG mockups,
 // and transparent images render on black or white unpredictably in link previews.

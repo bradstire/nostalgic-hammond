@@ -2,7 +2,8 @@
 // Hattiesburg home hero: the "Greetings from Hattiesburg" large-letter postcard, a link to a place in every letter.
 // On hover/focus (fine pointers) the letter lifts off the card and the postcard's own ribbon names the place;
 // the sprites and ribbon captions are cut from the same render (hbsite/hero/make_hero_hover.py) and load on first hover.
-import { getCatalog, cdn, srcset, money } from '../../catalog';
+import { getCatalog, cdn, srcset, money, avifSet } from '../../catalog';
+import Pic from '../../components/Pic.astro';
 import { FREE_SHIP, SHIP_MAKE } from '../../data';
 import boxes from '../../hero-boxes.json';
 import hover from '../../hero-hover.json';
@@ -37,7 +38,7 @@ const check = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
       <ul class="hb-picks" aria-label="Popular picks">
         {picks.map(({ p, label }) => (
           <li><a href={`/products/${p.handle}`}>
-            <img class="hb-cut" src={cdn(p.images[0].url, 240)} srcset={srcset(p.images[0].url, [180, 240, 360])} sizes="30vw" width="240" height="240" alt="" decoding="async" />
+            <Pic avif={avifSet(p.images[0].url)} class="hb-cut" src={cdn(p.images[0].url, 240)} srcset={srcset(p.images[0].url, [180, 240, 360])} sizes="30vw" width="240" height="240" alt="" decoding="async" />
             <span class="hb-picks__t">{label}</span>
             <span class="hb-picks__p">{money(p.price)}</span>
           </a></li>

@@ -8,6 +8,7 @@ import { siteConfig } from '../../config/site.config';
 import { nw } from '../nw';
 import { SHOP_ORDER } from '../data';
 import { category as feedCategory, shipRate } from '../ship';
+import { avifSet, avifBase } from '../catalog';
 
 interface Props { p: V2Product }
 const { p } = Astro.props;
@@ -68,6 +69,9 @@ const shown = shownFor(multiColor ? defColor : null);
 const first = shown[0] || images[0];
 const imgSrc = (im: { src: string; cdn: boolean }, w: number) => (im.cdn ? cdn(im.src, w) : `${im.src}-${w <= 360 ? 360 : w <= 540 ? 540 : 800}.webp`);
 const imgSet = (im: { src: string; cdn: boolean }) => (im.cdn ? srcset(im.src, [540, 720, 1080, 1440]) : `${im.src}-540.webp 540w, ${im.src}-800.webp 800w`);
+// AVIF siblings of local images (Q149): the main image's <source> follows the selected thumb (script below).
+const imgAvif = (im: { src: string; cdn: boolean }) => (im.cdn ? avifSet(im.src) : avifBase(im.src, [540, 800]));
+const anyAvif = images.some((im) => imgAvif(im));
 const url = `${siteConfig.siteUrl}/products/${p.handle}/`;
 // US Express (Printful flat rate, "US Express Rate (phone number required)") exists only on these products' delivery profiles:
 // #PF-FRG1001 tees $9.99, #PF-FRG1096 snapbacks $11.99, #PF-FRG1042 dad hats $11.99 (Shopify connector, read 2026-12-04 03:3xZ).
@@ -165,14 +169,18 @@ const HAS_SIGNUP = !!import.meta.env.PUBLIC_KLAVIYO_LIST;
     <div class="hb-pdp" data-pdp data-handle={p.handle} data-variants={variantsJson}>
       <div class="hb-gallery">
         <div class="hb-gallery__main">
-          <img data-main class={first.cut ? 'hb-cut' : ''} src={imgSrc(first, 1080)} srcset={imgSet(first)} sizes="(max-width: 900px) 100vw, 640px" width="1080" height="1080" alt={first.alt} fetchpriority="high" />
+          {anyAvif ? (
+            <picture class="hb-pic"><source type="image/avif" data-main-avif srcset={imgAvif(first) || undefined} sizes="(max-width: 900px) 100vw, 640px" /><img data-main class={first.cut ? 'hb-cut' : ''} src={imgSrc(first, 1080)} srcset={imgSet(first)} sizes="(max-width: 900px) 100vw, 640px" width="1080" height="1080" alt={first.alt} fetchpriority="high" /></picture>
+          ) : (
+            <img data-main class={first.cut ? 'hb-cut' : ''} src={imgSrc(first, 1080)} srcset={imgSet(first)} sizes="(max-width: 900px) 100vw, 640px" width="1080" height="1080" alt={first.alt} fetchpriority="high" />
+          )}
         </div>
         {images.length > 1 && (
           <div class="hb-thumbs" role="group" aria-label="Product images" data-thumbs hidden={shown.length < 2}>
             {images.map((im) => {
               const set = im.color ? shownFor(im.color) : shown;
               return (
-                <button type="button" data-thumb={imgSrc(im, 1080)} data-thumbset={imgSet(im)} data-alt={im.alt} data-cut={im.cut ? '1' : '0'} data-color={im.color || undefined}
+                <button type="button" data-thumb={imgSrc(im, 1080)} data-thumbset={imgSet(im)} data-thumbavif={imgAvif(im) || undefined} data-alt={im.alt} data-cut={im.cut ? '1' : '0'} data-color={im.color || undefined}
                   hidden={!!im.color && im.color !== defColor} aria-current={im === first ? 'true' : 'false'} aria-label={`Show image ${set.indexOf(im) + 1} of ${set.length}`}>
                   <img src={imgSrc(im, 240)} srcset={im.cdn ? srcset(im.src, [160, 240]) : undefined} sizes="76px" alt="" width="76" height="76" loading="lazy" />
                 </button>
@@ -375,7 +383,10 @@ const HAS_SIGNUP = !!import.meta.env.PUBLIC_KLAVIYO_LIST;
       const first = root.querySelector('[data-size]') as HTMLElement; first?.focus();
       document.getElementById('hb-size')?.classList.add('is-nudge'); setTimeout(() => document.getElementById('hb-size')?.classList.remove('is-nudge'), 700);
     }
+    const mainAvif = root.querySelector('[data-main-avif]') as HTMLSourceElement | null;
+    function setAvif(v?: string) { if (mainAvif) { if (v) mainAvif.srcset = v; else mainAvif.removeAttribute('srcset'); } }
     function showImage(th: HTMLElement) {
+      setAvif(th.dataset.thumbavif);
       main.src = th.dataset.thumb!; main.srcset = th.dataset.thumbset || ''; main.alt = th.dataset.alt || ''; main.classList.toggle('hb-cut', th.dataset.cut === '1');
       thumbs.forEach((b) => b.setAttribute('aria-current', String(b === th)));
     }
@@ -387,7 +398,7 @@ const HAS_SIGNUP = !!import.meta.env.PUBLIC_KLAVIYO_LIST;
       if (strip) { strip.hidden = vis.length < 2; strip.scrollLeft = 0; }
       if (vis[0]) { showImage(vis[0]); return; }
       const v = variants.find((x) => x.o.Color === c && x.ci);   // no views at all: fall back to the variant photo
-      if (v) { main.src = v.ci!; main.srcset = ''; main.classList.add('hb-cut'); }
+      if (v) { setAvif(); main.src = v.ci!; main.srcset = ''; main.classList.add('hb-cut'); }
     }
     function pickColor(c: HTMLElement) {
       color = c.dataset.color!;
