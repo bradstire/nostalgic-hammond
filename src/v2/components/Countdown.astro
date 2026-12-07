@@ -1,25 +1,28 @@
 ---
 // Last week before the Christmas order-by date (Printful's Dec 9 for US apparel; HOLIDAY_CUTOFF in shared.ts): from 7 days
 // before it to the day itself, the header bar and the gift page's order-by line count the days left. Computed in the
-// visitor's browser on the Pacific date, so no daily push is needed; before and after that window the HTML is unchanged.
+// visitor's browser on the Pacific date, so no daily push is needed; before that window the HTML is unchanged. After the date
+// the two lines are swapped for the after-deadline wording of the Dec 10 patch, covering the hours until that patch deploys.
 // Renders nothing once HOLIDAY_CUTOFF is empty (the Dec 10 patch). Text is matched, not marked, so no other file changes.
-import { HOLIDAY_CUTOFF } from '../data';
+import { HOLIDAY_CUTOFF, SHIP_MAKE } from '../data';
 const CUTOFF_ISO = '2026-12-09';
 ---
 {HOLIDAY_CUTOFF && (
-  <script is:inline define:vars={{ cut: CUTOFF_ISO, label: HOLIDAY_CUTOFF }}>
+  <script is:inline define:vars={{ cut: CUTOFF_ISO, label: HOLIDAY_CUTOFF, make: SHIP_MAKE }}>
     (function () {
       try {
         var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
         var p = today.split('-').map(Number), c = cut.split('-').map(Number);
         var left = Math.round((Date.UTC(c[0], c[1] - 1, c[2]) - Date.UTC(p[0], p[1] - 1, p[2])) / 864e5) + 1;
-        if (left < 1 || left > 7) return;
+        if (left > 7) return;
         var lead = left === 1 ? 'Last day' : left + ' days left';
         var from = 'Order by ' + label;
         document.querySelectorAll('.hb-ann span, .hb-lede strong').forEach(function (e) {
           var t = e.textContent;
           if (t.indexOf(from) !== 0) return;
-          e.textContent = lead + ': o' + t.slice(1);
+          // After the date (Q159): until the Dec 10 patch deploys, the header and gift line stop promising Christmas delivery.
+          if (left < 1) e.textContent = e.closest('.hb-ann') ? 'Made to order in ' + make + ' business days' : 'The ' + label + ' order-by date for Christmas has passed, so a gift ordered now may arrive after December 25.';
+          else e.textContent = lead + ': o' + t.slice(1);
           e.setAttribute('data-countdown', String(left));
         });
       } catch (e) {}
