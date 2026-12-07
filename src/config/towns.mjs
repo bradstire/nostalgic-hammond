@@ -30,14 +30,14 @@ export const towns = {
     // The original split the Greetings print's three sizes into pseudo-products; v2 has one product with a size option
     // (?size= picks it on the product page). Astro URL-encodes the destination itself.
     redirects: {
-      '/ponchatoula': '/places/cave-tangi',
-      '/products/greetings-from-hammond-8x10': '/products/greetings-from-hammond?size=8″×10″',
-      '/products/greetings-from-hammond-11x14': '/products/greetings-from-hammond?size=11″×14″',
-      '/products/greetings-from-hammond-16x20': '/products/greetings-from-hammond?size=16″×20″',
+      '/ponchatoula': '/places/cave-tangi/',
+      '/products/greetings-from-hammond-8x10': '/products/greetings-from-hammond/?size=8″×10″',
+      '/products/greetings-from-hammond-11x14': '/products/greetings-from-hammond/?size=11″×14″',
+      '/products/greetings-from-hammond-16x20': '/products/greetings-from-hammond/?size=16″×20″',
       // Wave-2 listings Brad pulled 10-25 (archived in Shopify): each goes to what replaced it.
-      '/products/casa-de-fresa-hotel-matchbook-tee': '/products/casa-de-fresa-hotel-front-back-tee',   // same mark, on the front
-      '/products/toggery-shop-blade-sign-tee': '/products/toggery-shop-logo-tee',                     // sign merged onto the back
-      '/products/cave-tangi-restaurants-napkin-tee': '/places/cave-tangi',
+      '/products/casa-de-fresa-hotel-matchbook-tee': '/products/casa-de-fresa-hotel-front-back-tee/',   // same mark, on the front
+      '/products/toggery-shop-blade-sign-tee': '/products/toggery-shop-logo-tee/',                     // sign merged onto the back
+      '/products/cave-tangi-restaurants-napkin-tee': '/places/cave-tangi/',
     },
     heroImage: '/images/hero-background.jpg',
     heroPosition: 'center 68%',
@@ -139,9 +139,9 @@ export const towns = {
     strictAssets: true,
     redirects: {
       // Listings retired 10-28 after Brad's wave-2 review (archived in Shopify, reversible): each goes to its place.
-      '/products/duttons-books-sign-tee': '/places/records-books',
-      '/products/a-little-land-and-a-living-postcard-framed-print': '/places/orchard-valley',
-      '/products/burbank-brand-peaches-label-framed-print': '/places/orchard-valley',
+      '/products/duttons-books-sign-tee': '/places/records-books/',
+      '/products/a-little-land-and-a-living-postcard-framed-print': '/places/orchard-valley/',
+      '/products/burbank-brand-peaches-label-framed-print': '/places/orchard-valley/',
     },
     // Launched 10-29 on the free address (Brad's QA + one revision pass done, 21:07 ruling; goal prompt v2).
     launched: true,

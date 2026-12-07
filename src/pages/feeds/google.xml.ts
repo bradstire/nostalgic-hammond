@@ -19,7 +19,7 @@ function itemXml(p: V2Product, v: V2Variant): string {
   const q = new URLSearchParams();
   if (v.options.Color) q.set('color', v.options.Color);
   if (size) q.set('size', size);
-  const link = abs(`/products/${p.handle}${q.toString() ? '?' + q : ''}`);
+  const link = abs(`/products/${p.handle}/${q.toString() ? '?' + q : ''}`);
   // Locally fixed renders (e.g. upright socks) beat Printful's per-variant mockup.
   const fixed = p.images[0]?.url.startsWith('local:');
   const img = !fixed && v.image ? shareImg(v.image) : p.images[0] ? shareImg(p.images[0].url) : null;

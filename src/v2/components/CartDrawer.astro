@@ -89,9 +89,9 @@ const names = Object.fromEntries(all.map((p) => [p.handle, { t: p.baseTitle, c: 
     el.querySelector('[data-subtotal]')!.textContent = fmt(sub);
     lines.innerHTML = cart.lines.map((l) => `
       <div class="hb-line">
-        <a href="/products/${l.handle}" tabindex="-1" aria-hidden="true"><img src="${img(l.image)}" alt="" width="76" height="76" loading="lazy"></a>
+        <a href="/products/${l.handle}/" tabindex="-1" aria-hidden="true"><img src="${img(l.image)}" alt="" width="76" height="76" loading="lazy"></a>
         <div>
-          <a href="/products/${l.handle}" class="hb-line__t" style="text-decoration:none">${esc(lineTitle(l))}</a>
+          <a href="/products/${l.handle}/" class="hb-line__t" style="text-decoration:none">${esc(lineTitle(l))}</a>
           ${lineVariant(l) ? `<div class="hb-line__v">${esc(lineVariant(l))}</div>` : ''}
           <div class="hb-qty" role="group" aria-label="Quantity for ${esc(lineTitle(l))}">
             <button type="button" data-q="${l.id}" data-n="${l.quantity - 1}" data-role="dec" aria-label="Decrease quantity of ${esc(lineTitle(l))}">−</button>
@@ -118,7 +118,7 @@ const names = Object.fromEntries(all.map((p) => [p.handle, { t: p.baseTitle, c: 
     box.innerHTML = `<p class="hb-upsell__h">Add one of these and your order ships free</p>` + picks.map((a) => `
       <div class="hb-upsell__item" data-up-item>
         <img src="${a.img}" alt="" width="56" height="56" loading="lazy" data-up-img>
-        <div class="hb-upsell__t"><a href="/products/${a.handle}">${esc(a.title)}</a><span>${fmt(a.price)}</span></div>
+        <div class="hb-upsell__t"><a href="/products/${a.handle}/">${esc(a.title)}</a><span>${fmt(a.price)}</span></div>
         ${a.variants.length > 1 ? `<label class="hb-sr" for="up-${a.handle}">${a.sized ? 'Size' : 'Color'} for ${esc(a.title)}</label><select id="up-${a.handle}" data-up-sel>${a.sized ? '<option value="">Size</option>' : ''}${a.variants.map((v) => `<option value="${v.id}" data-img="${v.img}">${esc(v.label)}</option>`).join('')}</select>` : ''}
         <button type="button" class="hb-upsell__add" data-up-add="${a.sized ? '' : a.variants[0].id}" data-value="${a.price}" aria-label="Add ${esc(a.title)}">Add</button>
       </div>`).join('') + `<p class="hb-upsell__msg" role="status" aria-live="polite"></p>`;
