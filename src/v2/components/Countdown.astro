@@ -2,7 +2,8 @@
 // Last week before the Christmas order-by date (Printful's Dec 9 for US apparel; HOLIDAY_CUTOFF in shared.ts): from 7 days
 // before it to the day itself, the header bar and the gift page's order-by line count the days left. Computed in the
 // visitor's browser on the Pacific date, so no daily push is needed; before that window the HTML is unchanged. After the date
-// the two lines are swapped for the after-deadline wording of the Dec 10 patch, covering the hours until that patch deploys.
+// the two lines are swapped for the after-deadline wording of the Dec 10 patch, covering the hours until that patch deploys;
+// so are the product page, home gift-pairs, shipping-page and FAQ order-by sentences (Q160).
 // Renders nothing once HOLIDAY_CUTOFF is empty (the Dec 10 patch). Text is matched, not marked, so no other file changes.
 import { HOLIDAY_CUTOFF, SHIP_MAKE } from '../data';
 const CUTOFF_ISO = '2026-12-09';
@@ -24,6 +25,34 @@ const CUTOFF_ISO = '2026-12-09';
           if (left < 1) e.textContent = e.closest('.hb-ann') ? 'Made to order in ' + make + ' business days' : 'The ' + label + ' order-by date for Christmas has passed, so a gift ordered now may arrive after December 25.';
           else e.textContent = lead + ': o' + t.slice(1);
           e.setAttribute('data-countdown', String(left));
+        });
+        if (left >= 1) return;
+        // After the date (Q160): the product page's assure line, the home gift-pairs line, the shipping page's Holidays line and
+        // the arrival FAQ answer get the Dec 10 patch's wording too. The text from the order-by sentence on is cut and replaced.
+        function trim(el, at, add) {
+          var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+          while ((n = w.nextNode())) {
+            var i = n.nodeValue.indexOf(at);
+            if (i < 0) continue;
+            n.nodeValue = n.nodeValue.slice(0, i);
+            var x = n;
+            while (x && x !== el) { while (x.nextSibling) x.parentNode.removeChild(x.nextSibling); x = x.parentNode; }
+            if (add) el.appendChild(document.createTextNode(add));
+            el.setAttribute('data-countdown', '0');
+            return;
+          }
+        }
+        var passed = 'The ' + label + ' order-by date';
+        document.querySelectorAll('.hb-assure li > span').forEach(function (e) {
+          if (e.textContent.indexOf(from) >= 0) trim(e, ' Order by', ' Ordering for Christmas? ' + passed + ' has passed, so it may arrive after December 25.');
+        });
+        var g = document.getElementById('gifts-h');
+        g = g && g.parentNode.querySelector('p');
+        if (g && g.textContent.indexOf(from) >= 0) trim(g, ' Order by', '');
+        document.querySelectorAll('.hb-prose li, details p, .hb-faq p').forEach(function (e) {
+          var t = e.textContent;
+          if (t.indexOf('Holidays: order by ' + label) === 0) trim(e, ' order by', ' t' + passed.slice(1) + ' for Christmas delivery has passed. Orders placed now may arrive after December 25.');
+          else if (t.indexOf('For Christmas delivery, order by ' + label) >= 0) trim(e, ' For Christmas delivery', '');
         });
       } catch (e) {}
     })();
