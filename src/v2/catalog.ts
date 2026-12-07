@@ -162,6 +162,8 @@ const AVIF = new Set<string>(localAvif as string[]);
 export const avifBase = (base: string | null | undefined, widths: number[] = LOCAL_W) => (base && AVIF.has(base) ? widths.map((w) => `${base}-${w}.avif ${w}w`).join(', ') : '');
 /** AVIF srcset matching srcset(url) for a local image, or '' (Shopify CDN images negotiate AVIF themselves). */
 export const avifSet = (url: string) => avifBase(localFor(url));
+/** One AVIF file URL for a local image at the local width that cdn(url, w) picks, or '' (Q154: thumbs, cart add-ons). */
+export const avifAt = (url: string, w: number) => { const loc = localFor(url); return loc && AVIF.has(loc) ? `${loc}-${LOCAL_W.find((x) => x >= w) || 1080}.avif` : ''; };
 export const absImg = (url: string) => { const loc = localFor(url); return loc ? `${loc}-1080.webp` : url; };
 // Share/structured-data image: an opaque JPG on the site's tile colour. Shopify now holds transparent PNG mockups,
 // and transparent images render on black or white unpredictably in link previews.

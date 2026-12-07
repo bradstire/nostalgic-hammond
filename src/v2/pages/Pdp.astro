@@ -8,7 +8,7 @@ import { siteConfig } from '../../config/site.config';
 import { nw } from '../nw';
 import { SHOP_ORDER } from '../data';
 import { category as feedCategory, shipRate } from '../ship';
-import { avifSet, avifBase } from '../catalog';
+import { avifSet, avifBase, avifAt } from '../catalog';
 
 interface Props { p: V2Product }
 const { p } = Astro.props;
@@ -72,6 +72,8 @@ const imgSet = (im: { src: string; cdn: boolean }) => (im.cdn ? srcset(im.src, [
 // AVIF siblings of local images (Q149): the main image's <source> follows the selected thumb (script below).
 const imgAvif = (im: { src: string; cdn: boolean }) => (im.cdn ? avifSet(im.src) : avifBase(im.src, [540, 800]));
 const anyAvif = images.some((im) => imgAvif(im));
+// Thumb AVIF (Q154): the 360w sibling of a local image (knock-outs reached through a Shopify URL included), or ''.
+const thumbAvif = (im: { src: string; cdn: boolean }) => (im.cdn ? avifAt(im.src, 240) : avifBase(im.src, [360]) ? `${im.src}-360.avif` : '');
 const url = `${siteConfig.siteUrl}/products/${p.handle}/`;
 // US Express (Printful flat rate, "US Express Rate (phone number required)") exists only on these products' delivery profiles:
 // #PF-FRG1001 tees $9.99, #PF-FRG1096 snapbacks $11.99, #PF-FRG1042 dad hats $11.99 (Shopify connector, read 2026-12-04 03:3xZ).
@@ -182,7 +184,11 @@ const HAS_SIGNUP = !!import.meta.env.PUBLIC_KLAVIYO_LIST;
               return (
                 <button type="button" data-thumb={imgSrc(im, 1080)} data-thumbset={imgSet(im)} data-thumbavif={imgAvif(im) || undefined} data-alt={im.alt} data-cut={im.cut ? '1' : '0'} data-color={im.color || undefined}
                   hidden={!!im.color && im.color !== defColor} aria-current={im === first ? 'true' : 'false'} aria-label={`Show image ${set.indexOf(im) + 1} of ${set.length}`}>
-                  <img src={imgSrc(im, 240)} srcset={im.cdn ? srcset(im.src, [160, 240]) : undefined} sizes="76px" alt="" width="76" height="76" loading="lazy" />
+                  {thumbAvif(im) ? (
+                    <picture class="hb-pic"><source type="image/avif" srcset={thumbAvif(im)} /><img src={imgSrc(im, 240)} alt="" width="76" height="76" loading="lazy" /></picture>
+                  ) : (
+                    <img src={imgSrc(im, 240)} srcset={im.cdn ? srcset(im.src, [160, 240]) : undefined} sizes="76px" alt="" width="76" height="76" loading="lazy" />
+                  )}
                 </button>
               );
             })}
