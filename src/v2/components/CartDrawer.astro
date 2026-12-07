@@ -2,6 +2,7 @@
 import { FREE_SHIP } from '../data';
 import { getCatalog, cdn, avifAt, money } from '../catalog';
 import { FRAME_SIZE, ADD_ONS, PRODUCT_IMAGES as productImages } from '../data';
+import localAvif from '../local-avif.json';
 // Add-ons offered in the cart to close the free-shipping gap. Only items priced at or above the
 // remaining gap are shown, so "ships free" is always true. Each option keeps its own photo.
 const all = await getCatalog();
@@ -14,9 +15,11 @@ const addOns = ADD_ONS
       .map((v) => ({ id: v.id, label: v.options.Size || v.options.Color || 'One size', img: v.image ? cdn(v.image, 160) : '', av: v.image ? avifAt(v.image, 160) : '' })) }))
   .map((a) => ({ ...a, img: a.variants[0]?.img || a.img, av: a.variants[0]?.img ? a.variants[0].av : a.av }));
 // Display names for cart lines, matching the product pages (Shopify titles carry colour/size suffixes).
+// Local cut-outs that have a 360w AVIF sibling, for the cart line photos (Q158).
+const lineAvif = [...new Set(Object.values(productImages))].filter((b) => (localAvif as string[]).includes(b));
 const names = Object.fromEntries(all.map((p) => [p.handle, { t: p.baseTitle, c: p.colors.length === 1 ? p.colors[0].name : '', f: FRAME_SIZE[p.handle] || '', place: p.place?.slug || '' }]));
 ---
-<dialog class="hb-drawer" id="hb-cart" aria-labelledby="hb-cart-title" data-addons={JSON.stringify(addOns)} data-names={JSON.stringify(names)} data-imgs={JSON.stringify(productImages)}>
+<dialog class="hb-drawer" id="hb-cart" aria-labelledby="hb-cart-title" data-addons={JSON.stringify(addOns)} data-names={JSON.stringify(names)} data-imgs={JSON.stringify(productImages)} data-avif={JSON.stringify(lineAvif)}>
   <div class="hb-drawer__bg" data-cart-close></div>
   <section class="hb-drawer__panel">
     <div class="hb-drawer__head">
@@ -64,6 +67,13 @@ const names = Object.fromEntries(all.map((p) => [p.handle, { t: p.baseTitle, c: 
     const loc = knock[u.split('?')[0].split('/').pop()!.replace(/\.[a-z]+$/i, '')];
     return loc ? `${loc}-360.webp` : u + (u.includes('?') ? '&' : '?') + 'width=160';
   };
+  // Cart line photo (Q158): a local cut-out with an AVIF sibling loads the 360w AVIF, WebP fallback.
+  const lineAv = new Set<string>(JSON.parse(el.dataset.avif || '[]'));
+  const linePic = (u?: string) => {
+    const tag = `<img src="${img(u)}" alt="" width="76" height="76" loading="lazy">`;
+    const loc = u ? knock[u.split('?')[0].split('/').pop()!.replace(/\.[a-z]+$/i, '')] : '';
+    return loc && lineAv.has(loc) ? `<picture class="hb-pic"><source type="image/avif" srcset="${loc}-360.avif">${tag}</picture>` : tag;
+  };
 
   function setCount(n: number) {
     document.querySelectorAll('[data-count]').forEach((c) => { c.setAttribute('data-count', String(n)); c.textContent = String(n); });
@@ -89,7 +99,7 @@ const names = Object.fromEntries(all.map((p) => [p.handle, { t: p.baseTitle, c: 
     el.querySelector('[data-subtotal]')!.textContent = fmt(sub);
     lines.innerHTML = cart.lines.map((l) => `
       <div class="hb-line">
-        <a href="/products/${l.handle}/" tabindex="-1" aria-hidden="true"><img src="${img(l.image)}" alt="" width="76" height="76" loading="lazy"></a>
+        <a href="/products/${l.handle}/" tabindex="-1" aria-hidden="true">${linePic(l.image)}</a>
         <div>
           <a href="/products/${l.handle}/" class="hb-line__t" style="text-decoration:none">${esc(lineTitle(l))}</a>
           ${lineVariant(l) ? `<div class="hb-line__v">${esc(lineVariant(l))}</div>` : ''}
