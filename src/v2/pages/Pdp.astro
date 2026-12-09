@@ -203,6 +203,43 @@ const HAS_SIGNUP = !!import.meta.env.PUBLIC_KLAVIYO_LIST;
           <p class="hb-buy__price" style="margin:12px 0 0" data-price>{money(p.price)}</p>
           <p class="hb-buy__ship">Free US shipping on orders ${FREE_SHIP}+{isHat ? ' · One size, adjustable strap' : ''}{p.type === 'Framed print' && FRAME_SIZE[p.handle] ? ` · ${FRAME_SIZE[p.handle]}` : ''}</p>
           {EXPRESS_US.has(p.handle) && <p class="hb-note" style="margin:4px 0 0" data-express>US Express shipping is offered at checkout for this item: 1–3 business days after it ships (phone number required).</p>}
+          {/* Last Christmas dates after the Dec 9 apparel date (Q165): Printful's page (https://www.printful.com/holiday-order-deadlines,
+              read 2026-12-09 23:3xZ, Christmas 2026, fulfilled in and shipped to the US) gives Express Dec 15 for apparel and for home &
+              living and accessories, and Standard Dec 10 for home & living. Hidden in the HTML; the dated script below shows each line
+              only between its dates (Pacific), so neither needs a push to appear or to go. */}
+          {EXPRESS_US.has(p.handle) && <p class="hb-note" style="margin:4px 0 0" hidden data-xmas-from="2026-12-10" data-xmas-to="2026-12-15"><strong>Need it by Christmas?</strong> Choose US Express at checkout by December 15: that is Printful's last day for Express to arrive by December 25. A cart with an item that has no Express option ships Standard.</p>}
+          {p.type === 'Framed print' && <p class="hb-note" style="margin:4px 0 0" hidden data-xmas-from="2026-12-10" data-xmas-to="2026-12-10" data-xmas-frame><strong>Still in time for Christmas:</strong> Printful's last day for framed prints with standard US shipping is today, December 10.</p>}
+          <script is:inline>
+            /* Q165: show [data-xmas-from]/[data-xmas-to] lines only between those dates (Pacific). On a framed print on its last day,
+               drop the "order-by date has passed" sentence that the countdown script or the Dec 10 patch adds to the assure line; on an
+               Express item, say that sentence is about standard shipping. */
+            (function () {
+              try {
+                var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+                var frame = false, express = false;
+                document.querySelectorAll('[data-xmas-from]').forEach(function (e) {
+                  if (today >= e.getAttribute('data-xmas-from') && today <= e.getAttribute('data-xmas-to')) {
+                    e.hidden = false;
+                    if (e.hasAttribute('data-xmas-frame')) frame = true; else express = true;
+                  } else e.remove();
+                });
+                if (!frame && !express) return;
+                var fix = function () {
+                  document.querySelectorAll('.hb-assure li > span').forEach(function (sp) {
+                    if (frame) sp.querySelectorAll('span').forEach(function (c) { if (c.parentNode === sp && c.textContent.indexOf('Ordering for Christmas?') >= 0) c.remove(); });
+                    var w = document.createTreeWalker(sp, NodeFilter.SHOW_TEXT), n;
+                    while ((n = w.nextNode())) {
+                      var i = n.nodeValue.indexOf(' Ordering for Christmas?');
+                      if (i >= 0 && frame) n.nodeValue = n.nodeValue.slice(0, i);
+                      else if (express) n.nodeValue = n.nodeValue.replace('has passed, so it may arrive', 'has passed, so with standard shipping it may arrive');
+                    }
+                  });
+                };
+                document.addEventListener('DOMContentLoaded', fix);
+                window.addEventListener('load', fix);
+              } catch (e) {}
+            })();
+          </script>
         </div>
 
         {isFamily && (
