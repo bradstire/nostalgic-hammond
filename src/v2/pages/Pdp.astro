@@ -2,7 +2,7 @@
 import V2Layout from '../V2Layout.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { getCatalog, cdn, srcset, money, storyOf, specsOf, shareImg, hasShare, localFor, isCut, type V2Product, type V2Image } from '../catalog';
-import { FREE_SHIP, HOLIDAY_CUTOFF, SIZE_CHART, SOCK_CHART, FRAME_SIZE, MEMBER_LABEL, SHIP_MAKE, SHIP_TRANSIT, NOTE_BY_PREFIX, HIDDEN_FROM_GRID, PAIRS, blankFor, START_HERE, MATE_FALLBACK, nameFor } from '../data';
+import { FREE_SHIP, HOLIDAY_CUTOFF, HOLIDAY_PASSED, HOLIDAY_PASSED_UNTIL, SIZE_CHART, SOCK_CHART, FRAME_SIZE, MEMBER_LABEL, SHIP_MAKE, SHIP_TRANSIT, NOTE_BY_PREFIX, HIDDEN_FROM_GRID, PAIRS, blankFor, START_HERE, MATE_FALLBACK, nameFor } from '../data';
 import { clip } from '../clip';
 import { siteConfig } from '../../config/site.config';
 import { nw } from '../nw';
@@ -310,7 +310,7 @@ const HAS_SIGNUP = !!import.meta.env.PUBLIC_KLAVIYO_LIST;
         {HAS_SIGNUP && <p class="hb-note" style="margin:0"><a class="hb-link" href="#hb-foot-email" data-focus-signup>Get 15% off your first order</a> when you join our email list.</p>}
 
         <ul class="hb-assure">
-          <li><Fragment set:html={check} /><span><strong>Made to order for you.</strong> Ships in <span class="hb-nw">{SHIP_MAKE} business days</span>, then <span class="hb-nw">{SHIP_TRANSIT} business days</span> to most US addresses. Order by <span class="hb-nw">{HOLIDAY_CUTOFF}</span> for Christmas.</span></li>
+          <li><Fragment set:html={check} /><span><strong>Made to order for you.</strong> Ships in <span class="hb-nw">{SHIP_MAKE} business days</span>, then <span class="hb-nw">{SHIP_TRANSIT} business days</span> to most US addresses.{HOLIDAY_CUTOFF && <Fragment> Order by <span class="hb-nw">{HOLIDAY_CUTOFF}</span> for Christmas.</Fragment>}{!HOLIDAY_CUTOFF && HOLIDAY_PASSED && <span data-until={HOLIDAY_PASSED_UNTIL}> Ordering for Christmas? The {HOLIDAY_PASSED} order-by date has passed, so it may arrive after <span class="hb-nw">December 25</span>.</span>}</span></li>
           <li><Fragment set:html={check} /><span><strong>Misprinted or damaged?</strong> We replace it free. <a class="hb-link" href="/shipping-returns">Returns policy</a></span></li>
           <li><Fragment set:html={check} /><span><strong>Secure checkout</strong> by Shopify: Shop Pay, Apple Pay, Google Pay, PayPal and cards.</span></li>
         </ul>

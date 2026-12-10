@@ -1,5 +1,5 @@
 ---
-import { FREE_SHIP, HOLIDAY_CUTOFF } from '../data';
+import { FREE_SHIP, HOLIDAY_CUTOFF, SHIP_MAKE } from '../data';
 import { siteConfig } from '../../config/site.config';
 const links = [
   { href: '/shop', label: 'Shop all' },
@@ -9,7 +9,7 @@ const links = [
 ];
 ---
 <aside class="hb-ann" aria-label="Store announcement">
-  <strong>Free US shipping on ${FREE_SHIP}+</strong><span aria-hidden="true"> · </span><span>Order by {HOLIDAY_CUTOFF} for Christmas</span>
+  <strong>Free US shipping on ${FREE_SHIP}+</strong>{HOLIDAY_CUTOFF && <Fragment><span aria-hidden="true"> · </span><span>Order by {HOLIDAY_CUTOFF} for Christmas</span></Fragment>}{!HOLIDAY_CUTOFF && <Fragment><span aria-hidden="true"> · </span><span>Made to order in {SHIP_MAKE} business days</span></Fragment>}
 </aside>
 <header class="hb-header">
   <div class="hb-wrap hb-header__in">

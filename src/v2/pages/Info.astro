@@ -1,7 +1,7 @@
 ---
 import V2Layout from '../V2Layout.astro';
 import { OPERATOR } from '../shared';
-import { FAQ, FREE_SHIP, HOLIDAY_CUTOFF, COPY } from '../data';
+import { FAQ, FREE_SHIP, HOLIDAY_CUTOFF, HOLIDAY_PASSED, HOLIDAY_PASSED_UNTIL, COPY } from '../data';
 import { siteConfig } from '../../config/site.config';
 // Town-specific /about body (src/v2/towns/<town>/About.astro).
 import About from '@town/About.astro';
@@ -64,7 +64,8 @@ const jsonld = page === 'faq' ? [{ '@context': 'https://schema.org', '@type': 'F
             <li><strong>Free US shipping</strong> on orders of ${FREE_SHIP} or more after discounts. Under ${FREE_SHIP}, shipping is calculated at checkout before you pay.</li>
             <li><strong>Production:</strong> most orders ship in 2–5 business days.</li>
             <li><strong>Delivery:</strong> usually 3–4 business days to most US addresses after your order ships. You'll get a tracking link by email.</li>
-            <li><strong>Holidays:</strong> order by {HOLIDAY_CUTOFF} with standard shipping for Christmas delivery.</li>
+            {HOLIDAY_CUTOFF && <li><strong>Holidays:</strong> order by {HOLIDAY_CUTOFF} with standard shipping for Christmas delivery.</li>}
+            {!HOLIDAY_CUTOFF && HOLIDAY_PASSED && <li data-until={HOLIDAY_PASSED_UNTIL}><strong>Holidays:</strong> the {HOLIDAY_PASSED} order-by date for Christmas delivery has passed. Orders placed now may arrive after December 25.</li>}
             <li>Items in one order may ship separately and arrive on different days.</li>
             <li>We currently ship to US addresses only.</li>
           </ul>

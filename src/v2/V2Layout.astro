@@ -68,6 +68,8 @@ const ogAlt = Astro.props.imageAlt || title || siteConfig.brandName;
     {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
     <script is:inline>
       window.nhTrack = window.nhTrack || function () {};
+      /* Dated notes: anything with data-until="YYYY-MM-DD" is removed after that day (Pacific). */
+      document.addEventListener('DOMContentLoaded', function () { document.querySelectorAll('[data-until]').forEach(function (e) { if (Date.now() > Date.parse(e.getAttribute('data-until') + 'T23:59:59-08:00')) e.remove(); }); });
       /* Internal-traffic flag + first-touch source (NT goal ledger).
          ?hq=1 marks this browser as HQ/QA (no pixel events, carts tagged "hq"); ?hq=0 clears it.
          Headless/automated browsers are treated as internal too. */

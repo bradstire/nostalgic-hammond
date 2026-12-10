@@ -6,8 +6,13 @@ export const OPERATOR = { name: 'Nostalgic Provisions', address: '823 Highland A
 // Printful "Holiday order deadlines 2026" (https://www.printful.com/holiday-order-deadlines, read 2026-11-20, Christmas 2026,
 // fulfilled in and shipped to the US, standard shipping): Apparel Dec 09, Home & Living and accessories Dec 10. Deadlines close at
 // end of day Pacific; a mixed order follows its earliest category, so the sites quote Dec 9. Printful calls these estimates and
-// may change them. Remove or soften this copy after Dec 9.
-export const HOLIDAY_CUTOFF = 'December 9';
+// may change them. Every order-by line on the sites reads this constant and disappears while it is empty: set it to '' the day
+// after the deadline, and to the new date next season.
+export const HOLIDAY_CUTOFF: string = '';
+// After the deadline: while HOLIDAY_CUTOFF is empty and this is set, the product page, gift page and shipping page say the
+// order-by date has passed (Printful's page gives no later date and no express date for US orders; read 2026-11-25). The note
+// carries data-until and the layout removes it in the browser after that day, so no push is needed on Dec 26. Set to '' next season.
+export const HOLIDAY_PASSED: string = 'December 9'; export const HOLIDAY_PASSED_UNTIL = '2026-12-25';
 // Printful: fulfillment 2–5 business days; US standard shipping 3–4 business days after fulfillment.
 export const SHIP_MAKE = '2–5'; export const SHIP_TRANSIT = '3–4';
 
