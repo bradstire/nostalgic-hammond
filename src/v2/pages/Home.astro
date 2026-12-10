@@ -5,6 +5,7 @@ import { getCatalog, cdn, srcset, money, avifSet } from '../catalog';
 import Pic from '../components/Pic.astro';
 import { START_HERE, AUTO_START, PAIRS, FAQ, FREE_SHIP, TYPE_ORDER, TYPE_SLUG, TYPE_IMG, HOLIDAY_CUTOFF, PLACE_DIR, COPY, livePlaces, storyCount, numWord, typePhrase } from '../data';
 import { nw } from '../nw';
+import { EXPRESS_US } from '../express';
 import { siteConfig } from '../../config/site.config';
 // Town-specific home sections (src/v2/towns/<town>/): hero (+ its <head> preloads), a band under "Start here", the sources story.
 import HeroHead from '@town/HeroHead.astro';
@@ -35,6 +36,8 @@ const pairs = PAIRS.map((pr) => {
 }).filter((pr) => pr.items.length === 2);
 const pairTotals = pairs.map((pr) => pr.items.reduce((sum: number, it: any) => sum + it.def.price, 0));
 const pairFrom = Math.min(...pairTotals);
+// Q174: Dec 10-15 (Pacific) every pair mixes a Standard-only tee with an Express hat, so a pair ships Standard; name the Express items.
+const pairExpress = [...new Map(pairs.flatMap((pr) => pr.items).filter((it: any) => EXPRESS_US.has(it.p.handle)).map((it: any) => [it.p.baseTitle, it.p])).values()];
 const typeImg = TYPE_IMG;
 const placeCta = (slug: string) => {
   const items = leads.filter((p) => p.place?.slug === slug);
@@ -119,6 +122,13 @@ const HAS_SIGNUP = !!import.meta.env.PUBLIC_KLAVIYO_LIST;
         </div>
         <a class="hb-link" href="/gifts">All gift picks</a>
       </div>
+      {pairExpress.length > 0 && <p hidden data-xmas-pairs style="margin:-8px 0 18px"><strong>Still for Christmas:</strong> a pair ships Standard and may arrive after December 25, because US Express is offered only when every item in the cart has it. The {pairExpress.map((p: any, i: number) => <Fragment>{i > 0 && (i === pairExpress.length - 1 ? ' and ' : ', ')}<a class="hb-link" href={`/products/${p.handle}/`}>{p.baseTitle}</a></Fragment>)} {pairExpress.length > 1 ? 'have' : 'has'} US Express on {pairExpress.length > 1 ? 'their' : 'its'} own: choose it at checkout by December 15. <a class="hb-link" href="/gifts/">More Express picks</a>.</p>}
+      <script is:inline>
+        /* Q174: show the pairs' Express note Dec 10-15 (Pacific); remove it outside those dates. */
+        (function () { try { var e = document.querySelector('[data-xmas-pairs]'); if (!e) return;
+          var d = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+          if (d < '2026-12-10' || d > '2026-12-15') e.remove(); else e.hidden = false; } catch (x) {} })();
+      </script>
       <div class="hb-pairs">
         {pairs.map((pr, pi) => {
           const total = pr.items.reduce((sum: number, it: any) => sum + it.def.price, 0);
