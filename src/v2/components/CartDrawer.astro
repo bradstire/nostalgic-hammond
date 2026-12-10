@@ -3,6 +3,7 @@ import { FREE_SHIP } from '../data';
 import { getCatalog, cdn, avifAt, money } from '../catalog';
 import { FRAME_SIZE, ADD_ONS, PRODUCT_IMAGES as productImages } from '../data';
 import localAvif from '../local-avif.json';
+import { EXPRESS_US } from '../express';
 // Add-ons offered in the cart to close the free-shipping gap. Only items priced at or above the
 // remaining gap are shown, so "ships free" is always true. Each option keeps its own photo.
 const all = await getCatalog();
@@ -19,7 +20,7 @@ const addOns = ADD_ONS
 const lineAvif = [...new Set(Object.values(productImages))].filter((b) => (localAvif as string[]).includes(b));
 const names = Object.fromEntries(all.map((p) => [p.handle, { t: p.baseTitle, c: p.colors.length === 1 ? p.colors[0].name : '', f: FRAME_SIZE[p.handle] || '', place: p.place?.slug || '' }]));
 ---
-<dialog class="hb-drawer" id="hb-cart" aria-labelledby="hb-cart-title" data-addons={JSON.stringify(addOns)} data-names={JSON.stringify(names)} data-imgs={JSON.stringify(productImages)} data-avif={JSON.stringify(lineAvif)}>
+<dialog class="hb-drawer" id="hb-cart" aria-labelledby="hb-cart-title" data-addons={JSON.stringify(addOns)} data-names={JSON.stringify(names)} data-imgs={JSON.stringify(productImages)} data-avif={JSON.stringify(lineAvif)} data-express={JSON.stringify([...EXPRESS_US])}>
   <div class="hb-drawer__bg" data-cart-close></div>
   <section class="hb-drawer__panel">
     <div class="hb-drawer__head">
@@ -51,6 +52,11 @@ const names = Object.fromEntries(all.map((p) => [p.handle, { t: p.baseTitle, c: 
   const el = document.getElementById('hb-cart') as HTMLDialogElement;
   type AddOn = { handle: string; title: string; price: number; img: string; type: string; place: string; sized: boolean; variants: { id: string; label: string; img: string }[] };
   const addOns: AddOn[] = JSON.parse(el.dataset.addons || '[]');
+  // Q172: Dec 10-15 (Pacific, browser clock) the cart says whether US Express (Printful's Christmas Express date: Dec 15)
+  // is open to this cart: Printful offers Express only when every item has it, so a mixed cart ships Standard.
+  const EXP = new Set<string>(JSON.parse(el.dataset.express || '[]'));
+  const xmasOn = () => { try { const d = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); return d >= '2026-12-10' && d <= '2026-12-15'; } catch { return false; } };
+  const allExpress = () => !!cart && cart.count > 0 && cart.lines.every((l) => EXP.has(l.handle));
   const names: Record<string, { t: string; c: string; f: string; place: string }> = JSON.parse(el.dataset.names || '{}');
   const lineTitle = (l: { handle: string; title: string }) => names[l.handle]?.t || l.title;
   const lineVariant = (l: { handle: string; variantTitle: string }) => {
@@ -111,8 +117,18 @@ const names = Object.fromEntries(all.map((p) => [p.handle, { t: p.baseTitle, c: 
           <div><button type="button" class="hb-line__rm" data-q="${l.id}" data-n="0" data-role="rm">Remove<span class="hb-sr"> ${esc(lineTitle(l))}${lineVariant(l) ? ', ' + esc(lineVariant(l)) : ''}</span></button></div>
         </div>
         <div style="font-weight:700">${fmt(l.price * l.quantity)}</div>
-      </div>`).join('');
+      </div>`).join('') + xmasNote();
     renderUpsell(left);
+  }
+  function xmasNote() {
+    if (!cart || !xmasOn()) return '';
+    const exp = cart.lines.filter((l) => EXP.has(l.handle));
+    if (!exp.length) return '';
+    const non = [...new Set(cart.lines.filter((l) => !EXP.has(l.handle)).map((l) => lineTitle(l)))];
+    const txt = !non.length
+      ? `<strong>Need it by Christmas?</strong> Every item in your cart offers US Express: choose it at checkout by December 15 (1–3 business days after it ships; phone number required).`
+      : `<strong>For Christmas:</strong> US Express is offered at checkout only when every item has it. ${non.map(esc).join(', ')} ${non.length > 1 ? 'have' : 'has'} no Express option, so this cart ships Standard and may arrive after December 25.`;
+    return `<p class="hb-note" data-xmas-cart style="margin:10px 0 0">${txt}</p>`;
   }
   function renderUpsell(left: number) {
     const box = el.querySelector('[data-upsell]') as HTMLElement;
@@ -120,7 +136,9 @@ const names = Object.fromEntries(all.map((p) => [p.handle, { t: p.baseTitle, c: 
     // cheapest add-ons that clear the gap, one per product type
     const seen = new Set<string>();
     const places = new Set(cart?.lines.map((l) => names[l.handle]?.place).filter(Boolean));
-    const picks = left > 0 ? addOns.filter((a) => !inCart.has(a.handle) && a.variants.length && a.price >= left)
+    // Q172: while Express is open, an all-Express cart is offered only add-ons that keep Express.
+    const keepExp = xmasOn() && allExpress();
+    const picks = left > 0 ? addOns.filter((a) => !inCart.has(a.handle) && a.variants.length && a.price >= left && (!keepExp || EXP.has(a.handle)))
       .sort((x, y) => (places.has(y.place) ? 1 : 0) - (places.has(x.place) ? 1 : 0) || x.price - y.price)
       .filter((a) => (seen.has(a.type) ? false : (seen.add(a.type), true))).slice(0, 2) : [];
     if (!picks.length) { box.hidden = true; box.innerHTML = ''; return; }
