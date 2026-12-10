@@ -8,7 +8,8 @@ import { siteConfig } from '../../config/site.config';
 const leads = (await getCatalog()).filter((p) => p.lead);
 const order = [...START_HERE, ...SHOP_ORDER];
 const rank = (p: any) => { const i = order.indexOf(p.handle); return i < 0 ? 1e4 : i; };
-const picks = [...leads].sort((a, b) => rank(a) - rank(b)).slice(0, 8);
+// Q61: a lead with nothing in stock sorts behind the buyable ones before the cut to 8.
+const picks = [...leads].sort((a, b) => (a.available === b.available ? 0 : a.available ? -1 : 1) || rank(a) - rank(b)).slice(0, 8);
 import { EXPRESS_US } from '../express';
 // Q167: the gift picks (else the town's other designs) that offer US Express, for the Dec 10-15 line below.
 const expressPicks = picks.filter((p) => EXPRESS_US.has(p.handle));
