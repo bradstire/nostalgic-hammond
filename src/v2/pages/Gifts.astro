@@ -9,6 +9,10 @@ const leads = (await getCatalog()).filter((p) => p.lead);
 const order = [...START_HERE, ...SHOP_ORDER];
 const rank = (p: any) => { const i = order.indexOf(p.handle); return i < 0 ? 1e4 : i; };
 const picks = [...leads].sort((a, b) => rank(a) - rank(b)).slice(0, 8);
+import { EXPRESS_US } from '../express';
+// Q167: the gift picks (else the town's other designs) that offer US Express, for the Dec 10-15 line below.
+const expressPicks = picks.filter((p) => EXPRESS_US.has(p.handle));
+const expressList = (expressPicks.length ? expressPicks : [...leads].sort((a, b) => rank(a) - rank(b)).filter((p) => EXPRESS_US.has(p.handle))).slice(0, 4);
 const town = siteConfig.townName;
 const from = /^San /.test(town) ? `the ${town}` : town;
 const title = `Gifts for someone from ${from}`;
@@ -30,6 +34,19 @@ const jsonld = [{
       <div class="hb-grid" style="margin-top:26px">
         {picks.map((p, i) => <div><ProductCard p={p} eager={i < 4} /></div>)}
       </div>
+      {expressList.length > 0 && <p class="hb-lede" hidden data-xmas-from="2026-12-10" data-xmas-to="2026-12-15" data-xmas-gift><strong>Still for Christmas:</strong> choose US Express at checkout by December 15, Printful's last day for Express to arrive by December 25. It is offered on {expressPicks.length ? '' : 'tees and hats such as '}{expressList.map((p, i) => <Fragment>{i > 0 && (i === expressList.length - 1 ? ' and ' : ', ')}<a class="hb-link" href={`/products/${p.handle}/`}>{p.baseTitle}</a></Fragment>)}; a cart with an item that has no Express option ships Standard.</p>}
+      <script is:inline>
+        /* Q167: show the Express line Dec 10-15 (Pacific) under the order-by lede; remove it outside those dates. No push needed. */
+        (function () {
+          try {
+            var e = document.querySelector('[data-xmas-gift]'); if (!e) return;
+            var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+            if (today < e.getAttribute('data-xmas-from') || today > e.getAttribute('data-xmas-to')) { e.remove(); return; }
+            var l = document.querySelectorAll('.hb-lede:not([data-xmas-gift])'); if (l.length) l[l.length - 1].after(e);
+            e.hidden = false;
+          } catch (x) {}
+        })();
+      </script>
       <p style="margin-top:32px;display:flex;gap:12px;flex-wrap:wrap">
         <a class="hb-btn hb-btn--primary" href="/#gifts">Gift pairs that ship free</a>
         <a class="hb-btn hb-btn--ghost" href="/shop">Shop all {leads.length} designs</a>
