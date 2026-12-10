@@ -1021,7 +1021,7 @@ export const sfv: TownContent = {
   SOCK_FIX: [], SOCK_DIR: '/images/sfv/socks',
   STALE_IMAGE: null,
   PLACE_DIR: '/images/sfv/places',
-  ADD_ONS: ['van-nuys-blvd-cruise-night-hat', 'van-nuys-blvd-cruise-night-tee', 'fm-station-north-hollywood-tee', 'lankershim-van-nuys-ranchos-postcard-framed-print'],
+  ADD_ONS: ['van-nuys-blvd-cruise-night-hat', 'van-nuys-blvd-cruise-night-tee', 'fm-station-north-hollywood-tee', 'lankershim-van-nuys-ranchos-postcard-framed-print', 'biffs-restaurants-menu-tee'],
   MATE_FALLBACK: { Tee: 'van-nuys-blvd-cruise-night-hat', Hat: 'van-nuys-blvd-cruise-night-tee', 'Framed print': 'fm-station-north-hollywood-tee' },
   TYPE_IMG: { Tee: 'fm-station-north-hollywood-tee', Hat: 'van-nuys-blvd-cruise-night-hat', 'Framed print': 'lankershim-van-nuys-ranchos-postcard-framed-print' },
   COPY: {
