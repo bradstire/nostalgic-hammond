@@ -14,6 +14,7 @@ const all = await getCatalog();
 const rank = (h: string) => { const i = SHOP_ORDER.indexOf(h); return i < 0 ? 1e4 : i; };
 const parent = pl.parent ? PLACES.find((x) => x.slug === pl.parent) || null : null;
 const names = liveNames(all).filter((n) => n.parent === pl.slug);
+const siblings = parent ? liveNames(all).filter((n) => n.parent === parent.slug && n.slug !== pl.slug) : [];
 const items = all.filter((p) => p.lead && (parent ? inName(pl, p.handle) : p.place?.slug === pl.slug)).sort((a, b) => TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type) || rank(a.handle) - rank(b.handle));
 const others = livePlaces(all).filter((x) => x.slug !== pl.slug);
 const big = !!pl.tileTall;
@@ -67,7 +68,7 @@ const jsonld = [{
       <div class="hb-head"><h2 class="hb-h2" id="pieces-h" set:html={nw(pl.catchAll ? pl.short : `${pl.short.startsWith('The ') ? pl.short : 'The ' + pl.short} collection`)} />{pl.note && <p class="hb-note" style="margin:0">{pl.note}</p>}</div>
       <div class={`hb-grid${items.length <= 2 ? ' hb-grid--few' : ''}`}>{items.map((p, i) => <div><ProductCard p={p} eager={i < 2} /><Colorways p={p} /></div>)}</div>
       {names.length > 0 && <p class="hb-note" style="margin-top:18px" data-name-links>The full story: {names.map((n, i) => <Fragment>{i > 0 && ' · '}<a class="hb-link" href={`/places/${n.slug}`}>{n.short}</a></Fragment>)}</p>}
-      {parent && <p class="hb-note" style="margin-top:18px" data-parent>Part of <a class="hb-link" href={`/places/${parent.slug}`}>{parent.short}</a>.</p>}
+      {parent && <p class="hb-note" style="margin-top:18px" data-parent>Part of <a class="hb-link" href={`/places/${parent.slug}`}>{parent.short}</a>.{siblings.length > 0 && <Fragment> See also: {siblings.map((n, i) => <Fragment>{i > 0 && ' · '}<a class="hb-link" href={`/places/${n.slug}`}>{n.short}</a></Fragment>)}.</Fragment>}</p>}
       <aside class="hb-sources" aria-labelledby="src-h">
         <h3 id="src-h">{sources.length ? 'Sources' : 'Know more?'}</h3>
         {sources.length > 0 && <ul>{sources.map((s) => <li>{s.url ? <a class="hb-link" href={s.url} rel="nofollow noopener">{s.label}</a> : s.label}</li>)}</ul>}
