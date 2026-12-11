@@ -145,6 +145,8 @@ const PLACES: Place[] = [
       // [brief] https://hammondhistoricdistrict.org/tour-toggery
       'The Toggery Shop sold men\'s clothing at 105 W. Thomas St. in downtown Hammond until it closed in 2002.',
       'The shop dates from the 1930s. A fire destroyed the building\'s facade in 1947, and its Art Deco neon blade sign, put up when the front was rebuilt, still hangs downtown in the Hammond Historic District.',
+      // [Q180] hammondhistoricdistrict.org tour stop 13; myhammond.com historic district text (1930-44 landmarks)
+      'The building is Stop 13 on the Hammond Historic District walking tour: basket-weave brickwork on the second story and wine-colored Carrara glass framing the big storefront windows. The district\'s history counts it among the landmarks of its 1930s buildings, for that brickwork, the glass front and the neon sign.',
       // [brief] wave 2 art: sign redrawn flat; logotype traced from the shop's ad
       'Our designs follow the sign and the logotype from one of the shop\'s own ads.',
     ],
@@ -152,10 +154,13 @@ const PLACES: Place[] = [
       { k: 'Address', v: '105 W. Thomas St.' },
       { k: 'Closed', v: '2002' },
       { k: 'Sign', v: 'Art Deco neon, after the 1947 fire' },
+      { k: 'Storefront', v: 'Wine-colored Carrara glass' },
+      { k: 'Walking tour', v: 'Stop 13, Hammond Historic District' },
     ],
     sources: [
       { label: 'Hammond Historic District walking tour: the Toggery Shop', url: 'https://hammondhistoricdistrict.org/tour-toggery' },
       { label: 'RoadsideArchitecture.com, Louisiana signs: Toggery Shop (the 1947 fire, the sign, the 2002 closing)', url: 'https://www.roadarch.com/signs/la.html' },
+      { label: 'Tangipahoa Parish (myhammond.com): Hammond Historic District, the 1930s landmarks', url: 'https://myhammond.com/tangi/historic/hammond-historic-district' },
     ],
     // GSC Nov 4 - Dec 1: 18 impressions, 0 clicks; queries "toggery shop", "toggery hours". Say up front that it is history (Q124).
     seoTitle: 'The Toggery Shop, Hammond (closed 2002)',
