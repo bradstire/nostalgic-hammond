@@ -21,8 +21,10 @@ const PLACES: Place[] = [
     story: [
       // [repo] ponchatoula.astro + product copy ("on the road to Hammond", "Drink. Dine. Dance.")
       'The Cave Tangi opened in October 1938 on Highway 51, just north of Ponchatoula on the road to Hammond. It was a nightclub and restaurant: drink, dine, dance.',
-      // [repo] ponchatoula.astro
-      'A little more than ten years later, in July 1949, the Cave Tangi Drive-In opened across the road. Its last advertised show was in September 1957.',
+      // [repo] ponchatoula.astro; Cinema Treasures 70811 (read 12-11: July 21, 1949, vacant land across the street, 300 cars, "second largest screen of any Drive-In")
+      'A little more than ten years later, on July 21, 1949, the Cave Tangi Drive-In opened on the vacant land across the road. It held 300 cars and boasted of the second-largest screen of any drive-in.',
+      // Cinema Treasures 70811 (read 12-11): Baton Rouge restaurant, last show Sept. 22, 1957, demolished in the 1960s
+      'The club\'s founder later moved to Baton Rouge to open a Cave Tangi restaurant there. The drive-in\'s last advertised show was on September 22, 1957; it does not appear to have reopened and was torn down in the 1960s.',
     ],
     storyIf: [{
       // [brief] the restaurants' napkin (IMG_7198): rooster art, Baton Rouge and Ponchatoula locations
@@ -34,6 +36,7 @@ const PLACES: Place[] = [
       { k: 'Opened', v: 'October 1938' },
       { k: 'Where', v: 'Highway 51, north of Ponchatoula' },
       { k: 'Drive-in', v: 'July 1949 to September 1957' },
+      { k: 'Drive-in capacity', v: '300 cars' },
     ],
     sources: [
       // [art] the inlaid floor medallion in the hero photo reads "CAVE TANGI 1938 OCT-1"
@@ -175,14 +178,17 @@ const PLACES: Place[] = [
     era: '1968–1992',
     line: 'The Joy, later the Galaxy: a drive-in on Natchez Street, 1968 to 1992.',
     story: [
-      // [brief] https://drive-ins.com/wiki/latjoyd/galaxy-drive-in-theater
-      'The Joy Drive-In opened in November 1968 with one screen and added a second in 1974. It went dark in 1984, reopened in 1989 as the Galaxy and closed for good in 1992. It has since been demolished.',
+      // Cinema Treasures 43614 (read 12-11): opened Nov. 7, 1968, single screen, 600 cars, twinned Dec. 6, 1974; drive-ins.com: 2 screens, 600 cars
+      'The Joy Drive-In opened on November 7, 1968 with a single screen and room for 600 cars. It was twinned on December 6, 1974, and ran as the Joy Twin.',
+      // [brief] https://drive-ins.com/wiki/latjoyd/galaxy-drive-in-theater; Cinema Treasures 43614
+      'It went dark in 1984, reopened in 1989 as the Galaxy and closed for good in 1992. It has since been demolished.',
       // [art] both passes
       'Our tees follow the theatre\'s driver\'s courtesy passes.',
     ],
     facts: [
       { k: 'Opened', v: '1968, as the Joy' },
-      { k: 'Second screen', v: '1974' },
+      { k: 'Capacity', v: '600 cars' },
+      { k: 'Second screen', v: 'December 1974' },
       { k: 'The Galaxy', v: '1989 to 1992' },
       { k: 'Closed', v: '1992' },
     ],
