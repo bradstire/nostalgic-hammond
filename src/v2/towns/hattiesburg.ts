@@ -14,10 +14,15 @@ const PLACES: Place[] = [
     story: [
       'The Beverly Drive-In Theatre opened on May\u00a029, 1948, and ran until 1987. It reopened in 2001; Hurricane Katrina badly damaged it in 2005 and it never recovered.',
       'The Beverly was listed on the National Register of Historic Places in 2008. A fire destroyed what was left in 2010, and the site is now the Village at the Beverly apartments.',
+      // [Q181] Wikipedia: Beverly Drive-In Theatre (read 2026-12-11 in the built-in browser; cites the NRHP registration form and Cinema Treasures)
+      'The main screen measured 105 by 75 feet, with paved parking for 500 cars, and the back of the screen tower carried the Beverly name in neon with a moon and shooting stars. The original owners built their home beneath the main screen, and the theatre was named for one of their daughters. A second screen, 80 by 40 feet, was added in March 1979.',
+      'By 2005 the Beverly was the oldest drive-in still operating in Mississippi. In 2007 the Mississippi Heritage Trust named it one of the ten most endangered historic places in the state.',
       'Our lettering is redrawn from the theatre\'s marquee script.',
     ],
     facts: [
       { k: 'Opened', v: 'May 29, 1948' },
+      { k: 'Main screen', v: '105 × 75 ft, 500 cars' },
+      { k: 'Second screen', v: 'March 1979' },
       { k: 'National Register', v: '2008' },
       { k: 'Today', v: 'Village at the Beverly apartments' },
     ],
