@@ -5,7 +5,7 @@ import { getCatalog, cdn, srcset, money, avifSet } from '../catalog';
 import Pic from '../components/Pic.astro';
 import { START_HERE, AUTO_START, PAIRS, FAQ, FREE_SHIP, TYPE_ORDER, TYPE_SLUG, TYPE_IMG, HOLIDAY_CUTOFF, PLACE_DIR, COPY, livePlaces, storyCount, numWord, typePhrase } from '../data';
 import { nw } from '../nw';
-import { EXPRESS_US } from '../express';
+import { EXPRESS_US, XMAS_PAIRS } from '../express';
 import { siteConfig } from '../../config/site.config';
 // Town-specific home sections (src/v2/towns/<town>/): hero (+ its <head> preloads), a band under "Start here", the sources story.
 import HeroHead from '@town/HeroHead.astro';
@@ -23,7 +23,7 @@ if (AUTO_START) for (const pl of PLACES) if (!pl.catchAll && !start.some((p) => 
 const types = TYPE_ORDER.filter((t) => leads.some((p) => p.type === t));
 const count = (slug: string) => leads.filter((p) => p.place?.slug === slug).length;
 // Pairs: pinned colour per item; tees get a size picker (default M).
-const pairs = PAIRS.map((pr) => {
+const mkPair = (pr: any) => {
   const items = pr.items.map((it) => {
     const p = by(it.h); if (!p) return null;
     const vs = p.variants.filter((v) => v.available && (!it.color || v.options.Color === it.color));
@@ -33,7 +33,10 @@ const pairs = PAIRS.map((pr) => {
     return { p, color: it.color, shown: it.color || it.label, def, sizes, img, href: `/products/${p.handle}${it.color ? `?color=${encodeURIComponent(it.color)}` : ''}` };
   }).filter((x) => x && x.def) as any[];
   return { ...pr, items };
-}).filter((pr) => pr.items.length === 2);
+};
+const pairs = PAIRS.map(mkPair).filter((pr) => pr.items.length === 2);
+// Q175: the town's all-Express pair (both items in EXPRESS_US), shown first Dec 10-15 Pacific only.
+const xpairs = XMAS_PAIRS.map(mkPair).filter((pr) => pr.items.length === 2 && pr.items.every((it: any) => EXPRESS_US.has(it.p.handle))).slice(0, 1).map((pr) => ({ ...pr, x: true }));
 const pairTotals = pairs.map((pr) => pr.items.reduce((sum: number, it: any) => sum + it.def.price, 0));
 const pairFrom = Math.min(...pairTotals);
 // Q174: Dec 10-15 (Pacific) every pair mixes a Standard-only tee with an Express hat, so a pair ships Standard; name the Express items.
@@ -122,7 +125,7 @@ const HAS_SIGNUP = !!import.meta.env.PUBLIC_KLAVIYO_LIST;
         </div>
         <a class="hb-link" href="/gifts">All gift picks</a>
       </div>
-      {pairExpress.length > 0 && <p hidden data-xmas-pairs style="margin:-8px 0 18px"><strong>Still for Christmas:</strong> a pair ships Standard and may arrive after December 25, because US Express is offered only when every item in the cart has it. The {pairExpress.map((p: any, i: number) => <Fragment>{i > 0 && (i === pairExpress.length - 1 ? ' and ' : ', ')}<a class="hb-link" href={`/products/${p.handle}/`}>{p.baseTitle}</a></Fragment>)} {pairExpress.length > 1 ? 'have' : 'has'} US Express on {pairExpress.length > 1 ? 'their' : 'its'} own: choose it at checkout by December 15. <a class="hb-link" href="/gifts/">More Express picks</a>.</p>}
+      {pairExpress.length > 0 && <p hidden data-xmas-pairs style="margin:-8px 0 18px"><strong>Still for Christmas:</strong> {xpairs.length > 0 && 'both pieces of the Express Pair offer US Express. '}{xpairs.length > 0 ? 'The other pairs ship' : 'a pair ships'} Standard and may arrive after December 25, because US Express is offered only when every item in the cart has it. The {pairExpress.map((p: any, i: number) => <Fragment>{i > 0 && (i === pairExpress.length - 1 ? ' and ' : ', ')}<a class="hb-link" href={`/products/${p.handle}/`}>{p.baseTitle}</a></Fragment>)} {pairExpress.length > 1 ? 'have' : 'has'} US Express on {pairExpress.length > 1 ? 'their' : 'its'} own: choose it at checkout by December 15. <a class="hb-link" href="/gifts/">More Express picks</a>.</p>}
       <script is:inline>
         /* Q174: show the pairs' Express note Dec 10-15 (Pacific); remove it outside those dates. */
         (function () { try { var e = document.querySelector('[data-xmas-pairs]'); if (!e) return;
@@ -130,11 +133,11 @@ const HAS_SIGNUP = !!import.meta.env.PUBLIC_KLAVIYO_LIST;
           if (d < '2026-12-10' || d > '2026-12-15') e.remove(); else e.hidden = false; } catch (x) {} })();
       </script>
       <div class="hb-pairs">
-        {pairs.map((pr, pi) => {
+        {[...xpairs, ...pairs].map((pr: any, pi) => {
           const total = pr.items.reduce((sum: number, it: any) => sum + it.def.price, 0);
           const ids = pr.items.map((it: any) => it.def.id).join(',');
           return (
-            <article class="hb-pair" data-pair>
+            <article class="hb-pair" data-pair data-xmas-pair={pr.x ? '' : undefined} hidden={pr.x}>
               <div class="hb-pair__imgs">
                 {pr.items.map((it: any) => (
                   <a href={it.href}>
@@ -161,7 +164,7 @@ const HAS_SIGNUP = !!import.meta.env.PUBLIC_KLAVIYO_LIST;
                 ))}
               </ul>
               <div class="hb-pair__row">
-                <div class="hb-pair__price">{money(total)}<small>Ships free (US)</small></div>
+                <div class="hb-pair__price">{money(total)}<small>{pr.x ? 'US Express at checkout' : 'Ships free (US)'}</small></div>
                 <button class="hb-btn hb-btn--primary" type="button" data-add={ids} data-value={total} aria-disabled={pr.items.some((it: any) => it.sizes) ? 'true' : undefined} data-pair-btn>Add both to cart</button>
               </div>
               <p class="hb-pair__msg" role="status" aria-live="polite"></p>
@@ -169,6 +172,11 @@ const HAS_SIGNUP = !!import.meta.env.PUBLIC_KLAVIYO_LIST;
           );
         })}
       </div>
+      <script is:inline>
+        /* Q175: show the Express Pair Dec 10-15 (Pacific); remove it outside those dates. */
+        (function () { try { var d = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+          document.querySelectorAll('[data-xmas-pair]').forEach(function (e) { if (d < '2026-12-10' || d > '2026-12-15') e.remove(); else e.hidden = false; }); } catch (x) {} })();
+      </script>
     </div>
   </section>
 
