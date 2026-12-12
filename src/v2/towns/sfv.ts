@@ -86,10 +86,12 @@ const PLACES: Place[] = [
     story: [
       'The Valley Music Theatre opened on July 6, 1964, at 20600 Ventura Boulevard in Woodland Hills: a theater in the round under a concrete dome. Wikipedia gives 2,865 seats; the CSUN archive says 2,500.',
       'The Doors, the Byrds and Buffalo Springfield shared its stage on February 22, 1967. It later became a Jehovah\'s Witnesses assembly hall (in the 1970s by one account, sold in 1980 by the other), and it was torn down by 2007.',
+      'The dome was made by pouring concrete over a mound of earth and digging the earth out once it set, to plans by the architects Hawkins and Lindsey, with a revolving stage in the center. It opened with “The Sound of Music”, played to 82% of its seats in the first year and staged “The Pajama Game” and “Camelot” in the second, then closed at the end of 1966. It reopened in 1972 for concerts and boxing before closing again.',
       'Our dome is drawn fresh and the name is set in period lettering.',
     ],
     facts: [
       { k: 'Opened', v: 'July 6, 1964' },
+      { k: 'Opening show', v: 'The Sound of Music' },
       { k: 'Seats', v: '2,500 to 2,865, in the round' },
       { k: 'Torn down', v: '2006–07' },
     ],
