@@ -120,13 +120,18 @@ const PLACES: Place[] = [
     line: 'The strawberry buyers’ hotel across from the depot.',
     story: [
       // [brief] NRHP form https://npgallery.nps.gov/GetAsset/c48e5991-58ca-4c94-8904-5e9e187f1ca4
-      'The Hotel Casa de Fresa stood across Railroad Avenue from the depot in Hammond. It was the Oaks Hotel until a fire gutted it in 1929; the new name, Spanish for “House of Strawberries,” was picked in a contest, and it was where the strawberry buyers stayed.',
+      'The Hotel Casa de Fresa stood across Railroad Avenue from the depot in Hammond. It was the Oaks Hotel until a fire gutted it in 1929; the new name, “House of Berries,” was picked in a contest, and it was where the strawberry buyers stayed.',
+      // [NRHP form 1978, read 12-12] history, railroad, strawberry trade
+      'The first Oaks Hotel opened in 1893, named for the grove of oaks around it; it burned in 1905, and a larger hotel went up on the same block. With the station less than a block away, the Illinois Central advertised it as a winter resort and lodged its railroad officials there, and a 1920s Chamber of Commerce booklet called it “one of the best hotels in the South.”',
+      'Nearly every out-of-town strawberry buyer stayed at the Oaks, and from 1924 the Log Cabin, for years the area\'s main strawberry auction, stood right next door on Railroad Avenue. Hammond people interviewed around 1930 said growers who watched the buyers settle prices among themselves there banded together into the first strawberry associations.',
       'A 1976 newspaper report was headlined “Landmark Hotel Closes Its Doors,” and the building stood unoccupied when it was nominated to the National Register in 1978. It burned in 1979.',
       // [brief] wave 2 art: traced from the hotel's matchbook
       'Our lettering is traced from the hotel\'s own matchbook.',
     ],
     facts: [
+      { k: 'Opened', v: '1893 (rebuilt after a 1905 fire)' },
       { k: 'Named', v: 'After the 1929 fire' },
+      { k: 'Next door', v: 'The Log Cabin strawberry auction, from 1924' },
       { k: 'Closed', v: 'By 1976' },
       { k: 'Burned', v: '1979' },
       { k: 'Where', v: 'Across Railroad Ave. from the depot' },
