@@ -131,6 +131,7 @@ const PLACES: Place[] = [
     facts: [
       { k: 'Opened', v: '1893 (rebuilt after a 1905 fire)' },
       { k: 'Named', v: 'After the 1929 fire' },
+      { k: 'Rebuilt', v: '1929, by Favrot & Livaudais' },
       { k: 'Next door', v: 'The Log Cabin strawberry auction, from 1924' },
       { k: 'Closed', v: 'By 1976' },
       { k: 'Burned', v: '1979' },
