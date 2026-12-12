@@ -232,8 +232,9 @@ const PLACES: Place[] = [
     story: [
       'Devonshire Downs, at Devonshire Street and Zelzah Avenue in Northridge, held its first Sunday harness races in 1946. The state bought it in 1948 for the San Fernando Valley Fair, and it later became part of San Fernando Valley State College, now CSUN. Racing faded in the 1960s, the last race horse left in 1971, and most of the buildings came down in 2001.',
       'The grounds hosted car shows, horse shows and festivals, among them the Fantasy Faire and Magic Music Festival of July 15–16, 1967, and Newport \'69. A 1960s rental flyer called it "the San Fernando Valley\'s only complete fair grounds and exhibit facility!"',
+      'As tract houses replaced Northridge\'s citrus groves and small ranches in the 1950s, the grounds turned more and more to expositions, carnivals, concerts, swap meets and rallies. The college built a football stadium on part of the land in 1971. Newport \'69, three days in June 1969, drew over 200,000 people, the largest music event in the country up to then, and the crowds spilled into the Northridge streets around it. The Valley Fair had its heyday there in the 1970s and 1980s before leaving Northridge in the late 1980s, and the early 1980s brought hardcore punk shows.',
     ],
-    facts: [{ k: 'Harness track', v: '1946' }, { k: 'Fantasy Faire', v: 'July 15–16, 1967' }, { k: 'Mostly razed', v: '2001' }],
+    facts: [{ k: 'Harness track', v: '1946' }, { k: 'Fantasy Faire', v: 'July 15–16, 1967' }, { k: 'Newport \'69', v: 'June 1969, 200,000+' }, { k: 'Mostly razed', v: '2001' }],
     sources: [
       { label: 'Wikipedia: Devonshire Downs', url: 'https://en.wikipedia.org/wiki/Devonshire_Downs' },
       { label: 'CSUN Special Collections & Archives: Devonshire Downs', url: 'https://library.csun.edu/sca/peek-stacks/devonshire-downs' },
