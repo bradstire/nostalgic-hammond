@@ -136,6 +136,7 @@ const PLACES: Place[] = [
       { k: 'Closed', v: 'By 1976' },
       { k: 'Burned', v: '1979' },
       { k: 'Where', v: 'Across Railroad Ave. from the depot' },
+      { k: 'Its block', v: 'Robert St., S.W. Railroad Ave., Charles St. and Oak St.' },
     ],
     sources: [
       { label: 'National Register of Historic Places nomination form, Oaks Hotel / Casa de Fresa, 1978 (NPGallery)', url: 'https://npgallery.nps.gov/GetAsset/c48e5991-58ca-4c94-8904-5e9e187f1ca4' },
