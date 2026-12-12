@@ -46,17 +46,20 @@ const PLACES: Place[] = [
     story: [
       'Camelot Music opened at Cloverleaf Mall in 1974 and appears in the mall\'s grand-opening tenant list. Our Camelot pieces follow the 1974 storefront sign and the chain\'s 1970s paper bag, with its red-and-blue rainbow arch.',
       'Mississippi Britches was the mall\'s jeans and clothing store. Its logotype is redrawn from the store\'s 1987 newspaper ad.',
+      'The mall had its own movie house. The ABC Cinema Twin opened there on May 31, 1974 with “Huckleberry Finn” and “The Sting”, seating 500 and 350. It became a three-screen theater on May 13, 1983, was a discount house by 1995, and closed on Dec. 1, 2004.',
     ],
     facts: [
       { k: 'Camelot Music opened', v: '1974' },
       { k: 'Camelot address, 1995', v: '999 Broadway (Cloverleaf Mall)' },
       { k: 'Britches ad', v: '1987' },
+      { k: 'Mall cinema', v: '1974 to 2004' },
     ],
     sources: [
       { label: 'Cloverleaf Mall grand-opening ad, Hattiesburg American, Aug. 27, 1974, p. 25 (Camelot Music in the tenant list)' },
       { label: 'Camelot Music corporate store list, Mar. 15, 1995: store #38, Cloverleaf Mall, 999 Broadway' },
       { label: 'Mississippi Britches newspaper ad, 1987 (clipping)' },
       { label: 'Mississippi Secretary of State, bicentennial timeline: Cloverleaf Mall opened in 1974 (the page is no longer online as of Nov. 29, 2026)' },
+      { label: 'Cinema Treasures: Cloverleaf Mall Cinema 3', url: 'https://cinematreasures.org/theaters/16126' },
     ],
     prefixes: ['camelot-music', 'mississippi-britches'],
     tile: 'cloverleaf-mall', tone: '#f6f1e6', ink: '#1e1a16',
@@ -92,11 +95,13 @@ const PLACES: Place[] = [
     line: 'Fresh seafood and steaks on U.S. 11.',
     story: [
       'Albert Speed\'s Restaurant stood at 304 Broadway Drive on U.S. 11, serving fresh seafood and steaks. The building later housed Chez Paul, then Austin\'s, and has since been torn down.',
-      'The sign on our tees follows a 1966 postcard photograph: cream block capitals on brick-red panels, and the tall roadside pylon.',
+      'The sign on our tees follows a 1966 postcard photograph: cream block capitals on brick-red panels, and the tall roadside pylon. The sign read “fresh sea food” and “choice steaks.”',
+      'Before the interstates, U.S. 11 was a main route between New Orleans and Meridian, and Broadway Drive filled with motels and restaurants for travelers; the Park-Lane Motel stood a little to the north, at West Pine Street. The restaurant\'s spot is now an auto-parts store, set further back from the road behind a larger parking lot.',
     ],
     facts: [
       { k: 'Address', v: '304 Broadway Dr. (U.S. 11)' },
       { k: 'Sign redrawn from', v: '1966 postcard' },
+      { k: 'Road', v: 'U.S. 11, New Orleans to Meridian' },
     ],
     sources: [
       { label: 'Postcard photograph of the restaurant and its sign, 1966' },
