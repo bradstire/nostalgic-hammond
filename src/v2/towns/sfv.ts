@@ -321,20 +321,22 @@ const NAMES: Place[] = [
   {
     slug: 'zodys',
     name: 'Zodys',
-    seoTitle: 'Zodys Discount Department Stores (1960–1986), Canoga Park',
-    seoDescription: 'Zodys discount department stores, 1960 to 1986: Canoga Park at 8201 Topanga Canyon Blvd. (1962), Northridge, Burbank, North Hollywood; 37 stores by 1979.',
+    seoTitle: 'Zodys Store Locations in the San Fernando Valley (1961–1986)',
+    seoDescription: 'Zodys Valley stores: Northridge, 10201 Reseda Blvd. (1961); Canoga Park, 8201 Topanga Canyon (1962); Burbank; North Hollywood, 12727 Sherman Way. Closed 1986.',
     short: 'Zodys',
     era: '1960–1986',
     line: 'The discount store under five hexagon letters.',
     story: [
       'Zodys was a discount department store chain from Hartfield Stores, a Los Angeles women\'s clothing company. The first one opened in Garden Grove in June 1960, and by 1962 the company had renamed itself Hartfield-Zodys.',
       'The Canoga Park store opened at 8201 Topanga Canyon Boulevard, at Roscoe, on September 27, 1962. The Valley Times photographed the crowd pressing in that morning and reported that the doors were opened by a radio signal, at the same moment as a new store in West Covina. Northridge already had a Zodys, Burbank got one that December and North Hollywood followed in 1969.',
+      'The Valley had four, by the store list on Wikipedia: Northridge, 10201 Reseda Boulevard, opened October 27, 1961; Canoga Park, 8201 Topanga Canyon Boulevard, September 27, 1962; Burbank, 1000 North San Fernando Road, December 6, 1962; and North Hollywood, 12727 Sherman Way, October 19, 1969.',
       'The chain grew to 37 stores by 1979. Its parent began closing them in 1984, and the last California stores shut in March 1986. Many of the locations were sold to the owner of the Ralphs supermarkets and to HomeClub.',
       'Our tee is redrawn from a photo of the Canoga Park canopy sign: five hexagon boxes with one letter in each. The letters are traced.',
     ],
     facts: [
       { k: 'Canoga Park opened', v: 'Sept. 27, 1962' },
       { k: 'Address', v: '8201 Topanga Canyon Blvd.' },
+      { k: 'Valley stores', v: 'Northridge, Canoga Park, Burbank, North Hollywood' },
       { k: 'Closed', v: 'March 1986' },
     ],
     sources: [
