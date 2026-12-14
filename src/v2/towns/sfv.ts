@@ -56,8 +56,8 @@ const PLACES: Place[] = [
     name: 'Cruise Night & the Raceway',
     short: 'Cruise Night & the Raceway',
     era: '1950s–70s',
-    seoTitle: 'Van Nuys Cruise Night & San Fernando Raceway, 1950s–1969',
-    seoDescription: 'Wednesday-night cruising on Van Nuys Boulevard from the 1950s, and San Fernando Raceway, “the Pond”: a drag strip off Glenoaks Blvd., 1955 to late 1969.',
+    seoTitle: 'Van Nuys Boulevard Cruise Night: Wednesday Nights from the 1950s',
+    seoDescription: 'Wednesday-night cruising on Van Nuys Boulevard from the 1950s: police crackdowns from 1974, yet tens of thousands of cars by the late 1970s. Tee and hat.',
     line: 'Wednesdays on Van Nuys Boulevard, weekends at “the Pond.”',
     story: [
       'Van Nuys Boulevard was a cruising strip from the 1950s on. Police cracked down from 1974, and still, by the late 1970s, the Wednesday-night cruise could draw tens of thousands of cars.',
