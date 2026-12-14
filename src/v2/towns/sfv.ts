@@ -1046,6 +1046,7 @@ export const sfv: TownContent = {
     homeTitle: 'San Fernando Valley tees, hats & prints',
     metaDescription: 'Tees, hats and framed prints from the San Fernando Valley we remember: Valley Plaza, GEMCO, Zodys, Moby Disc, FM Station, Phil\'s Diner and cruise night.',
     ogImage: '/images/sfv/og.jpg',
+    placesTitle: 'Lost San Fernando Valley Places: Stores, Coffee Shops & Clubs',
     placesDesc: 'The San Fernando Valley we remember, by theme: Valley Plaza and the discount stores, coffee shops, the clubs after dark, cruise night and more.',
     shopDesc: 'Every Nostalgic San Fernando Valley tee, hat and framed print, by place and by type: Valley Plaza, GEMCO, Zodys, Moby Disc, FM Station, Leon\'s and more.',
     footerBlurb: 'Tees, hats and prints for the San Fernando Valley we remember, redrawn and restored from old postcards, labels, ads and signs. Made to order, one at a time.',

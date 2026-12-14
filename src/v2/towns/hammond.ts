@@ -411,6 +411,7 @@ export const hammond: TownContent = {
     homeTitle: 'Hammond, Ponchatoula & Tangipahoa tees',
     metaDescription: 'Tees, hats and framed prints redrawn from the places Hammond, Ponchatoula and Tangipahoa Parish remember: the Cave Tangi, Strawberry Stadium and Hammond High.',
     ogImage: '/images/hm/og.jpg',
+    placesTitle: 'Lost Hammond, Louisiana Places: Cave Tangi to the Toggery Shop',
     placesDesc: 'Lost Hammond, Ponchatoula and Tangipahoa Parish stories, from the Cave Tangi on Highway 51 to Strawberry Stadium, each with its story and sources.',
     shopDesc: 'Every Nostalgic Hammond tee, sweatshirt, hat and framed print from Hammond, Ponchatoula and Tangipahoa Parish, by place and by type.',
     footerBlurb: 'Tees, hats and prints for the places Hammond, Ponchatoula and Tangipahoa Parish remember, redrawn and restored from the original signs, ads and postcards. Made to order, one at a time.',

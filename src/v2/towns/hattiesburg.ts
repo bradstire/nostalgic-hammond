@@ -394,6 +394,7 @@ export const hattiesburg: TownContent = {
     homeTitle: 'Hattiesburg tees, hats & prints',
     metaDescription: 'Tees, hats, socks and framed prints redrawn from lost Hattiesburg signs, ads and postcards: the Beverly Drive-In, Camelot Music, Hub City Drag Raceway and more.',
     ogImage: '/images/hb/og.jpg',
+    placesTitle: 'Lost Hattiesburg Places: Beverly Drive-In, Cloverleaf Mall & More',
     placesDesc: 'Seven lost Hattiesburg stories, from the Beverly Drive-In to Camelot Music at Cloverleaf Mall, each with its story, sources and collection.',
     shopDesc: 'Every Nostalgic Hattiesburg tee, hat, sock and framed print, by place and by type: the Beverly Drive-In, Hub City Drag Raceway, Camelot Music and more.',
     footerBlurb: 'Tees, hats, socks and prints for the places Hattiesburg remembers, redrawn and restored from the original signs, ads and postcards. Made to order, one at a time.',

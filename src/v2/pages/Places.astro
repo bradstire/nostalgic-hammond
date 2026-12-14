@@ -23,7 +23,7 @@ const jsonld = [{
   mainEntity: { '@type': 'ItemList', numberOfItems: PLACES.length + NAMES.length, itemListElement: [...PLACES, ...NAMES].map((pl, i) => ({ '@type': 'ListItem', position: i + 1, url: `${siteConfig.siteUrl}/places/${pl.slug}/`, name: pl.name })) },
 }];
 ---
-<V2Layout title="Shop by place" description={COPY.placesDesc} jsonld={jsonld}>
+<V2Layout title={(COPY as any).placesTitle || "Shop by place"} description={COPY.placesDesc} jsonld={jsonld}>
   <div class="hb-wrap">
     <nav class="hb-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Places</li></ol></nav>
   </div>
