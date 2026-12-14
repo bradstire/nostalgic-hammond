@@ -175,6 +175,8 @@ const PLACES: Place[] = [
       { label: 'MDAH record: Greetings from Hattiesburg, Miss. (item 1445)', url: 'https://da.mdah.ms.gov/series/cooper/detail/17978' },
       { label: 'MDAH, Cooper Postcard Collection: rights statement', url: 'https://da.mdah.ms.gov/series/cooper/gentech' },
     ],
+    seoTitle: 'Vintage Hattiesburg Postcards, Early 1900s, as Framed Prints',
+    seoDescription: 'Framed prints of two early-1900s Hattiesburg postcards from the MDAH Cooper Collection: Main Street, with streetcar tracks, and Greetings from Hattiesburg.',
     prefixes: ['greetings-from-hattiesburg', 'main-street-hattiesburg'],
     tile: 'postcards', tone: '#e9dfc8', ink: '#1e1a16',
   },
