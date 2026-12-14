@@ -685,17 +685,20 @@ const NAMES: Place[] = [
     slug: 'webers-place',
     name: 'Weber\'s Place',
     short: 'Weber\'s Place',
+    seoTitle: 'Weber\'s Rum Bar and Grill, Reseda: Bar Rescue, Closed 2013',
+    seoDescription: 'Weber\'s Place, 19312 Vanowen St., Reseda, renamed Weber\'s Rum Bar and Grill on Bar Rescue (Season 2, aired Sept. 9, 2012); it closed in July 2013.',
     era: 'Closed 2013',
     line: 'The Reseda bar on Vanowen.',
     story: [
       'Weber\'s Place was a bar at 19312 Vanowen St. in Reseda.',
       'We have found no record of when a bar called Weber\'s first opened there. Its last owner dates his time there from 2007.',
-      'In 2012 it was the subject of an episode of the television show Bar Rescue, which aired that September, and was renamed Weber\'s Rum Bar and Grill.',
+      'In 2012 it was the subject of an episode of the television show Bar Rescue (Season 2, Episode 7), which aired on September 9, 2012, and was renamed Weber\'s Rum Bar and Grill.',
       'It closed in July 2013. If you drank at Weber\'s before then, tell us when you remember it from.',
       'Our tee is traced from the bar\'s sign: the swash W, the rest of the name and the PLACE box are the sign\'s own; the address line under it is ours, set in type.',
     ],
     facts: [
       { k: 'Address', v: '19312 Vanowen St., Reseda' },
+      { k: 'Bar Rescue', v: 'Season 2, Episode 7, aired Sept. 9, 2012' },
       { k: 'Closed', v: 'July 2013' },
     ],
     sources: [
