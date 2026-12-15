@@ -447,6 +447,7 @@ export const hattiesburg: TownContent = {
     placesTitle: 'Lost Hattiesburg Places: Beverly Drive-In, Cloverleaf Mall & More',
     placesDesc: 'Seven lost Hattiesburg stories, from the Beverly Drive-In to Camelot Music at Cloverleaf Mall, each with its story, sources and collection.',
     shopTitle: 'Hattiesburg T-Shirts, Hats & Prints',
+    giftsTitle: 'Hattiesburg Gifts & Souvenirs: T-Shirts, Hats & Prints',
     shopDesc: 'Every Nostalgic Hattiesburg t-shirt, hat, sock and framed print, by place and by type: the Beverly Drive-In, Hub City Drag Raceway, Camelot Music and more.',
     footerBlurb: 'Tees, hats, socks and prints for the places Hattiesburg remembers, redrawn and restored from the original signs, ads and postcards. Made to order, one at a time.',
     footerLegalHtml: 'Nostalgic Hattiesburg is an independent tribute shop, not affiliated with or endorsed by the businesses, schools or institutions shown. Archival postcards from the MDAH Cooper Postcard Collection, Mississippi Department of Archives and History.',

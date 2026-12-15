@@ -135,6 +135,7 @@ export type TownContent = {
     ogImage: string;            // default share image
     placesDesc: string;         // /places meta description
     shopTitle?: string;         // /shop search title (default "Shop all")
+    giftsTitle?: string;        // /gifts search title ("hattiesburg gifts", "hattiesburg souvenirs", "san fernando valley gifts" are suggested, 2026-12-15); the heading stays "Gifts for someone from <town>"
     shopDesc: string;           // /shop meta description
     footerBlurb: string;
     footerLegalHtml: string;    // raw HTML

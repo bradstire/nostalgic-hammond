@@ -5,6 +5,7 @@ import ProductCard from '../components/ProductCard.astro';
 import { getCatalog } from '../catalog';
 import { START_HERE, SHOP_ORDER, FREE_SHIP, HOLIDAY_CUTOFF, HOLIDAY_PASSED, HOLIDAY_PASSED_UNTIL, SHIP_MAKE, SHIP_TRANSIT } from '../data';
 import { siteConfig } from '../../config/site.config';
+import { COPY } from '../data';
 const leads = (await getCatalog()).filter((p) => p.lead);
 const order = [...START_HERE, ...SHOP_ORDER];
 const rank = (p: any) => { const i = order.indexOf(p.handle); return i < 0 ? 1e4 : i; };
@@ -25,7 +26,7 @@ const jsonld = [{
   mainEntity: { '@type': 'ItemList', numberOfItems: picks.length, itemListElement: picks.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${siteConfig.siteUrl}/products/${p.handle}/`, name: p.baseTitle })) },
 }];
 ---
-<V2Layout title={pageTitle} jsonld={jsonld} description={description}>
+<V2Layout title={COPY.giftsTitle || pageTitle} jsonld={jsonld} description={description}>
   <section class="hb-section--tight">
     <div class="hb-wrap">
       <p class="hb-eyebrow">Gifts</p>

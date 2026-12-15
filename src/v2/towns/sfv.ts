@@ -1159,6 +1159,7 @@ export const sfv: TownContent = {
     placesTitle: 'Lost San Fernando Valley Places: Stores, Coffee Shops & Clubs',
     placesDesc: 'The San Fernando Valley we remember, by theme: Valley Plaza and the discount stores, coffee shops, the clubs after dark, cruise night and more.',
     shopTitle: 'San Fernando Valley T-Shirts, Hats & Prints',
+    giftsTitle: 'San Fernando Valley Gifts: T-Shirts, Hats & Prints',
     shopDesc: 'Every Nostalgic San Fernando Valley t-shirt, hat and framed print, by place and by type: Valley Plaza, GEMCO, Zodys, Moby Disc, FM Station, Leon\'s and more.',
     footerBlurb: 'Tees, hats and prints for the San Fernando Valley we remember, redrawn and restored from old postcards, labels, ads and signs. Made to order, one at a time.',
     footerLegalHtml: 'Nostalgic San Fernando Valley is an independent tribute shop, not affiliated with or endorsed by the businesses, schools or institutions shown. Archival images from the San Fernando Valley History Digital Library, CSUN Oviatt Library.',
