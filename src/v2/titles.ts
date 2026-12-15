@@ -9,7 +9,14 @@ const CITY: Record<string, string> = {
   'valley-music-theatre-tee': 'Woodland Hills', 'june-ellens-donuts-tee': 'Van Nuys Blvd.', 'the-pass-club-tee': 'Santa Susana Pass',
   'moby-disc-records-tee': 'San Fernando Valley', 'gemco-membership-card-tee': 'San Fernando Valley',
 };
+// Whole titles for tees people look for by kind ("drag strip t shirts", "old drag racing t shirts", "san fernando drag strip",
+// read 2026-12-15): the design's own words first, then what it is. The shirts are new; nothing here calls them vintage.
+const FULL: Record<string, string> = {
+  'hub-city-drag-raceway-tee': 'Hub City Drag Raceway T-Shirt, 1966 Drag Strip Ad',
+  'san-fernando-raceway-tee': 'San Fernando Raceway Drag Strip T-Shirt, 1955–1969',
+};
 export function productTitle(handle: string, name: string, town: string, suffix: string): string {
+  if (FULL[handle]) return FULL[handle];
   const t = name.replace(/\bTee\b/, (m, i: number) => (/Baby $/.test(name.slice(0, i)) ? m : 'T-Shirt'));
   const city = CITY[handle];
   if (city && `${t}, ${city}`.length <= 60) return `${t}, ${city}`;
