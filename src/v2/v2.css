@@ -495,3 +495,12 @@ body:has(.hb-sticky.is-on) .hb-foot { padding-bottom: 110px; }
 
 /* Q149: <picture> wrappers around product images add no box. */
 .hb-pic { display: contents; } .hb-pic source { display: none; }
+
+/* A list under a place's products: the stores of a mall, the restaurants of a theme. */
+.hb-list { margin-top: 40px; max-width: 860px; }
+.hb-list > p { color: var(--ink-2); max-width: 44em; margin: 8px 0 0; }
+.hb-list ul { list-style: none; margin: 14px 0 0; padding: 0; }
+.hb-list li { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 2px 20px; padding: 10px 0; border-top: 1px solid var(--line); }
+.hb-list li span { color: var(--ink-2); }
+.hb-list li .hb-link { justify-self: start; font-weight: 650; }
+@media (max-width: 640px) { .hb-list li { grid-template-columns: 1fr; } .hb-list li .hb-link { padding: 8px 0; } }

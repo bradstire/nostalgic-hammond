@@ -14,16 +14,17 @@ const rank = (p: any) => { const i = SHOP_ORDER.indexOf(p.handle); return i < 0 
 const sorted = [...all].sort((a, b) => rank(a) - rank(b) || storySort(a, b));
 const types = TYPE_ORDER.filter((t) => all.some((p) => p.type === t));
 import { siteConfig } from '../../config/site.config';
+const h1 = `${siteConfig.townName} tees, hats & prints`;
 const jsonld = [{
-  '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Shop all', url: `${siteConfig.siteUrl}/shop/`,
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: h1, url: `${siteConfig.siteUrl}/shop/`,
   mainEntity: { '@type': 'ItemList', numberOfItems: sorted.length, itemListElement: sorted.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${siteConfig.siteUrl}/products/${p.handle}/`, name: p.baseTitle })) },
 }];
 ---
-<V2Layout title="Shop all" jsonld={jsonld} description={COPY.shopDesc}>
+<V2Layout title={(COPY as any).shopTitle || "Shop all"} jsonld={jsonld} description={COPY.shopDesc}>
   <section class="hb-section--tight">
     <div class="hb-wrap">
-      <p class="hb-eyebrow">The collection</p>
-      <h1 class="hb-h1" style="font-size:clamp(2rem,4vw,3rem)">Shop all</h1>
+      <p class="hb-eyebrow">Shop all</p>
+      <h1 class="hb-h1" style="font-size:clamp(2rem,4vw,3rem)">{h1}</h1>
       <p class="hb-lede">{all.length} designs from {numWord(storyCount(PLACES)).toLowerCase()} {siteConfig.townName} stories. Filter by what you want or by where it came from.</p>
       <div style="margin-top:26px" data-filters>
         <div class="hb-filters" role="group" aria-label="Filter by type">

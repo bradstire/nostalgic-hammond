@@ -38,6 +38,8 @@ export type Place = {
   parent?: string;       // NAMES only: slug of the place whose collection this business sits in
   seoTitle?: string;     // search title where the plain name draws the wrong searcher (e.g. people looking for opening hours)
   seoDescription?: string; // search snippet to pair with seoTitle (same sources as the story)
+  // Optional list under the products (the stores of a mall, the restaurants of a theme). slug links a name page of ours.
+  list?: { h: string; intro?: string; items: { n: string; t?: string; slug?: string }[] };
 };
 
 // color pins a variant of a multi-colour product; label only names the colour of a single-colour product.
@@ -129,6 +131,7 @@ export type TownContent = {
     metaDescription: string;    // default meta description
     ogImage: string;            // default share image
     placesDesc: string;         // /places meta description
+    shopTitle?: string;         // /shop search title (default "Shop all")
     shopDesc: string;           // /shop meta description
     footerBlurb: string;
     footerLegalHtml: string;    // raw HTML

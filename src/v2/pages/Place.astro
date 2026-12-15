@@ -67,7 +67,12 @@ const jsonld = [{
     <div class="hb-wrap">
       <div class="hb-head"><h2 class="hb-h2" id="pieces-h" set:html={nw(pl.catchAll ? pl.short : `${pl.short.startsWith('The ') ? pl.short : 'The ' + pl.short} collection`)} />{pl.note && <p class="hb-note" style="margin:0">{pl.note}</p>}</div>
       <div class={`hb-grid${items.length <= 2 ? ' hb-grid--few' : ''}`}>{items.map((p, i) => <div><ProductCard p={p} eager={i < 2} /><Colorways p={p} /></div>)}</div>
-      {names.length > 0 && <p class="hb-note" style="margin-top:18px" data-name-links>The full story: {names.map((n, i) => <Fragment>{i > 0 && ' · '}<a class="hb-link" href={`/places/${n.slug}`}>{n.short}</a></Fragment>)}</p>}
+      {pl.list && <div class="hb-list" data-place-list>
+        <h2 class="hb-h2 hb-h2--sm">{pl.list.h}</h2>
+        {pl.list.intro && <p>{pl.list.intro}</p>}
+        <ul>{pl.list.items.map((x) => <li>{x.slug ? <a class="hb-link" href={`/places/${x.slug}`}>{x.n}</a> : <strong>{x.n}</strong>}{x.t && <span>{x.t}</span>}</li>)}</ul>
+      </div>}
+      {names.length > 0 && !pl.list?.items.some((x) => x.slug && names.every((n) => pl.list!.items.some((y) => y.slug === n.slug))) && <p class="hb-note" style="margin-top:18px" data-name-links>The full story: {names.map((n, i) => <Fragment>{i > 0 && ' · '}<a class="hb-link" href={`/places/${n.slug}`}>{n.short}</a></Fragment>)}</p>}
       {parent && <p class="hb-note" style="margin-top:18px" data-parent>Part of <a class="hb-link" href={`/places/${parent.slug}`}>{parent.short}</a>.{siblings.length > 0 && <Fragment> See also: {siblings.map((n, i) => <Fragment>{i > 0 && ' · '}<a class="hb-link" href={`/places/${n.slug}`}>{n.short}</a></Fragment>)}.</Fragment>}</p>}
       <aside class="hb-sources" aria-labelledby="src-h">
         <h3 id="src-h">{sources.length ? 'Sources' : 'Know more?'}</h3>
