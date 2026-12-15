@@ -1,4 +1,5 @@
 ---
+import { productTitle } from '../titles';
 import V2Layout from '../V2Layout.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { getCatalog, cdn, srcset, money, storyOf, specsOf, shareImg, hasShare, localFor, isCut, type V2Product, type V2Image } from '../catalog';
@@ -157,7 +158,7 @@ const ogImg = ogSrc ? shareImg(ogSrc.url) : undefined;
 // Towns without a Klaviyo list have no signup form, so no 15% offer either (Footer/Home use the same test).
 const HAS_SIGNUP = !!import.meta.env.PUBLIC_KLAVIYO_LIST;
 ---
-<V2Layout title={seoTitle} description={desc} image={ogImg} ogType="product" jsonld={jsonld} noindex={HIDDEN_FROM_GRID.has(p.handle)}>
+<V2Layout title={productTitle(p.handle, seoTitle, siteConfig.townName, siteConfig.titleSuffix)} description={desc} image={ogImg} ogType="product" jsonld={jsonld} noindex={HIDDEN_FROM_GRID.has(p.handle)}>
   <div class="hb-wrap">
     <nav class="hb-crumbs" aria-label="Breadcrumb">
       <ol>

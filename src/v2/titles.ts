@@ -1,0 +1,21 @@
+// Search titles for product pages: people type "t shirt" and the town ("van nuys t shirt", "camelot music tshirt",
+// "san fernando valley t shirts" in Google's suggestions, read 2026-12-15; "<town> tee" suggests golf tee times). The name on the page,
+// in the cart, the feed and the structured data stays "Tee". A city is added only where the name does not say it, and only
+// cities the place's own page gives.
+const CITY: Record<string, string> = {
+  'devonshire-downs-tee': 'Northridge', 'fantasy-faire-1967-tee': 'Northridge', 'leons-steak-house-sign-tee': 'North Hollywood',
+  'mikes-pizza-menu-tee': 'Panorama City', 'rustys-hacienda-tee': 'North Hollywood', 'phils-diner-tee': 'North Hollywood',
+  'the-sugar-shack-tee': 'North Hollywood', 'the-jolly-roger-menu-tee': 'Sherman Oaks', 'valley-plaza-sign-tee': 'North Hollywood',
+  'valley-music-theatre-tee': 'Woodland Hills', 'june-ellens-donuts-tee': 'Van Nuys Blvd.', 'the-pass-club-tee': 'Santa Susana Pass',
+  'moby-disc-records-tee': 'San Fernando Valley', 'gemco-membership-card-tee': 'San Fernando Valley',
+};
+export function productTitle(handle: string, name: string, town: string, suffix: string): string {
+  const t = name.replace(/\bTee\b/, (m, i: number) => (/Baby $/.test(name.slice(0, i)) ? m : 'T-Shirt'));
+  const city = CITY[handle];
+  if (city && `${t}, ${city}`.length <= 60) return `${t}, ${city}`;
+  // The layout drops the brand suffix past 60 characters, and the town's name goes with it: say the town instead where it fits.
+  if (!`${t} ${suffix}`.includes(town) || `${t} | ${suffix}`.length > 60) {
+    if (!t.includes(town) && `${t}, ${town}`.length <= 60) return `${t}, ${town}`;
+  }
+  return t;
+}

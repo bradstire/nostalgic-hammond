@@ -90,23 +90,40 @@ const PLACES: Place[] = [
     slug: 'hub-city-drag-raceway',
     name: 'Hub City Drag Raceway',
     short: 'Hub City Drag Raceway',
-    era: '1960s',
+    // Google suggests "hub city dragway hattiesburg ms", "hub city dragway photos", "hattiesburg drag strip" (2026-12-15)
+    seoTitle: 'Hub City Dragway, Hattiesburg MS: Drag Raceway, 1964–2018',
+    seoDescription: 'Hub City Drag Raceway, later Hub City Dragway, on Eatonville Road north of Hattiesburg: opened Sept. 20, 1964, closed in 2018. Its owners, years and races.',
+    era: '1964–2018',
     line: '“FORD vs. CHEVY!” three miles north on I-59.',
     story: [
       'Hub City Drag Raceway sat three miles north of town on I-59 at the Eatonville exit. Our design is restored from its 1966 newspaper ad, which promised “FORD vs. CHEVY!”',
-      'We kept the newsprint grain on purpose. It is part of the look.',
+      // dragstriplist.com/mississippi (read 2026-12-15), which works from Hattiesburg American reports and ads
+      'The strip opened on September 20, 1964, on Eatonville Road, built and owned by Odell McLaurin. Paul VanderLey took top stock eliminator that day at 127.5 mph, and his picture ran in the Hattiesburg American. Races were held every Sunday, with more than a hundred acres for free parking.',
+      'On November 1, 1964 it ran a Super Stock Invitational with $250 for first place. Bill “Maverick” Golden came with his 426 Hemi Dodge, VanderLey with his 427 Comet. Mr. and Mrs. O. A. Drennan bought the track in the fall of 1965, so the 1966 ad on our shirt is from their time.',
+      'Later it was known as Hub City Dragway. Jerry Mooney owned it in 1975, when it ran under NHRA sanction; IHRA sanctioned it in 1979; Mooney was back as owner and promoter in 1990 and sold it in the fall of 1995 to Ralph Abraham, George Davis and Todd Nace. By 2012 the name was Hub City Raceway.',
+      // Meridian Star / Roy Howard Community Journalism Center, Aug. 15, 2025; Dragzine
+      'It closed in 2018. A local track owner told reporters in 2025 that noise complaints were the reason. Garrett Rudd, who owns a strip in Collinsville, set out to reopen it, but the same 2025 report could not confirm substantial progress since 2023.',
+      'We have no photographs of the races here. If you ran at Hub City or watched from the fence, tell us the year and the car.',
+      'We kept the newsprint grain of the ad on purpose. It is part of the look.',
       'Hattiesburg has been called the Hub City since a 1912 newspaper contest, a name earned from the railroads that met here.',
     ],
     facts: [
-      { k: 'Location', v: 'I-59 at the Eatonville exit' },
+      { k: 'Opened', v: 'Sept. 20, 1964' },
+      { k: 'Location', v: 'Eatonville Road, off I-59 at the Eatonville exit' },
       { k: 'Ad restored from', v: '1966' },
+      { k: 'Closed', v: '2018' },
     ],
     sources: [
       { label: 'Newspaper ad for the Sunday, May 22, 1966 match races (clipping)' },
+      { label: 'Drag Strip List, "Mississippi Drag Strip History": Hub City Drag Raceway/Drag Way (opening day, owners, sanctions)', url: 'https://dragstriplist.com/mississippi' },
+      { label: 'Drag Illustrated, "Hub City Raceway Under New Management" (Sept. 21, 2012)', url: 'https://dragillustrated.com/hub-city-raceway-under-new-management' },
+      { label: 'The Meridian Star, "Lack of legal venues leaves racers and cities at odds" (Aug. 15, 2025): the 2018 closing', url: 'https://meridianstar.com/2025/08/15/lack-of-legal-venues-leaves-racers-and-cities-at-odds/' },
+      { label: 'Dragzine, "Hub City Dragway On The Path For Reopening"', url: 'https://www.dragzine.com/news/hub-city-dragway-on-a-path-to-reopening/' },
       { label: 'Wikipedia: Hattiesburg, Mississippi (the Hub City nickname, 1912)', url: 'https://en.wikipedia.org/wiki/Hattiesburg,_Mississippi' },
     ],
     prefixes: ['hub-city-drag-raceway'],
     tile: 'hub-city-drag-raceway', tone: '#ece2cb', ink: '#1e1a16',
+    note: 'Not affiliated with any owner of the Hub City Dragway or Hub City Raceway names.',
   },
   {
     slug: 'albert-speeds',

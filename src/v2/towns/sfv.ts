@@ -194,6 +194,8 @@ const PLACES: Place[] = [
     short: 'After Dark',
     era: '1960s–1990s',
     line: 'FM Station, Sasch, Weber\'s, the Sugar Shack and the Pass Club.',
+    seoTitle: 'Old San Fernando Valley Nightclubs & Bars: Where They Stood',
+    seoDescription: 'Old San Fernando Valley nightclubs and bars with their addresses: FM Station, Sasch, the Sugar Shack, Weber\'s Place and the Pass Club, with sources.',
     story: [
       'FM Station, at Victory and Lankershim in North Hollywood, was the Valley\'s hard-rock room until it closed in 1997; it is credited with helping launch Poison and Warrant. Weber\'s Place on Vanowen in Reseda was a dive bar with live music. Sasch, on Ventura in Studio City, billed itself as "L.A.\'s most sophisticated nightclub."',
       'For the under-21 crowd there was the Sugar Shack, 12458 Magnolia, "L.A.\'s most popular teenage night club" in the 1970s: dancing, games, snacks and a light show. Up in the Santa Susana Pass, just over the county line, the Pass Club dealt cards under four suit panels.',
@@ -213,6 +215,18 @@ const PLACES: Place[] = [
       { label: 'Valley Relics Museum (Facebook): posts on FM Station, Weber\'s Place, Sasch, the Sugar Shack and the Pass Club' },
     ],
     prefixes: ['fm-station', 'webers-place', 'sasch', 'the-sugar-shack', 'the-pass-club'],
+    // every line is from the name page it links to (and that page's sources)
+    list: {
+      h: 'Old Valley clubs: where they stood',
+      intro: 'Each name opens its full story, with the sources.',
+      items: [
+        { n: 'FM Station', t: 'North Hollywood, 11700 Victory Blvd. at Lankershim. Rock club with room for 500; booking by 1986, closed 1997', slug: 'fm-station' },
+        { n: 'Sasch', t: 'Studio City, 11345 Ventura Blvd. 1980s; the same building had been Larry Potter\'s Supper Club, the Cinnamon Cinder and the Magic Mushroom', slug: 'sasch' },
+        { n: 'The Sugar Shack', t: 'North Hollywood, 12458 Magnolia Blvd. Under-21 juice bar and disco, 1975 to 1978', slug: 'sugar-shack' },
+        { n: 'Weber\'s Place', t: 'Reseda, 19312 Vanowen St. Renamed Weber\'s Rum Bar and Grill in 2012, closed July 2013', slug: 'webers-place' },
+        { n: 'The Pass Club', t: 'Santa Susana Pass, just over the Ventura County line. Card room, pictured in 1963; we have no street address', slug: 'pass-club' },
+      ],
+    },
     tile: 'after-dark', tone: '#0e0e0e', ink: '#f4ecdd',
     note: 'Not affiliated with any current business using these names.',
   },

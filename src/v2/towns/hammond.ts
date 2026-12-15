@@ -49,6 +49,8 @@ const PLACES: Place[] = [
   },
   {
     slug: 'strawberry-stadium',
+    seoTitle: 'Strawberry Stadium, Hammond, LA: Built in 1937 by the WPA',
+    seoDescription: 'Strawberry Stadium in Hammond, LA: built in 16 weeks as a WPA project, opened Sept. 17, 1937 against LSU. Our framed print is a 1940 postcard of it.',
     name: 'Strawberry Stadium',
     short: 'Strawberry Stadium',
     era: '1937',
@@ -97,6 +99,7 @@ const PLACES: Place[] = [
   },
   {
     slug: 'hammond-high',
+    seoTitle: 'Hammond High Tornadoes, Hammond, Louisiana',
     name: 'Hammond High Tornadoes',
     short: 'Hammond High',
     line: 'Tornadoes on the sweatshirt, phys. ed. on the ringer.',
@@ -114,6 +117,9 @@ const PLACES: Place[] = [
   },
   {
     slug: 'casa-de-fresa',
+    // Google suggests "casa de fresa hotel hammond la" (2026-12-15)
+    seoTitle: 'Casa de Fresa Hotel, Hammond, LA: The Old Oaks Hotel',
+    seoDescription: 'The Hotel Casa de Fresa, across from the Hammond, LA depot: the Oaks Hotel until a 1929 fire, home of the strawberry buyers, burned in 1979.',
     name: 'Hotel Casa de Fresa',
     short: 'Hotel Casa de Fresa',
     era: 'Burned 1979',
@@ -210,6 +216,7 @@ const PLACES: Place[] = [
   },
   {
     slug: 'rushs-drive-in',
+    seoTitle: 'Rush\'s Drive-In, Hammond, LA: 1722 W. Thomas St.',
     name: 'Rush\'s Drive-In\u00a0·\u00a0Hammond',   // never the bare name (Brad's differentiation rule)
     short: 'Rush\'s Drive-In',
     line: '“Louisiana’s Finest Drive In,” at 1722 W. Thomas St.',
@@ -227,6 +234,8 @@ const PLACES: Place[] = [
   },
   {
     slug: 'magnolia-inn',
+    seoTitle: 'Magnolia Inn Restaurant, Hammond, LA: 1111 W. Thomas St.',
+    seoDescription: 'The Magnolia Inn, a motel and 24-hour restaurant at 1111 W. Thomas St. in Hammond, LA in the 1970s. Our tee redraws its roadside sign from a postcard.',
     name: 'Magnolia Inn Restaurant\u00a0·\u00a0Hammond',   // never the bare name (Brad's differentiation rule)
     short: 'Magnolia Inn Restaurant',
     era: '1970s',
