@@ -1,0 +1,9 @@
+---
+interface Props { list: { h: string; intro?: string; items: { n: string; t?: string; slug?: string }[] } }
+const { list } = Astro.props;
+---
+<div class="hb-list" data-place-list>
+  <h2 class="hb-h2 hb-h2--sm">{list.h}</h2>
+  {list.intro && <p>{list.intro}</p>}
+  <ul>{list.items.map((x) => <li>{x.slug ? <a class="hb-link" href={`/places/${x.slug}`}>{x.n}</a> : <strong>{x.n}</strong>}{x.t && <span>{x.t}</span>}</li>)}</ul>
+</div>

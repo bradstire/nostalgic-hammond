@@ -41,6 +41,8 @@ export type Place = {
   seoDescription?: string; // search snippet to pair with seoTitle (same sources as the story)
   // Optional list under the products (the stores of a mall, the restaurants of a theme). slug links a name page of ours.
   list?: { h: string; intro?: string; items: { n: string; t?: string; slug?: string }[] };
+  listFirst?: boolean;   // the list is the answer people came for: show it above the products
+  piecesTitle?: string;  // product heading where we sell nothing under the page's own name
 };
 
 // color pins a variant of a multi-colour product; label only names the colour of a single-colour product.

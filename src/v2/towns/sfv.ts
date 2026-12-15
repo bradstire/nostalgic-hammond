@@ -242,6 +242,8 @@ const PLACES: Place[] = [
   {
     slug: 'devonshire-downs',
     name: 'Devonshire Downs',
+    seoTitle: 'Devonshire Downs, Northridge: Races, Fair & 1960s Concerts',
+    seoDescription: 'Devonshire Downs, Devonshire St. and Zelzah Ave., Northridge: harness races from 1946, the Valley Fair, the 1967 and 1969 rock festivals, razed by 2001.',
     short: 'Devonshire Downs',
     era: '1946–2001',
     line: 'Harness racing, the Valley fair and the summer of 1967.',
@@ -284,6 +286,8 @@ const NAMES: Place[] = [
   {
     slug: 'gemco',
     name: 'GEMCO',
+    seoTitle: 'GEMCO Membership Department Stores (1959–1986)',
+    seoDescription: 'GEMCO, the membership department store: started in Anaheim in 1959, 80 stores in California, Arizona and Nevada by the end, closed in 1986. Many became Target.',
     short: 'GEMCO',
     era: '1959–1986',
     line: 'The membership department store, card and all.',
@@ -311,6 +315,8 @@ const NAMES: Place[] = [
   {
     slug: 'leons-steak-house',
     name: 'Leon\'s Steak House',
+    seoTitle: 'Leon\'s Steak House, North Hollywood (1945–2003)',
+    seoDescription: 'Leon\'s Steak House and Coffee Shop at Victory and Vineland, North Hollywood: opened 1945, a piano bar on one side, closed July 2003 when the lease ran out.',
     short: 'Leon\'s Steak House',
     era: '1945–2003',
     line: 'Steaks, a coffee shop and a piano bar at Victory and Vineland.',
@@ -525,6 +531,8 @@ const NAMES: Place[] = [
   {
     slug: 'dons',
     name: 'Don\'s Restaurant and Coffee Shop',
+    seoTitle: 'Don\'s Restaurant and Coffee Shop, Burbank (from 1947)',
+    seoDescription: 'Don\'s, 509 So. Glenoaks Blvd., Burbank: a 1947 drive-in with carhops that became Don\'s Coffee Shop in 1963. Where its neon chef sign is now.',
     short: 'Don\'s',
     era: 'From 1947',
     line: 'The Burbank drive-in that became a coffee shop.',
@@ -552,6 +560,8 @@ const NAMES: Place[] = [
   {
     slug: 'mikes-pizza',
     name: 'Mike\'s Pizza',
+    seoTitle: 'Mike\'s Pizza, Van Nuys Blvd., Panorama City (closed 1993)',
+    seoDescription: 'Mike\'s Pizza, 8160 Van Nuys Blvd. near Roscoe: garlic rolls, chopped salad and sawdust floors. The second Mike\'s in Encino, and when the original closed.',
     short: 'Mike\'s Pizza',
     era: 'Until 1993',
     line: 'Garlic rolls and sawdust floors on Van Nuys Blvd.',
@@ -578,6 +588,8 @@ const NAMES: Place[] = [
   {
     slug: 'jolly-roger',
     name: 'The Jolly Roger',
+    seoTitle: 'Jolly Roger Restaurant, Sherman Oaks & Canoga Park: 1970s',
+    seoDescription: 'The Jolly Roger, a pirate-theme restaurant with dining rooms in Sherman Oaks and Canoga Park: what its 1970s menu and the Valley Relics Museum tell us.',
     short: 'The Jolly Roger',
     era: '1970s menu',
     line: 'The pirate-ship restaurant with two Valley dining rooms.',
@@ -602,6 +614,8 @@ const NAMES: Place[] = [
   {
     slug: 'rustys-hacienda',
     name: 'Rusty\'s Hacienda',
+    seoTitle: 'Rusty\'s Hacienda, 6439 Lankershim Blvd., North Hollywood',
+    seoDescription: 'Rusty\'s Hacienda, 6439 Lankershim near Victory, North Hollywood: Mexican food, a cocktail lounge and banquets, from its own ad and a library menu of about 1965.',
     short: 'Rusty\'s Hacienda',
     era: 'c. 1965 menu',
     line: 'Mexican food and a cocktail lounge on Lankershim.',
@@ -627,6 +641,8 @@ const NAMES: Place[] = [
   {
     slug: 'encino-bowl',
     name: 'Encino Bowl',
+    seoTitle: 'Encino Bowl, 15945 Ventura Blvd. (1962–late 1980s)',
+    seoDescription: 'Encino Bowl, 15945 Ventura Blvd.: 30 lanes, a coffee shop with crinkle-cut fries and rows of pinball machines. Opened in 1962, closed in the late 1980s.',
     short: 'Encino Bowl',
     era: '1962–late 1980s',
     line: 'Thirty lanes and a coffee shop on Ventura Boulevard.',
@@ -657,6 +673,8 @@ const NAMES: Place[] = [
   {
     slug: 'fm-station',
     name: 'FM Station',
+    seoTitle: 'FM Station, North Hollywood Rock Club (closed 1997)',
+    seoDescription: 'FM Station, the rock club at 11700 Victory Blvd. and Lankershim, North Hollywood: room for 500, its bookings from 1986 to 1988, and why it closed in 1997.',
     short: 'FM Station',
     era: 'Closed 1997',
     line: 'Filthy McNasty\'s rock club at Victory and Lankershim.',
@@ -728,22 +746,28 @@ const NAMES: Place[] = [
   {
     slug: 'moby-disc',
     name: 'Moby Disc',
+    seoTitle: 'Moby Disc Records: Van Nuys, Sherman Oaks & Canoga Park',
+    seoDescription: 'Moby Disc Records: the small first store on Victory Blvd. in the early 1970s, the Sherman Oaks and Canoga Park branches, and the sale in 2000 that ended it.',
     short: 'Moby Disc',
     era: 'Closed early 2000s',
     line: 'Imports and used records, and a whale of a store.',
     story: [
       'Moby Disc was a small chain of record stores, known, in the LA Weekly\'s words, for odd and often-affordable offerings in imports and used records. One of its branches was in Canoga Park.',
+      // R.J. Stowell, first-hand, read 2026-12-15
+      'The writer R.J. Stowell, a customer from about 1972, remembers the first one opening in the early 1970s on Victory Boulevard, across from the House of Sight and Sound in Van Nuys: about 900 square feet, the new releases on the right as you came in, and the place to go for progressive rock. He later shopped at the Sherman Oaks store, across from Casa de Cadillac.',
       'Bob Say, who managed the chain, says it was sold to Djangos.com in 2000. The LA Weekly wrote that it went under soon after it was sold.',
       'The Daily Bruin reported in February 2002 that the Moby Disc in UCLA\'s Ackerman Union, open since September 2000, had closed.',
       'Say and Tom Gracyk had worked together at Moby Disc since the early 1980s. In 2003 they opened Freakbeat Records on Ventura Boulevard in Sherman Oaks.',
-      'We have found no founding date and no full list of its stores. If you shopped at one, tell us where it stood.',
+      'We have found no exact founding date and no full list of its stores. If you shopped at one, tell us where it stood.',
       'Our tee is traced from a Moby Disc record sleeve: the whale, the lettering and "A Whale of a Store!" are the sleeve\'s own; the line under it is ours, set in type.',
     ],
     facts: [
-      { k: 'Valley branch', v: 'Canoga Park' },
+      { k: 'First store', v: 'Victory Blvd., early 1970s' },
+      { k: 'Valley branches', v: 'Sherman Oaks, Canoga Park' },
       { k: 'Sold', v: '2000' },
     ],
     sources: [
+      { label: 'R.J. Stowell, "The Great L.A. Record Stores, Part 1" (Jan. 29, 2020): the Victory Blvd. and Sherman Oaks stores', url: 'https://www.goodreads.com/author_blog_posts/19386162-the-great-l-a-record-stores---part-1' },
       { label: 'LA Weekly, "Bob Say" (May 9, 2007)', url: 'https://www.laweekly.com/bob-say/' },
       { label: 'Los Angeles Business Journal, "Slipped Discs" (Jan. 15, 2006)', url: 'https://labusinessjournal.com/news/slipped-discs/' },
       { label: 'Daily Bruin, "Moby Disc runs out on lease, cites an inability to meet campus needs" (Feb. 11, 2002)', url: 'https://dailybruin.com/2002/02/11/moby-disc-runs-out-on-lease-ci' },
@@ -756,6 +780,8 @@ const NAMES: Place[] = [
   },  {
     slug: 'sasch',
     name: 'Sasch',
+    seoTitle: 'Sasch Nightclub, 11345 Ventura Blvd., Studio City (1980s)',
+    seoDescription: 'Sasch, the 1980s rock club at 11345 Ventura Blvd., Studio City, and the clubs in the same building before it: Larry Potter\'s, Cinnamon Cinder, Magic Mushroom.',
     short: 'Sasch',
     era: '1980s',
     line: 'L.A.\'s most sophisticated nightclub, on Ventura in Studio City.',
@@ -790,6 +816,8 @@ const NAMES: Place[] = [
   {
     slug: 'sugar-shack',
     name: 'The Sugar Shack',
+    seoTitle: 'The Sugar Shack, North Hollywood Teen Club (1975–1978)',
+    seoDescription: 'The Sugar Shack, 12458 Magnolia Blvd., North Hollywood: the under-21 juice-bar disco of 1975 to 1978, as its regulars and its DJ remembered it.',
     short: 'The Sugar Shack',
     era: '1975–1978',
     line: 'The teenage night club on Magnolia.',
@@ -921,6 +949,55 @@ const NAMES: Place[] = [
     parent: 'devonshire-downs',
     tile: 'fantasy-faire', tileTall: true, tone: '#f2d35b', ink: '#262220',
     note: 'Not affiliated with any current event or business using the Fantasy Faire name.',
+  },
+  {
+    // [sources read 2026-12-15] days: Record World, June 14, 1969, pp. 18 and 54; names: the festival poster (CSUN)
+    slug: 'newport-69',
+    theme: true,
+    name: 'Newport \'69 at Devonshire Downs',
+    short: 'Newport \'69',
+    era: 'June 20–22, 1969',
+    line: 'Three days in Northridge, two months before Woodstock.',
+    locality: 'Northridge',
+    seoTitle: 'Newport \'69 Pop Festival, Devonshire Downs: Lineup by Day',
+    seoDescription: 'Newport \'69 at Devonshire Downs, Northridge, June 20–22, 1969: who was billed on Friday, Saturday and Sunday, the crowd of about 200,000, and how it ended.',
+    story: [
+      'Newport \'69 was a three-day rock festival at Devonshire Downs, the fairground at Devonshire Street and Zelzah Avenue in Northridge, on June 20, 21 and 22, 1969. The Los Angeles Times put the crowd at about 200,000 over the weekend and called it the largest rock concert up to then. Woodstock came two months later.',
+      'It was not in Newport. The same promoter, Mark Robinson, had staged the Newport Pop Festival at the Orange County Fairgrounds in Costa Mesa in August 1968, and the name came along to the Valley. The two are often mixed up.',
+      'He leased the Downs for $31,500, put up a fence for $11,000 and signed the bands for $282,000, $100,000 of it for Jimi Hendrix. A ticket was $7 at the gate. Friday drew 50,000 people to a hot, dusty field with a sound system that did not reach the back.',
+      'Hendrix played a poor set on Friday night and came back later in the weekend to jam for a couple of hours with Buddy Miles and Eric Burdon. LA Observed puts that on Sunday; a 1989 Times story says Saturday.',
+      'On Sunday people without tickets rushed the fence, and the fighting between the crowd and the police spread into the streets around the fairground. Counts differ: Rolling Stone reported about 300 hurt and 75 arrests, the Times 165 arrests and about 100 treated in hospitals. That evening the gates were opened and everyone left outside was let in free. City officials began drafting tougher permit rules for concerts.',
+      'We do not make a Newport \'69 shirt. These two are from the same ground: the Devonshire Downs sign, traced from a 1960s rental flyer, and the Fantasy Faire of 1967. If you were there in 1969, tell us what you saw.',
+    ],
+    facts: [
+      { k: 'Dates', v: 'June 20–22, 1969' },
+      { k: 'Place', v: 'Devonshire Downs, Northridge' },
+      { k: 'Crowd', v: 'About 200,000 over three days' },
+      { k: 'At the gate', v: '$7 a day' },
+    ],
+    listFirst: true,
+    list: {
+      h: 'The lineup, day by day',
+      intro: 'As Record World printed it on June 14, 1969, six days before the first show. It is the bill, not a record of who played: one account says Marvin Gaye missed his plane.',
+      items: [
+        { n: 'Friday, June 20', t: 'Jimi Hendrix Experience, Spirit, Albert King, Southwind, Taj Mahal, Joe Cocker, Edwin Hawkins Singers, Ike & Tina Turner, Jerry Lauderdale' },
+        { n: 'Saturday, June 21', t: 'Creedence Clearwater Revival, Steppenwolf, Buffy Sainte-Marie, Eric Burdon, Sweetwater, Love, Brenton Wood, Jethro Tull' },
+        { n: 'Sunday, June 22', t: 'The Rascals, Johnny Winter, The Flock, Mother Earth, Booker T. & the M.G.\'s, Three Dog Night, The Grass Roots, Marvin Gaye, The Byrds, The Chambers Brothers, Poco' },
+        { n: 'On the poster, no day given', t: 'Albert Collins, Charity, Friends of Distinction, Lee Michaels' },
+      ],
+    },
+    piecesTitle: 'From the same fairground',
+    sources: [
+      { label: 'Record World, June 14, 1969, "Acts Set For Newport \'69" (pages 18 and 54; the bill by day)', url: 'https://worldradiohistory.com/Archive-Record-World/60s/69/RW-1969-06-14.pdf' },
+      { label: 'CSUN Special Collections & Archives: Devonshire Downs (with the festival poster)', url: 'https://library.csun.edu/sca/peek-stacks/devonshire-downs' },
+      { label: 'Los Angeles Times, "The Lost Love-In" (Aug. 6, 1989)', url: 'https://www.latimes.com/archives/la-xpm-1989-08-06-ca-315-story.html' },
+      { label: 'Rolling Stone, "Crashers, Cops, Producers Spoil Newport \'69" (July 26, 1969)', url: 'https://www.rollingstone.com/music/music-news/crashers-cops-producers-spoil-newport-69-120810/' },
+      { label: 'LA Observed, "Hendrix at Devonshire Downs" (June 2007)', url: 'http://www.laobserved.com/archive/2007/06/hendrix_at_devonshire_dow.php' },
+      { label: 'Wikipedia: Newport Pop Festival (the 1968 festival; Marvin Gaye\'s plane)', url: 'https://en.wikipedia.org/wiki/Newport_Pop_Festival' },
+    ],
+    prefixes: ['devonshire-downs', 'fantasy-faire'],
+    tile: 'devonshire-downs', tone: '#f3ecdd', ink: '#1e1a16',
+    note: 'Not affiliated with CSUN, the festival, its performers or any current event or business using these names.',
   },
 ];
 

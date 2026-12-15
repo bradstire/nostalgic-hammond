@@ -2,6 +2,7 @@
 import V2Layout from '../V2Layout.astro';
 import ProductCard from '../components/ProductCard.astro';
 import Colorways from '../components/Colorways.astro';
+import PlaceList from '../components/PlaceList.astro';
 import { getCatalog } from '../catalog';
 import { TYPE_ORDER, PLACE_DIR, SHOP_ORDER, PLACES, livePlaces, liveNames, inName, placeStory, placeSources, type Place } from '../data';
 import { siteConfig, town } from '../../config/site.config';
@@ -34,7 +35,7 @@ const jsonld = [{
     { '@type': 'ListItem', position: parent ? 4 : 3, name: pl.name, item: `${siteConfig.siteUrl}/places/${pl.slug}/` },
   ],
 }, {
-  '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${pl.name}: ${T} tees, hats & prints`, url: `${siteConfig.siteUrl}/places/${pl.slug}/`,
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: pl.piecesTitle ? pl.name : `${pl.name}: ${T} tees, hats & prints`, url: `${siteConfig.siteUrl}/places/${pl.slug}/`,
   about: { '@type': 'Place', name: `${pl.name}, ${pl.locality || T}, ${town.stateName}` },
   ...(items.length ? { mainEntity: { '@type': 'ItemList', numberOfItems: items.length, itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${siteConfig.siteUrl}/products/${p.handle}/`, name: p.baseTitle })) } } : {}),
 }];
@@ -58,20 +59,17 @@ const jsonld = [{
       <div style={`border-radius:var(--radius);overflow:hidden;background:${pl.tone};border:1px solid rgba(30,26,22,.12)`}>
         <picture>
           <source type="image/avif" srcset={`${PLACE_DIR}/${pl.tile}-600.avif 600w, ${PLACE_DIR}/${pl.tile}-900.avif 900w`} sizes="(max-width: 900px) 100vw, 560px" />
-          <img src={`${PLACE_DIR}/${pl.tile}-900.webp`} srcset={`${PLACE_DIR}/${pl.tile}-600.webp 600w, ${PLACE_DIR}/${pl.tile}-900.webp 900w`} sizes="(max-width: 900px) 100vw, 560px" width="900" height={big ? 900 : 675} alt={`${pl.name} artwork from the ${siteConfig.brandName} collection`} fetchpriority="high" />
+          <img src={`${PLACE_DIR}/${pl.tile}-900.webp`} srcset={`${PLACE_DIR}/${pl.tile}-600.webp 600w, ${PLACE_DIR}/${pl.tile}-900.webp 900w`} sizes="(max-width: 900px) 100vw, 560px" width="900" height={big ? 900 : 675} alt={pl.piecesTitle ? `${items[0]?.baseTitle || pl.name} artwork from the ${siteConfig.brandName} collection` : `${pl.name} artwork from the ${siteConfig.brandName} collection`} fetchpriority="high" />
         </picture>
       </div>
     </div>
   </section>
+  {pl.list && pl.listFirst && <section class="hb-section--tight"><div class="hb-wrap"><PlaceList list={pl.list} /></div></section>}
   <section class="hb-section--tight" id="pieces" aria-labelledby="pieces-h">
     <div class="hb-wrap">
-      <div class="hb-head"><h2 class="hb-h2" id="pieces-h" set:html={nw(pl.catchAll ? pl.short : `${pl.short.startsWith('The ') ? pl.short : 'The ' + pl.short} collection`)} />{pl.note && <p class="hb-note" style="margin:0">{pl.note}</p>}</div>
+      <div class="hb-head"><h2 class="hb-h2" id="pieces-h" set:html={nw(pl.piecesTitle ? pl.piecesTitle : pl.catchAll ? pl.short : `${pl.short.startsWith('The ') ? pl.short : 'The ' + pl.short} collection`)} />{pl.note && <p class="hb-note" style="margin:0">{pl.note}</p>}</div>
       <div class={`hb-grid${items.length <= 2 ? ' hb-grid--few' : ''}`}>{items.map((p, i) => <div><ProductCard p={p} eager={i < 2} /><Colorways p={p} /></div>)}</div>
-      {pl.list && <div class="hb-list" data-place-list>
-        <h2 class="hb-h2 hb-h2--sm">{pl.list.h}</h2>
-        {pl.list.intro && <p>{pl.list.intro}</p>}
-        <ul>{pl.list.items.map((x) => <li>{x.slug ? <a class="hb-link" href={`/places/${x.slug}`}>{x.n}</a> : <strong>{x.n}</strong>}{x.t && <span>{x.t}</span>}</li>)}</ul>
-      </div>}
+      {pl.list && !pl.listFirst && <PlaceList list={pl.list} />}
       {names.length > 0 && !pl.list?.items.some((x) => x.slug && names.every((n) => pl.list!.items.some((y) => y.slug === n.slug))) && <p class="hb-note" style="margin-top:18px" data-name-links>The full story: {names.map((n, i) => <Fragment>{i > 0 && ' · '}<a class="hb-link" href={`/places/${n.slug}`}>{n.short}</a></Fragment>)}</p>}
       {parent && <p class="hb-note" style="margin-top:18px" data-parent>Part of <a class="hb-link" href={`/places/${parent.slug}`}>{parent.short}</a>.{siblings.length > 0 && <Fragment> See also: {siblings.map((n, i) => <Fragment>{i > 0 && ' · '}<a class="hb-link" href={`/places/${n.slug}`}>{n.short}</a></Fragment>)}.</Fragment>}</p>}
       <aside class="hb-sources" aria-labelledby="src-h">
