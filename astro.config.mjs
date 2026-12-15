@@ -68,6 +68,7 @@ const contentHash = (html) => {
   const pick = (re) => (html.match(re) || [])[1] || '';
   const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n');
   const main = pick(/<main[^>]*>([\s\S]*)<\/main>/)
+    .replace(/<!--nolm-->[\s\S]*?<!--\/nolm-->/g, '')   // site-wide one-line notes do not move every page's date (Q219)
     .replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '')
     .replace(/\s(class|style|data-astro-cid-[\w-]+)(="[^"]*")?/g, '').replace(/\s+/g, ' ');
   const head = [pick(/<title>([\s\S]*?)<\/title>/), pick(/<meta name="description" content="([^"]*)"/), pick(/<link rel="canonical" href="([^"]*)"/)];
