@@ -168,21 +168,31 @@ const PLACES: Place[] = [
     slug: 'phys-ed',
     name: 'The Old English H',
     short: 'The Old English H',
+    // Google suggests "old hattiesburg high school" (2026-12-15)
+    seoTitle: 'Old Hattiesburg High School, Main Street, and the Old English H',
+    seoDescription: 'The old Hattiesburg High School at 846 Main Street: built 1911 and 1921, closed 1959, burned 2007, now apartments. And our Old English H in purple and gold.',
     era: '1980s',
     line: 'Purple and gold, gym-class issue.',
     story: [
       'Our Old English H is drawn after the letter on Hattiesburg\'s 1983 basketball jerseys, set in purple and gold.',
       'The Phys. Ed. ringer is our own gym-class design.',
       'Purple and gold go back at least a century. On Dec. 5, 1924, an undefeated Hattiesburg team beat Louisville 20-14 at Laurel for the state football championship. Businessmen chartered a 12-car train for the 30-mile trip, the school colors that day were purple and gold, and more than 5,000 people watched.',
+      // [Q245, read 2026-12-15] NRHP nomination form, Dec. 31, 1986 (dates, architect, two entrances); Mississippi Heritage Trust (1959, 2007, 2019); AP, May 2007
+      'The high school of those years stood at 846 Main Street. The plain tan-brick rear wing dates from 1911. In 1921 the Hattiesburg architect Robert E. Lee, who later designed the 1923 City Hall, put a red-brick front on it with cast-stone trim, gables and towers. One tower door was labeled “Girls,” the other “Boys.”',
+      'The building closed as a school in 1959, after a new high school was built, and later held the Board of Education\'s offices. It was listed on the National Register of Historic Places in 1987. Arson gutted the 1921 front in May 2007; the 1911 wing came through largely unharmed. Restoration began in April 2019, and the old school is now an apartment house for seniors, Preservation Crossing.',
     ],
     facts: [
       { k: 'Letter after', v: '1983 jerseys' },
       { k: 'Colors', v: 'Purple and gold' },
       { k: 'State football title', v: 'Dec. 5, 1924' },
+      { k: 'Old high school', v: '846 Main St., 1911 and 1921' },
     ],
     sources: [
       { label: '1983 Hattiesburg basketball team photograph (letter reference only)' },
       { label: 'Rick Cleveland, "A century later, Hattiesburg High plays for a second state title," The Dispatch, Dec. 7, 2024', url: 'https://cdispatch.com/lifestyles/columns-lifestyle/a-century-later-hattiesburg-high-plays-for-a-second-state-title/' },
+      { label: 'National Register of Historic Places nomination form, Old Hattiesburg High School (1986)', url: 'https://npgallery.nps.gov/GetAsset/acc5039e-ff14-4719-8266-cef36c5d3962' },
+      { label: 'Mississippi Heritage Trust, "Hattiesburg High School" (Jan. 27, 2021)', url: 'https://mississippiheritage.com/elevation-blog/2021/1/27/hattiesburg-high-school' },
+      { label: 'The Meridian Star (AP), "Fire destroys front portion of old high school in Hattiesburg"', url: 'https://meridianstar.com/?p=168697' },
       { label: 'Wikipedia: Hattiesburg Public School District (colors and mascot)', url: 'https://en.wikipedia.org/wiki/Hattiesburg_Public_School_District' },
     ],
     prefixes: ['old-english-h', 'hattiesburg-phys-ed'],

@@ -6,6 +6,7 @@ import PlaceList from '../components/PlaceList.astro';
 import { getCatalog } from '../catalog';
 import { TYPE_ORDER, PLACE_DIR, SHOP_ORDER, PLACES, livePlaces, liveNames, inName, placeStory, placeSources, type Place } from '../data';
 import { siteConfig, town } from '../../config/site.config';
+import { TILE_ALT } from '../tile-alt';
 import { nw } from '../nw';
 import { clip } from '../clip';
 import { money } from '../catalog';
@@ -19,6 +20,7 @@ const items = all.filter((p) => p.lead && (parent || pl.theme ? inName(pl, p.han
 const names = liveNames(all).filter((n) => n.parent === pl.slug || (n.theme && n.slug !== pl.slug && items.some((p) => inName(n, p.handle))));
 const others = livePlaces(all).filter((x) => x.slug !== pl.slug);
 const big = !!pl.tileTall;
+const tileAlt = TILE_ALT[town.slug]?.[pl.tile] || `${(pl.piecesTitle && items[0]?.baseTitle) || pl.name} artwork from the ${siteConfig.brandName} collection`;
 const handles = all.map((p) => p.handle);
 const story = placeStory(pl, handles);
 const sources = placeSources(pl, handles);
@@ -59,7 +61,7 @@ const jsonld = [{
       <div style={`border-radius:var(--radius);overflow:hidden;background:${pl.tone};border:1px solid rgba(30,26,22,.12)`}>
         <picture>
           <source type="image/avif" srcset={`${PLACE_DIR}/${pl.tile}-600.avif 600w, ${PLACE_DIR}/${pl.tile}-900.avif 900w`} sizes="(max-width: 900px) 100vw, 560px" />
-          <img src={`${PLACE_DIR}/${pl.tile}-900.webp`} srcset={`${PLACE_DIR}/${pl.tile}-600.webp 600w, ${PLACE_DIR}/${pl.tile}-900.webp 900w`} sizes="(max-width: 900px) 100vw, 560px" width="900" height={big ? 900 : 675} alt={pl.piecesTitle ? `${items[0]?.baseTitle || pl.name} artwork from the ${siteConfig.brandName} collection` : `${pl.name} artwork from the ${siteConfig.brandName} collection`} fetchpriority="high" />
+          <img src={`${PLACE_DIR}/${pl.tile}-900.webp`} srcset={`${PLACE_DIR}/${pl.tile}-600.webp 600w, ${PLACE_DIR}/${pl.tile}-900.webp 900w`} sizes="(max-width: 900px) 100vw, 560px" width="900" height={big ? 900 : 675} alt={tileAlt} fetchpriority="high" />
         </picture>
       </div>
     </div>
