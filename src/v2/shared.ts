@@ -36,6 +36,7 @@ export type Place = {
   locality?: string;     // town the place was in, when it isn't the site's town (structured data)
   catchAll?: boolean;    // "Around <town>": not counted as a story in headings
   parent?: string;       // NAMES only: slug of the place whose collection this business sits in
+  theme?: boolean;       // NAMES only: a story across several places (no parent); its products keep their own place's links
   seoTitle?: string;     // search title where the plain name draws the wrong searcher (e.g. people looking for opening hours)
   seoDescription?: string; // search snippet to pair with seoTitle (same sources as the story)
   // Optional list under the products (the stores of a mall, the restaurants of a theme). slug links a name page of ours.

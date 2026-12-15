@@ -24,7 +24,7 @@ export const inName = (pl: Place, handle: string) => pl.prefixes.some((pre) => h
 export function liveNames(products: { lead: boolean; handle: string }[]): Place[] {
   return NAMES.filter((n) => products.some((p) => p.lead && inName(n, p.handle)));
 }
-export const nameFor = (handle: string): Place | null => NAMES.find((n) => inName(n, handle)) || null;
+export const nameFor = (handle: string): Place | null => NAMES.find((n) => !n.theme && inName(n, handle)) || null;
 
 // Near-duplicates kept in the store but left out of grids (their pages still work). Brad has the final call.
 import hiddenList from './hidden.json';

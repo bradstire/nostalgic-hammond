@@ -291,6 +291,47 @@ const PLACES: Place[] = [
   },
 ];
 
+// A story told across several places (no place of its own; products keep their places).
+const NAMES: Place[] = [
+  {
+    slug: 'strawberry-country',
+    theme: true,
+    name: 'Strawberry Country',
+    short: 'Strawberry Country',
+    era: '1920s–today',
+    line: 'How Hammond lost the strawberry crown to Ponchatoula.',
+    locality: 'Tangipahoa Parish',
+    seoTitle: 'Strawberry Capital of the World: Hammond or Ponchatoula?',
+    seoDescription: 'Hammond wore the strawberry crown until 1968, when Ponchatoula claimed it: 194 rail cars of berries to 17. The auction, the hotel, the postcards, the festival.',
+    story: [
+      // [art] the 1946 card; lastrawberryfestival.com/history, read 2026-12-15
+      'In 1946 a Hammond postcard called the town “the strawberry capital of the world.” Today that title belongs to Ponchatoula, a few miles down the road, and the story of how it moved is a good one.',
+      // NRHP form 1978, as on the Casa de Fresa page
+      'Hammond had the buyers. Nearly every out-of-town strawberry buyer stayed at the Oaks Hotel across from the depot, and from 1924 the Log Cabin, for years the area\'s main strawberry auction, stood next door on Railroad Avenue. When the Oaks was rebuilt after a 1929 fire, a contest gave it the name Casa de Fresa, “House of Berries.” In 1937 the college named its new football stadium Strawberry Stadium, to honor local farmers.',
+      'Ponchatoula had the berries. Dr. Charles Gideon, a city councilman there from 1966 to 1972, looked up the shipping figures for 1967: 194 railroad carloads from Ponchatoula, 17 from Hammond. In 1968 the Ponchatoula council passed an ordinance declaring the city the Strawberry Capital of the World, and Hammond\'s mayor later took the title off his city\'s signs.',
+      'The first Ponchatoula Strawberry Festival followed in April 1972, on one block of North 6th Street: 11 booths, a parade of 65 entries and about 15,000 visitors. The 2027 festival is April 9 to 11 at Memorial Park.',
+      'These are the pieces we have from Hammond\'s strawberry years: the 1946 postcard, the stadium, and the berry buyers\' hotel.',
+    ],
+    facts: [
+      { k: 'Log Cabin auction', v: 'From 1924, Railroad Ave., Hammond' },
+      { k: 'Shipped in 1967', v: 'Ponchatoula 194 carloads, Hammond 17' },
+      { k: 'Title claimed', v: '1968, by city ordinance' },
+      { k: 'First festival', v: 'April 1972' },
+      { k: '2027 festival', v: 'April 9–11' },
+    ],
+    sources: [
+      { label: 'Ponchatoula Strawberry Festival: History (the 1967 figures, the ordinance, the 1972 festival, the 2027 dates)', url: 'https://lastrawberryfestival.com/history' },
+      { label: 'National Register of Historic Places nomination form, Oaks Hotel / Casa de Fresa, 1978 (NPGallery)', url: 'https://npgallery.nps.gov/GetAsset/c48e5991-58ca-4c94-8904-5e9e187f1ca4' },
+      { label: 'Wikipedia: Strawberry Stadium', url: 'https://en.wikipedia.org/wiki/Strawberry_Stadium' },
+      { label: 'Large-letter linen postcard, "Greetings from Hammond, Louisiana", Curt Teich & Co., 1946' },
+    ],
+    prefixes: ['greetings-from-hammond', 'strawberry-stadium', 'casa-de-fresa'],
+    tile: 'greetings-from-hammond', tone: '#e9dfc8', ink: '#1e1a16',
+    note: 'Not affiliated with the Ponchatoula Strawberry Festival, Southeastern Louisiana University or any current business using these names.',
+  },
+];
+
+
 // Colour of single-colour products (their Shopify variants carry only a size).
 const SINGLE_COLOR: Record<string, string> = {
   'cave-tangi-tee-black': 'Black',
@@ -383,7 +424,7 @@ const FAQ: Faq[] = [
 ];
 
 export const hammond: TownContent = {
-  PLACES, FALLBACK_PLACE: 'around-hammond', HIDE_EMPTY_PLACES: true,
+  PLACES, NAMES, FALLBACK_PLACE: 'around-hammond', HIDE_EMPTY_PLACES: true,
   HELD_PREFIXES: [], SINGLE_COLOR, TYPE_OVERRIDE: { 'tornadoes-crew-neck-sweatshirt': 'Sweatshirt' }, blankFor,
   START_HERE, AUTO_START: true,
   NOTE_BY_PREFIX: {}, DESC_OVERRIDE, PAIRS, FAMILIES, MEMBER_LABEL: {}, TITLE_OVERRIDE, FRAME_SIZE, FAQ,
