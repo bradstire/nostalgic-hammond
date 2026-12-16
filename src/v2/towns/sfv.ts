@@ -61,6 +61,8 @@ const PLACES: Place[] = [
     line: 'Wednesdays on Van Nuys Boulevard, weekends at “the Pond.”',
     story: [
       'Van Nuys Boulevard was a cruising strip from the 1950s on. Police cracked down from 1974, and still, by the late 1970s, the Wednesday-night cruise could draw tens of thousands of cars.',
+      // [Q268] lastreetnames.com (Sherman Way until 1926); LA Magazine, Aug. 17, 2017 (paved 1911, renamed 1926); Wikipedia: Van Nuys Boulevard
+      'The boulevard is as old as the town. Van Nuys was laid out in 1911 and named for the rancher Isaac Newton Van Nuys. Its main street was paved that year as part of Sherman Way and took the name Van Nuys Boulevard in 1926. Pacific Electric cars ran down the middle of it in the first half of the century.',
       'San Fernando Raceway, known to locals as "the Pond," opened in 1955 on a triangle of land off Glenoaks Boulevard in San Fernando. It was one of the first purpose-built drag strips in the country and ran for 15 seasons, closing in late 1969. A swap meet later took over the site.',
       'Both designs are our own lockups.',
     ],
@@ -72,6 +74,9 @@ const PLACES: Place[] = [
     sources: [
       { label: 'NHRA, "They left their hearts in San Fernando" (2008)', url: 'https://www.nhra.com/news/2008/they-left-their-hearts-san-fernando' },
       { label: 'Wikipedia: Cruising (driving), Van Nuys Boulevard', url: 'https://en.wikipedia.org/wiki/Cruising_(driving)' },
+      { label: 'L.A. Street Names: Van Nuys Boulevard (Sherman Way until 1926)', url: 'https://lastreetnames.com/street/van-nuys-boulevard/' },
+      { label: 'Los Angeles Magazine, Van Nuys Boulevard history (Aug. 17, 2017)', url: 'https://www.lamag.com/mag-features/van-nuys-boulevard-history/' },
+      { label: 'Wikipedia: Van Nuys Boulevard (the Pacific Electric line)', url: 'https://en.wikipedia.org/wiki/Van_Nuys_Boulevard' },
     ],
     prefixes: ['van-nuys-blvd-cruise-night', 'san-fernando-raceway', 'june-ellens'],
     storyIf: [{ prefix: 'june-ellens', text: 'June Ellen\'s donuts was one of the turnarounds; the CSUN Daily Sundial wrote about "the June Ellen\'s side" of the boulevard in 1973.', source: { label: 'CSUN Daily Sundial, Nov. 6, 1973, p. 3', url: 'https://digital-collections.csun.edu/digital/collection/Sundial/id/16350' } }],

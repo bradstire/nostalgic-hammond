@@ -210,6 +210,8 @@ const PLACES: Place[] = [
       'We cleaned up dust and foxing and left the original color and paper alone.',
       'One card is titled “Main Street, Hattiesburg, Miss.” It shows streetcar tracks, a shop awning and a “Drugs Sodas” sign. The archive dates it only “19xx”.',
       'The other is “Greetings from Hattiesburg, Miss.” Its small scenes carry the card\'s own captions: Lumber Industry (twice), Cotton Industry, Cement Block Factory and Trucking Industry.',
+      // [Q267] hattiesburgmemory.org Library page; NRHP Hub City district form (entry 39); visithburg.org
+      'A later Main Street landmark still stands: the old Hattiesburg library, at 723 Main Street. It was dedicated on May 22, 1930 and served until the mid-1990s, when the library moved to Hardy Street. Today it is the Hattiesburg Cultural Center.',
       'The archive acquired the collection, about 4,600 cards from 1892 to the 1940s, from Forrest Lamar Cooper in 1991.',
     ],
     facts: [
@@ -222,6 +224,8 @@ const PLACES: Place[] = [
       { label: 'MDAH record: Main Street, Hattiesburg, Miss. (item 1468)', url: 'https://da.mdah.ms.gov/series/cooper/detail/16985' },
       { label: 'MDAH record: Greetings from Hattiesburg, Miss. (item 1445)', url: 'https://da.mdah.ms.gov/series/cooper/detail/17978' },
       { label: 'MDAH, Cooper Postcard Collection: rights statement', url: 'https://da.mdah.ms.gov/series/cooper/gentech' },
+      { label: 'Hattiesburg Memory (local wiki): the Hattiesburg library', url: 'https://hattiesburgmemory.org/wiki/Hattiesburg_Library' },
+      { label: 'National Register form, Hub City Historic District boundary increase: 723 Main St.', url: 'https://www.apps.mdah.ms.gov/nom/dist/227.pdf' },
     ],
     seoTitle: 'Vintage Hattiesburg Postcards, Early 1900s, as Framed Prints',
     seoDescription: 'Framed prints of two early-1900s Hattiesburg postcards from the MDAH Cooper Collection: Main Street, with streetcar tracks, and Greetings from Hattiesburg.',
