@@ -4,7 +4,7 @@ import ProductCard from '../components/ProductCard.astro';
 import Colorways from '../components/Colorways.astro';
 import PlaceList from '../components/PlaceList.astro';
 import { getCatalog } from '../catalog';
-import { TYPE_ORDER, PLACE_DIR, SHOP_ORDER, PLACES, livePlaces, liveNames, inName, placeStory, placeSources, type Place } from '../data';
+import { TYPE_ORDER, PLACE_DIR, SHOP_ORDER, PLACES, livePlaces, liveNames, inName, HIDDEN_FROM_GRID, placeStory, placeSources, type Place } from '../data';
 import { siteConfig, town } from '../../config/site.config';
 import { TILE_ALT } from '../tile-alt';
 import { nw } from '../nw';
@@ -35,6 +35,15 @@ const jump = (items.length === 1 ? `Shop the ${items[0].type.toLowerCase()}${ite
 // whole story. Not on pages whose products only come from the neighbourhood (piecesTitle): nothing there is the place's own shirt.
 const peek = pl.piecesTitle ? [] : items.filter((p) => p.available && p.images[0]).slice(0, 4);
 const one = items.length === 1 ? peek[0] : undefined;
+// Q280: a search visitor who lands on a page with one or two designs saw only text links to the rest of the town. Four more tees,
+// with photos: the same part of town first, then the shop's own order; one per named place, and one per part of town outside this one; tees before hats and prints.
+const placeOf = (p: (typeof all)[number]) => liveNames(all).find((n) => !n.theme && inName(n, p.handle))?.slug || p.handle;
+const here = new Set(items.map((p) => p.handle));
+const near = parent?.slug || pl.slug;
+const seenPlace = new Set<string>([pl.slug, ...items.map(placeOf)]);
+const morePieces = items.length > 0 && items.length <= 3 ? all.filter((p) => p.lead && p.available && p.images[0] && !here.has(p.handle) && !HIDDEN_FROM_GRID.has(p.handle))
+  .sort((a, b) => Number(/tee/i.test(b.type)) - Number(/tee/i.test(a.type)) || Number(b.place?.slug === near) - Number(a.place?.slug === near) || rank(a.handle) - rank(b.handle))
+  .filter((p) => { const k = [placeOf(p), ...(p.place && p.place.slug !== near ? [p.place.slug] : [])]; return k.some((x) => seenPlace.has(x)) ? false : (k.forEach((x) => seenPlace.add(x)), true); }).slice(0, 4) : [];
 const oneNote = one ? [one.sizes.length > 1 ? (/^\d/.test(one.sizes[0]) ? `${one.sizes.length} sizes` : `${one.sizes[0]}–${one.sizes[one.sizes.length - 1]}`) : '', Math.max(one.family.length, one.colors.length) > 1 ? `${Math.max(one.family.length, one.colors.length)} colors` : ''].filter(Boolean).join(' · ') : '';
 const jsonld = [{
   '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -120,6 +129,12 @@ const jsonld = [{
   <Fragment set:html={'<!--/nolm-->'} /></Fragment>)}
   <section class="hb-section--tight" style="border-top:1px solid var(--line)" aria-labelledby="more-h">
     <div class="hb-wrap">
+      {morePieces.length === 4 && (<Fragment><Fragment set:html={'<!--nolm-->'} />
+      <div data-more-pieces style="margin-bottom:34px">
+        <div class="hb-head"><h2 class="hb-h2" style="font-size:clamp(1.4rem,2.4vw,1.9rem)">More {T} designs</h2><a class="hb-link" href="/shop">Shop all {all.filter((p) => p.lead && !HIDDEN_FROM_GRID.has(p.handle)).length} designs</a></div>
+        <div class="hb-grid">{morePieces.map((p) => <ProductCard p={p} />)}</div>
+      </div>
+      <Fragment set:html={'<!--/nolm-->'} /></Fragment>)}
       {others.length > 0 && <h2 class="hb-h2" id="more-h" style="font-size:clamp(1.4rem,2.4vw,1.9rem);margin-bottom:18px">More {T} places</h2>}
       <div class="hb-filters">{others.map((o) => <a class="hb-chip" href={`/places/${o.slug}`}>{o.short}</a>)}</div>
     </div>
