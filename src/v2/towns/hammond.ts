@@ -311,7 +311,7 @@ const NAMES: Place[] = [
     line: 'How Hammond lost the strawberry crown to Ponchatoula.',
     locality: 'Tangipahoa Parish',
     seoTitle: 'Strawberry Capital of the World: Hammond or Ponchatoula?',
-    seoDescription: 'Hammond wore the strawberry crown until 1968, when Ponchatoula claimed it: 194 rail cars of berries to 17. The auction, the hotel, the postcards, the festival.',
+    seoDescription: 'Ponchatoula took the strawberry crown from Hammond in 1968: 194 rail cars of berries to 17. The auction, the hotel and the first Ponchatoula festival, 1972.',
     story: [
       // [art] the 1946 card; lastrawberryfestival.com/history, read 2026-12-15
       'In 1946 a Hammond postcard called the town “the strawberry capital of the world.” Today that title belongs to Ponchatoula, a few miles down the road, and the story of how it moved is a good one.',
@@ -337,6 +337,51 @@ const NAMES: Place[] = [
     prefixes: ['greetings-from-hammond', 'strawberry-stadium', 'casa-de-fresa'],
     tile: 'greetings-from-hammond', tone: '#e9dfc8', ink: '#1e1a16',
     note: 'Not affiliated with the Ponchatoula Strawberry Festival, Southeastern Louisiana University or any current business using these names.',
+  },
+  {
+    // [sources read 2026-12-16] 1977 per the center's own history and Wikipedia; a 2008 blog says 1976. No source lists the small stores.
+    slug: 'old-hammond-square-mall',
+    theme: true,
+    name: 'The old Hammond Square Mall',
+    short: 'The old Hammond Square Mall',
+    era: '1977–2007',
+    line: 'The indoor mall at I-12 before the open-air center.',
+    seoTitle: 'The Old Hammond Square Mall (1977–2007): Stores and History',
+    seoDescription: 'The old indoor Hammond Square Mall in Hammond, Louisiana: opened 1977 with D. H. Holmes and Sears, JCPenney from 1979, closed March 31, 2007.',
+    story: [
+      'Before the open-air shopping center there was an indoor mall. Hammond Square Mall opened in 1977 where I-12 meets Southwest Railroad Avenue, with two big stores: D. H. Holmes, the New Orleans department store, and Sears. JCPenney came in 1979 as the third, and the mall grew to about 431,000 square feet.',
+      'D. H. Holmes became Dillard\'s in 1989. By one visitor\'s estimate about a third of the mall was empty near the end, with the JCPenney store closed.',
+      'The last day was March 31, 2007. The indoor mall was torn down around Dillard\'s, Sears and the Rite Aid, which stayed, and the open-air Hammond Square held its grand opening in October 2009. Sears and the Rite Aid came down too, by 2019.',
+      'We have not found a list of the smaller stores, the food counters or a photo of the inside from the 1980s or 90s. If you worked there, or kept a picture, we would like to hear from you.',
+      'We do not make a Hammond Square shirt. These pieces are from the Toggery Shop, the clothing store downtown.',
+    ],
+    facts: [
+      { k: 'Opened', v: '1977' },
+      { k: 'First stores', v: 'D. H. Holmes and Sears' },
+      { k: 'Closed', v: 'March 31, 2007' },
+      { k: 'There now', v: 'The open-air center, since October 2009' },
+    ],
+    listFirst: true,
+    list: {
+      h: 'The big stores of the old mall',
+      items: [
+        { n: 'D. H. Holmes', t: 'From 1977; Dillard\'s since 1989' },
+        { n: 'Sears', t: 'From 1977; the building was torn down by 2019' },
+        { n: 'JCPenney', t: 'From 1979; the old store was torn down in 2007 and a new one built in the open-air center' },
+        { n: 'Rite Aid', t: 'Outlasted the indoor mall; torn down by 2019' },
+      ],
+    },
+    piecesTitle: 'From a Hammond store before the mall',
+    sources: [
+      { label: 'Hammond Square: About (the 1977 and 1979 openings, the redevelopment)', url: 'https://www.hammondsquare.com/about' },
+      { label: 'Wikipedia: Hammond Square', url: 'https://en.wikipedia.org/wiki/Hammond_Square' },
+      { label: 'WAFB, "Old Hammond Square Mall Getting New Look" (May 3, 2007)', url: 'https://www.wafb.com/story/6464389/old-hammond-square-mall-getting-new-look' },
+      { label: 'Urban Prairie Wasteland, "Dead Malls of Louisiana: Hammond Square" (Oct. 26, 2008)', url: 'https://urbanprairiewasteland.blogspot.com/2008/10/dead-malls-of-louisiana-hammond-square.html' },
+      { label: 'Stirling Properties (Jan. 28, 2020): the Sears and Rite Aid buildings', url: 'https://www.stirlingprop.com/?p=19440' },
+    ],
+    prefixes: ['toggery-shop'],
+    tile: 'toggery-shop', tone: '#efe5cf', ink: '#1e1a16',
+    note: 'Not affiliated with Hammond Square, its owners or any store named here.',
   },
 ];
 
