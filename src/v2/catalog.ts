@@ -2,6 +2,7 @@
 import { siteConfig, townSlug } from '../config/site.config';
 import { PLACES, HELD_PREFIXES, TYPE_LABEL, COLOR_HEX, SINGLE_COLOR, FAMILIES, MEMBER_LABEL, TITLE_OVERRIDE, HIDDEN_FROM_GRID, DESC_OVERRIDE, TOWN, FALLBACK_PLACE, TYPE_OVERRIDE, PRODUCT_IMAGES, OPAQUE_IMAGES, type Place } from './data';
 import shareImages from './share-images.json';
+import { PRODUCT_ALT } from './product-alt';
 import localAvif from './local-avif.json';
 
 export type V2Variant = { id: string; numericId: string; title: string; available: boolean; price: number; options: Record<string, string>; image?: string };
@@ -82,6 +83,7 @@ export async function getCatalog(): Promise<V2Product[]> {
     const lead = leadUrl ? images.findIndex((im) => im.url.split('?')[0] === leadUrl) : -1;
     if (lead > 0) images.unshift(...images.splice(lead, 1));
     if (SOCK_FIX.has(n.handle)) images = [{ url: `local:${TOWN.SOCK_DIR}/${n.handle}`, width: 1080, height: 1080, alt: `${title}, front and back`, cut: true, color: null }];
+    if (PRODUCT_ALT[n.handle] && images[0]) images[0] = { ...images[0], alt: PRODUCT_ALT[n.handle] };
     out.push({
       handle: n.handle, title, baseTitle: title.replace(/\s*\((Black|Natural|Dark)\)$/, ''), shopifyTitle: n.title, family: [], lead: true,
       description: (DESC_OVERRIDE[n.handle] || n.description).replace(/(\d)—(\d)/g, '$1–$2'), descriptionHtml: n.descriptionHtml,
