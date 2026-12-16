@@ -22,8 +22,9 @@ const lineAvif = [...new Set(Object.values(productImages))].filter((b) => (local
 const names = Object.fromEntries(all.map((p) => [p.handle, { t: p.baseTitle, c: p.colors.length === 1 ? p.colors[0].name : '', f: FRAME_SIZE[p.handle] || '', place: p.place?.slug || '',
   // Q272: kind of item and its US rate under $60, so the cart states the shipping cost checkout will charge.
   k: category(p).id, r: Math.max(...p.variants.map((v) => shipRate(p, v, category(p)))) }]));
+const HAS_SIGNUP = !!import.meta.env.PUBLIC_KLAVIYO_LIST; // the 15% welcome code is offered only where the town has an email list
 ---
-<dialog class="hb-drawer" id="hb-cart" aria-labelledby="hb-cart-title" data-addons={JSON.stringify(addOns)} data-names={JSON.stringify(names)} data-imgs={JSON.stringify(productImages)} data-avif={JSON.stringify(lineAvif)} data-express={JSON.stringify([...EXPRESS_US])}>
+<dialog class="hb-drawer" id="hb-cart" aria-labelledby="hb-cart-title" data-addons={JSON.stringify(addOns)} data-names={JSON.stringify(names)} data-imgs={JSON.stringify(productImages)} data-avif={JSON.stringify(lineAvif)} data-express={JSON.stringify([...EXPRESS_US])} data-code={HAS_SIGNUP ? '1' : undefined}>
   <div class="hb-drawer__bg" data-cart-close></div>
   <section class="hb-drawer__panel">
     <div class="hb-drawer__head">
@@ -109,7 +110,8 @@ const names = Object.fromEntries(all.map((p) => [p.handle, { t: p.baseTitle, c: 
     // One rate per kind of item in the cart (how the Shopify profiles add up); free at $60+. A product this page does not know: at checkout.
     const rates = new Map<number, number>();
     const known = cart.lines.every((l) => { const n = names[l.handle]; if (n) rates.set(n.k, Math.max(rates.get(n.k) || 0, n.r)); return !!n; });
-    el.querySelector('[data-ship-cost]')!.textContent = left <= 0 ? 'Free' : known ? fmt([...rates.values()].reduce((a, b) => a + b, 0)) : 'At checkout';
+    const paid = [...rates.values()].reduce((a, b) => a + b, 0);
+    el.querySelector('[data-ship-cost]')!.textContent = left <= 0 ? 'Free' : known ? fmt(paid) : 'At checkout';
     lines.innerHTML = cart.lines.map((l) => `
       <div class="hb-line">
         <a href="/products/${l.handle}/" tabindex="-1" aria-hidden="true">${linePic(l.image)}</a>
@@ -124,8 +126,15 @@ const names = Object.fromEntries(all.map((p) => [p.handle, { t: p.baseTitle, c: 
           <div><button type="button" class="hb-line__rm" data-q="${l.id}" data-n="0" data-role="rm">Remove<span class="hb-sr"> ${esc(lineTitle(l))}${lineVariant(l) ? ', ' + esc(lineVariant(l)) : ''}</span></button></div>
         </div>
         <div style="font-weight:700">${fmt(l.price * l.quantity)}</div>
-      </div>`).join('') + xmasNote();
+      </div>`).join('') + xmasNote() + codeNote(sub, known ? paid : 0);
     renderUpsell(left);
+  }
+  // Q276: the $60 line is counted after a code (Shopify draftOrderCalculate, 2026-12-16: $66 pair + WELCOME15 = $56.10, free shipping
+  // not applied, US Flat Rate $9.64), so a cart that ships free now may not with the 15% code. Said here, before checkout.
+  function codeNote(sub: number, paid: number) {
+    const after = Math.round(sub * 85) / 100;
+    if (!el.dataset.code || !paid || sub < FREE || after >= FREE) return '';
+    return `<p class="hb-note" data-code-note style="margin:10px 0 0"><strong>Using the 15% welcome code?</strong> This cart comes to ${fmt(after)} with it, under ${fmt(FREE)}, so ${fmt(paid)} US shipping is added. One more item keeps shipping free.</p>`;
   }
   function xmasNote() {
     if (!cart || !xmasOn()) return '';

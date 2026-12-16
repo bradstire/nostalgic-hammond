@@ -34,7 +34,7 @@ export function signup(form: HTMLFormElement) {
       if (!r.ok && r.status !== 202) throw new Error(String(r.status));
       // Keep the live region in place so screen readers announce the result.
       [...form.children].forEach((c) => { if (c !== msg) (c as HTMLElement).hidden = true; });
-      msg.innerHTML = `<span class="hb-form__ok"><strong>You're in.</strong> Use code <strong class="hb-code">${CODE}</strong> at checkout for 15% off your first order.</span>`;
+      msg.innerHTML = `<span class="hb-form__ok"><strong>You're in.</strong> Use code <strong class="hb-code">${CODE}</strong> at checkout for 15% off your first order. Free US shipping is counted on the total after the code.</span>`;
       (window as any).nhTrack?.('Lead', { content_name: 'email signup' });
     } catch {
       btn.disabled = false;
