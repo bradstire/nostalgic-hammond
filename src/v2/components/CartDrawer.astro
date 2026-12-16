@@ -34,6 +34,7 @@ const HAS_SIGNUP = !!import.meta.env.PUBLIC_KLAVIYO_LIST; // the 15% welcome cod
     <div class="hb-ship" data-ship aria-live="polite">
       <span data-ship-text>Free US shipping on orders ${FREE_SHIP}+</span>
       <div class="hb-ship__bar" aria-hidden="true"><i data-ship-bar></i></div>
+      <p class="hb-note" data-code-note style="margin:8px 0 0" hidden></p>
     </div>
     <div class="hb-lines" data-lines>
       <p class="hb-empty">Your cart is empty.</p>
@@ -100,6 +101,7 @@ const HAS_SIGNUP = !!import.meta.env.PUBLIC_KLAVIYO_LIST; // the 15% welcome cod
       ? `Free US shipping on orders ${fmt(FREE)}+`
       : left > 0 ? `You're <strong>${fmt(left)}</strong> away from free US shipping` : `<strong>Your order ships free</strong> (US)`;
     setCount(cart?.count || 0);
+    codeNote(0, 0);
     if (!cart || cart.count === 0) {
       lines.innerHTML = `<div class="hb-empty"><p>Your cart is empty.</p>
         <p class="hb-empty__links"><a class="hb-btn hb-btn--primary" href="/shop/">Shop the collection</a><a class="hb-btn hb-btn--ghost" href="/#gifts" data-cart-close>Gift pairs that ship free</a></p></div>`;
@@ -112,6 +114,7 @@ const HAS_SIGNUP = !!import.meta.env.PUBLIC_KLAVIYO_LIST; // the 15% welcome cod
     const known = cart.lines.every((l) => { const n = names[l.handle]; if (n) rates.set(n.k, Math.max(rates.get(n.k) || 0, n.r)); return !!n; });
     const paid = [...rates.values()].reduce((a, b) => a + b, 0);
     el.querySelector('[data-ship-cost]')!.textContent = left <= 0 ? 'Free' : known ? fmt(paid) : 'At checkout';
+    codeNote(sub, known ? paid : 0);
     lines.innerHTML = cart.lines.map((l) => `
       <div class="hb-line">
         <a href="/products/${l.handle}/" tabindex="-1" aria-hidden="true">${linePic(l.image)}</a>
@@ -126,15 +129,16 @@ const HAS_SIGNUP = !!import.meta.env.PUBLIC_KLAVIYO_LIST; // the 15% welcome cod
           <div><button type="button" class="hb-line__rm" data-q="${l.id}" data-n="0" data-role="rm">Remove<span class="hb-sr"> ${esc(lineTitle(l))}${lineVariant(l) ? ', ' + esc(lineVariant(l)) : ''}</span></button></div>
         </div>
         <div style="font-weight:700">${fmt(l.price * l.quantity)}</div>
-      </div>`).join('') + xmasNote() + codeNote(sub, known ? paid : 0);
+      </div>`).join('') + xmasNote();
     renderUpsell(left);
   }
   // Q276: the $60 line is counted after a code (Shopify draftOrderCalculate, 2026-12-16: $66 pair + WELCOME15 = $56.10, free shipping
   // not applied, US Flat Rate $9.64), so a cart that ships free now may not with the 15% code. Said here, before checkout.
   function codeNote(sub: number, paid: number) {
     const after = Math.round(sub * 85) / 100;
-    if (!el.dataset.code || !paid || sub < FREE || after >= FREE) return '';
-    return `<p class="hb-note" data-code-note style="margin:10px 0 0"><strong>Using the 15% welcome code?</strong> This cart comes to ${fmt(after)} with it, under ${fmt(FREE)}, so ${fmt(paid)} US shipping is added. One more item keeps shipping free.</p>`;
+    const note = el.querySelector('[data-code-note]') as HTMLElement;
+    note.hidden = !el.dataset.code || !paid || sub < FREE || after >= FREE;
+    note.textContent = note.hidden ? '' : `With the 15% welcome code this cart is ${fmt(after)}, under ${fmt(FREE)}, so US shipping (${fmt(paid)}) is added.`;
   }
   function xmasNote() {
     if (!cart || !xmasOn()) return '';
