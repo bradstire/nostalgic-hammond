@@ -9,7 +9,8 @@ import { siteConfig, town } from '../../config/site.config';
 import { TILE_ALT } from '../tile-alt';
 import { nw } from '../nw';
 import { clip } from '../clip';
-import { money } from '../catalog';
+import { money, cdn, srcset, avifSet, isCut } from '../catalog';
+import Pic from '../components/Pic.astro';
 interface Props { pl: Place }
 const { pl } = Astro.props;
 const all = await getCatalog();
@@ -29,6 +30,11 @@ const lo = items.length ? Math.min(...items.map((p) => p.price)) : 0;
 const onePrice = items.every((p) => p.variants.every((v) => v.price === lo));
 const jumpPrice = !items.length ? '' : !onePrice ? ` · from ${money(lo)}` : items.length === 1 ? ` · ${money(lo)}` : ` · ${money(lo)} each`;
 const jump = (items.length === 1 ? `Shop the ${items[0].type.toLowerCase()}${items[0].family.length > 1 ? ` · ${items[0].family.length} colors` : ''}` : `Shop ${items.length} designs`) + jumpPrice;
+// Q265: the product itself, in the first screen. On a phone the piece used to start about two screens down, after the
+// whole story. Not on pages whose products only come from the neighbourhood (piecesTitle): nothing there is the place's own shirt.
+const peek = pl.piecesTitle ? [] : items.filter((p) => p.available && p.images[0]).slice(0, 4);
+const one = items.length === 1 ? peek[0] : undefined;
+const oneNote = one ? [one.sizes.length > 1 ? (/^\d/.test(one.sizes[0]) ? `${one.sizes.length} sizes` : `${one.sizes[0]}–${one.sizes[one.sizes.length - 1]}`) : '', Math.max(one.family.length, one.colors.length) > 1 ? `${Math.max(one.family.length, one.colors.length)} colors` : ''].filter(Boolean).join(' · ') : '';
 const jsonld = [{
   '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: siteConfig.siteUrl + '/' },
@@ -47,11 +53,20 @@ const jsonld = [{
     <nav class="hb-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/places">Places</a></li>{parent && <li><a href={`/places/${parent.slug}`}>{parent.short}</a></li>}<li aria-current="page">{pl.short}</li></ol></nav>
   </div>
   <section class="hb-section--tight">
-    <div class="hb-wrap" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center" data-place-hero>
+    <div class="hb-wrap" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start" data-place-hero>
       <div>
         {pl.era && <p class="hb-eyebrow"><span class="hb-era">{pl.era}</span></p>}
         <h1 class="hb-h1" style="font-size:clamp(2rem,4.4vw,3.4rem)" set:html={nw(pl.name)} />
-        <a class="hb-btn hb-btn--primary" href="#pieces" data-jump="top">{jump}</a>
+        {one ? (
+          <a class="hb-peek1" href={`/products/${one.handle}`} data-peek>
+            <Pic avif={avifSet(one.images[0].url)} class={isCut(one.images[0].url) ? 'hb-cut' : undefined} src={cdn(one.images[0].url, 360)} srcset={srcset(one.images[0].url)} sizes="104px" width="104" height="104" alt="" decoding="async" />
+            <span class="hb-peek1__b"><span class="hb-peek1__t" set:html={nw(one.baseTitle)} /><span class="hb-peek1__m">{money(one.price)}{oneNote && ` · ${oneNote}`}</span><span class="hb-peek1__go">See the {one.type.toLowerCase()} →</span></span>
+          </a>
+        ) : peek.length > 1 ? (
+          <ul class="hb-peek" data-peek>{peek.map((p) => <li><a href={`/products/${p.handle}`} aria-label={`${p.baseTitle}, ${money(p.price)}`}>
+            <Pic avif={avifSet(p.images[0].url)} class={isCut(p.images[0].url) ? 'hb-cut' : undefined} src={cdn(p.images[0].url, 360)} srcset={srcset(p.images[0].url)} sizes="(max-width: 900px) 23vw, 120px" width="120" height="120" alt="" decoding="async" />
+          </a></li>)}</ul>
+        ) : null}{!one && <a class="hb-btn hb-btn--primary" href="#pieces" data-jump="top">{jump}</a>}
         {story.map((s, i) => <p class={i === 0 ? 'hb-lede' : ''} style={i ? 'color:var(--ink-2);max-width:36em' : ''}>{s}</p>)}
         {pl.facts.length > 0 && <dl style="display:flex;flex-wrap:wrap;gap:12px 28px;margin:22px 0 0">
           {pl.facts.map((f) => <div><dt class="hb-card__place">{f.k}</dt><dd style="margin:2px 0 0;font-weight:650">{f.v}</dd></div>)}
@@ -92,4 +107,14 @@ const jsonld = [{
   @media (max-width: 900px) { [data-place-hero] { grid-template-columns: 1fr !important; } [data-place-hero] > div:last-child { order: -1; } }
   [data-jump='top'] { display: none; margin-top: 14px; }
   @media (max-width: 900px) { [data-jump='top'] { display: inline-flex; } [data-jump='end'] { display: none; } }
+  .hb-peek1 { display: inline-flex; align-items: center; gap: 14px; max-width: 100%; box-sizing: border-box; margin-top: 14px; padding: 8px 18px 8px 8px; border: 1.5px solid var(--ink); border-radius: var(--radius); background: var(--card); color: var(--ink); text-decoration: none; }
+  .hb-peek1 :global(img) { flex: none; width: 104px; height: 104px; object-fit: contain; border-radius: 8px; background: var(--tile); }
+  .hb-peek1__b { display: grid; gap: 4px; min-width: 0; line-height: 1.3; }
+  .hb-peek1__t { font-weight: 650; }
+  .hb-peek1__m { font-size: 14.5px; color: var(--ink-2); }
+  .hb-peek1__go { font-weight: 700; color: var(--brick); }
+  .hb-peek1:hover .hb-peek1__go { text-decoration: underline; text-underline-offset: 3px; }
+  .hb-peek { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 500px; margin: 14px 0 0; padding: 0; }
+  .hb-peek a { display: block; border-radius: 10px; overflow: hidden; background: var(--tile); border: 1px solid var(--tile-line); }
+  .hb-peek :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
 </style>
