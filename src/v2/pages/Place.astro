@@ -26,6 +26,7 @@ const handles = all.map((p) => p.handle);
 const story = placeStory(pl, handles);
 const sources = placeSources(pl, handles);
 const T = siteConfig.townName;
+const HAS_SIGNUP = !!import.meta.env.PUBLIC_KLAVIYO_LIST;
 const lo = items.length ? Math.min(...items.map((p) => p.price)) : 0;
 const onePrice = items.every((p) => p.variants.every((v) => v.price === lo));
 const jumpPrice = !items.length ? '' : !onePrice ? ` · from ${money(lo)}` : items.length === 1 ? ` · ${money(lo)}` : ` · ${money(lo)} each`;
@@ -96,6 +97,27 @@ const jsonld = [{
       </aside>
     </div>
   </section>
+  {/* Q273: the home page's form (same offer, consent text and bring_back field), on the page a search visitor actually lands on.
+      Only where the town has an email list; nolm: a site-wide block, not a change to this page's story. */}
+  {HAS_SIGNUP && (<Fragment><Fragment set:html={'<!--nolm-->'} />
+  <section class="hb-section--tight hb-email" aria-labelledby="email-h" data-place-email>
+    <div class="hb-wrap hb-email__in">
+      <div>
+        <h2 class="hb-h2" id="email-h">Which {T} place should we bring back next?</h2>
+        <p class="hb-lede" style="margin-top:8px">Tell us, and get 15% off your first order plus the story behind each new place we bring back.</p>
+      </div>
+      <form class="hb-form" data-signup novalidate>
+        <label for="hb-place-in">The place <span style="font-weight:400">(optional)</span></label>
+        <input class="hb-input" id="hb-place-in" type="text" name="place" maxlength="120" autocomplete="off" placeholder="A restaurant, a store, a sign…" style="flex-basis:100%" />
+        <label for="hb-email-in">Email address</label>
+        <input class="hb-input" id="hb-email-in" type="email" name="email" autocomplete="email" placeholder="you@example.com" required />
+        <button class="hb-btn hb-btn--dark" type="submit">Get my 15% off</button>
+        <p class="hb-form__msg" role="status" aria-live="polite"></p>
+        <p class="hb-form__legal">A few emails a month. Unsubscribe anytime. <a href="https://checkout.shopify.com/97765622131/policies/50774835571.html?locale=en" rel="nofollow">Privacy policy</a></p>
+      </form>
+    </div>
+  </section>
+  <Fragment set:html={'<!--/nolm-->'} /></Fragment>)}
   <section class="hb-section--tight" style="border-top:1px solid var(--line)" aria-labelledby="more-h">
     <div class="hb-wrap">
       {others.length > 0 && <h2 class="hb-h2" id="more-h" style="font-size:clamp(1.4rem,2.4vw,1.9rem);margin-bottom:18px">More {T} places</h2>}
@@ -103,6 +125,10 @@ const jsonld = [{
     </div>
   </section>
 </V2Layout>
+<script>
+  import { signup } from '../signup';
+  document.querySelectorAll<HTMLFormElement>('main [data-signup]').forEach((f) => signup(f));
+</script>
 <style>
   @media (max-width: 900px) { [data-place-hero] { grid-template-columns: 1fr !important; } [data-place-hero] > div:last-child { order: -1; } }
   [data-jump='top'] { display: none; margin-top: 14px; }

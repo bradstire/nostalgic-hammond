@@ -13,6 +13,8 @@ export function category(p: V2Product): { id: number; apparel: boolean } {
 }
 
 // US flat rates from the Shopify shipping profiles (Printful), 10-26.
+// One rate per kind of item, however many of it (read 2026-12-16 from the Storefront cart for 92 buyable products and for the
+// combinations that stay under $60: two pairs of socks 4.69, hat + socks 9.38, tee + socks 9.64; AK, HI and PR pay the same).
 export function shipRate(p: V2Product, v: V2Variant, cat: { id: number }): number {
   if (v.price >= 60) return 0;
   if (cat.id === 500044) return /16\D*20|medium/i.test(`${v.title} ${p.title}`) ? 14.49 : 10.89;
