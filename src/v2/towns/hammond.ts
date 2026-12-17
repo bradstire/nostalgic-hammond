@@ -25,6 +25,8 @@ const PLACES: Place[] = [
       'A little more than ten years later, on July 21, 1949, the Cave Tangi Drive-In opened on the vacant land across the road. It held 300 cars and boasted of the second-largest screen of any drive-in.',
       // Cinema Treasures 70811 (read 12-11): Baton Rouge restaurant, last show Sept. 22, 1957, demolished in the 1960s
       'The club\'s founder later moved to Baton Rouge to open a Cave Tangi restaurant there. The drive-in\'s last advertised show was on September 22, 1957; it does not appear to have reopened and was torn down in the 1960s.',
+      // [Q298] IMG_7198
+      'The restaurants printed both addresses on their paper goods, under a strutting rooster: 3001 Florida Street in Baton Rouge and U.S. Highway 51 in Ponchatoula. “Phone orders ready to go in 20 minutes.”',
     ],
     storyIf: [{
       // [brief] the restaurants' napkin (IMG_7198): rooster art, Baton Rouge and Ponchatoula locations
@@ -41,6 +43,7 @@ const PLACES: Place[] = [
     sources: [
       // [art] the inlaid floor medallion in the hero photo reads "CAVE TANGI 1938 OCT-1"
       { label: 'The Cave Tangi floor medallion, inlaid "Cave Tangi 1938 Oct-1" (photograph on our home page)' },
+      { label: 'Cave Tangi Restaurants printed paper, Baton Rouge and Ponchatoula (photo shared by locals)' },
       { label: 'Cinema Treasures: Cave Tangi Drive-In (the club\'s October 1, 1938 opening; the drive-in, 1949 to 1957)', url: 'https://cinematreasures.org/theaters/70811' },
     ],
     prefixes: ['cave-tangi'],
@@ -132,7 +135,8 @@ const PLACES: Place[] = [
       'Nearly every out-of-town strawberry buyer stayed at the Oaks, and from 1924 the Log Cabin, for years the area\'s main strawberry auction, stood right next door on Railroad Avenue. Hammond people interviewed around 1930 said growers who watched the buyers settle prices among themselves there banded together into the first strawberry associations.',
       'A 1976 newspaper report was headlined “Landmark Hotel Closes Its Doors,” and the building stood unoccupied when it was nominated to the National Register in 1978. It burned in 1979.',
       // [brief] wave 2 art: traced from the hotel's matchbook
-      'Our lettering is traced from the hotel\'s own matchbook.',
+      // [Q298] IMG_7196 (inside of the matchbook), IMG_7169 (hotel ad, undated)
+      'Our lettering is traced from the hotel\'s own matchbook. Inside the cover it says “Down in the Land of Strawberries” and lists a coffee shop, a dining room and five efficiency apartments. An undated ad gives rates from $3.00, with steam heat, free parking and some air-conditioned rooms.',
     ],
     facts: [
       { k: 'Opened', v: '1893 (rebuilt after a 1905 fire)' },
@@ -146,6 +150,7 @@ const PLACES: Place[] = [
     ],
     sources: [
       { label: 'National Register of Historic Places nomination form, Oaks Hotel / Casa de Fresa, 1978 (NPGallery)', url: 'https://npgallery.nps.gov/GetAsset/c48e5991-58ca-4c94-8904-5e9e187f1ca4' },
+      { label: 'Casa de Fresa Hotel matchbook and an undated hotel ad (photos shared by locals)' },
       { label: 'Wikipedia: Oaks Hotel (destroyed by fire in 1979)', url: 'https://en.wikipedia.org/wiki/Oaks_Hotel' },
     ],
     prefixes: ['casa-de-fresa'],
@@ -165,7 +170,8 @@ const PLACES: Place[] = [
       // [Q180] hammondhistoricdistrict.org tour stop 13; myhammond.com historic district text (1930-44 landmarks)
       'The building is Stop 13 on the Hammond Historic District walking tour: basket-weave brickwork on the second story and wine-colored Carrara glass framing the big storefront windows. The district\'s history counts it among the landmarks of its 1930s buildings, for that brickwork, the glass front and the neon sign.',
       // [brief] wave 2 art: sign redrawn flat; logotype traced from the shop's ad
-      'Our designs follow the sign and the logotype from one of the shop\'s own ads.',
+      // [Q298] IMG_7170: the ad, beside a baseball report with the Cardinals in first place, Cepeda and Brock (1967 or 1968)
+      'Our designs follow the sign and the logotype from one of the shop\'s own newspaper ads. The ad, from the late 1960s, announces a new shipment of Farah slacks, “Never Need Ironing,” from $7 to $12.50, and places the shop “across from Post Office.”',
     ],
     facts: [
       { k: 'Address', v: '105 W. Thomas St.' },
@@ -176,6 +182,7 @@ const PLACES: Place[] = [
     ],
     sources: [
       { label: 'Hammond Historic District walking tour: the Toggery Shop', url: 'https://hammondhistoricdistrict.org/tour-toggery' },
+      { label: 'Toggery Shop newspaper ad, late 1960s (clipping shared by locals; dated by the baseball report beside it)' },
       { label: 'RoadsideArchitecture.com, Louisiana signs: Toggery Shop (the 1947 fire, the sign, the 2002 closing)', url: 'https://www.roadarch.com/signs/la.html' },
       { label: 'Tangipahoa Parish (myhammond.com): Hammond Historic District, the 1930s landmarks', url: 'https://myhammond.com/tangi/historic/hammond-historic-district' },
     ],
@@ -197,10 +204,11 @@ const PLACES: Place[] = [
       // [brief] https://drive-ins.com/wiki/latjoyd/galaxy-drive-in-theater; Cinema Treasures 43614
       'It went dark in 1984, reopened in 1989 as the Galaxy and closed for good in 1992. It has since been demolished.',
       // [art] both passes
-      'Our tees follow the theatre\'s driver\'s courtesy passes.',
+      'Our tees follow the theatre\'s courtesy passes: a driver\'s pass from the Joy and one from the Galaxy, which prints the address, 309 Natchez St.',
     ],
     facts: [
       { k: 'Opened', v: '1968, as the Joy' },
+      { k: 'Address', v: '309 Natchez St.' },
       { k: 'Capacity', v: '600 cars' },
       { k: 'Second screen', v: 'December 1974' },
       { k: 'The Galaxy', v: '1989 to 1992' },
@@ -208,6 +216,7 @@ const PLACES: Place[] = [
     ],
     sources: [
       { label: 'Cinema Treasures: Galaxy Drive-In, Hammond', url: 'https://cinematreasures.org/theaters/43614' },
+      { label: 'Courtesy passes of the Joy Drive-In Theatre and the Galaxy Drive In Theatre (photo shared by locals)' },
       { label: 'Drive-ins.com: Galaxy Drive-In Theater, Hammond', url: 'https://drive-ins.com/wiki/latjoyd/galaxy-drive-in-theater' },
     ],
     prefixes: ['joy-drive-in', 'galaxy-drive-in'],
@@ -217,16 +226,18 @@ const PLACES: Place[] = [
   {
     slug: 'rushs-drive-in',
     seoTitle: 'Rush\'s Drive-In, Hammond, LA: 1722 W. Thomas St.',
+    seoDescription: 'Rush\'s Drive-In at 1722 W. Thomas St. in Hammond, LA: fried chicken, sea food, thick malts and sandwiches under two peaked roofs. Our tee restores its ad.',
     name: 'Rush\'s Drive-In\u00a0·\u00a0Hammond',   // never the bare name (Brad's differentiation rule)
     short: 'Rush\'s Drive-In',
     line: '“Louisiana’s Finest Drive In,” at 1722 W. Thomas St.',
     story: [
       // [brief] + [art] the drive-in's own ad
       'Rush\'s Drive-In stood at 1722 W. Thomas St. in Hammond. Its own ad called it “Louisiana\'s Finest Drive In.”',
-      'Our tee restores that ad, photo and all.',
+      // [Q298] IMG_7177: the roof letters in the ad's photo
+      'Our tee restores that ad, photo and all. In the photo two peaked roofs, each with its own cupola, rise behind a long flat canopy, and the letters along its edge give the menu: fried chicken, sea food, thick malts and sandwiches.',
       'The ad is nearly all we have. We have found no written history of the drive-in. If you remember it, we\'d love to hear from you.',
     ],
-    facts: [{ k: 'Address', v: '1722 W. Thomas St.' }],
+    facts: [{ k: 'Address', v: '1722 W. Thomas St.' }, { k: 'On the roof', v: 'Fried chicken, sea food, thick malts, sandwiches' }],
     sources: [{ label: 'Rush\'s Drive-In advertisement, “Louisiana\'s Finest Drive In” (clipping shared by locals)' }],
     prefixes: ['rushs-drive-in'],
     tile: 'rushs-drive-in', tone: '#e6dcc3', ink: '#1e1a16',
@@ -274,16 +285,20 @@ const PLACES: Place[] = [
   },
   {
     slug: 'fiesta-club',
+    seoDescription: 'The Fiesta Club at Town & Country Plaza in Hammond, LA: live bands Thursday to Saturday and a couples\' dance contest in April 1977. Our tee follows its logo.',
     name: 'Fiesta Club',
     short: 'Fiesta Club',
-    line: 'A club at Town & Country Plaza.',
+    era: '1970s',
+    line: 'Live bands and dance contests at Town & Country Plaza.',
     story: [
-      // [brief] little documented
-      'The Fiesta Club was a club at Town & Country Plaza in Hammond. We don\'t know much more than that.',
-      'Our design follows the club\'s own logotype. Remember it? Tell us.',
+      // [Q298] newspaper ad in the Drive screenshots (IMG_7202). The ad prints no year: April 27 fell on a Wednesday in 1977, and
+      // "Rocky" (10 Oscar nominations), "Freaky Friday" and "Carrie" are in the cinema ads beside it.
+      'The Fiesta Club was a music and dance club at Town & Country Plaza in Hammond in the 1970s.',
+      'One newspaper ad gives a week there in April 1977: Windfall on Thursday the 21st, Rock Island on Friday, the Bill Guest Band on Saturday, and a couples\' dance contest the next Wednesday, with first and second prizes. “Rocky” and “Carrie” were playing at the cinemas in the ads beside it.',
+      'Our design follows the club\'s own logotype, from that ad. We have not found when the club opened or closed. Remember it? Tell us.',
     ],
-    facts: [{ k: 'Town & Country Plaza', v: '2270 W. Thomas St.' }],
-    sources: [{ label: 'Fiesta Club logotype, from a photo shared by locals' }, { label: 'Malls in America: Town & Country Plaza, Hammond', url: 'https://www.mallsinamerica.com/louisiana/town-country-plaza-hammond' }],
+    facts: [{ k: 'In the paper', v: 'April 1977' }, { k: 'Live music', v: 'Thursday to Saturday' }, { k: 'Town & Country Plaza', v: '2270 W. Thomas St.' }],
+    sources: [{ label: 'Fiesta Club newspaper ad, April 1977 (clipping shared by locals; dated by its Wednesday, April 27 and the films beside it)' }, { label: 'Malls in America: Town & Country Plaza, Hammond', url: 'https://www.mallsinamerica.com/louisiana/town-country-plaza-hammond' }],
     prefixes: ['fiesta-club'],
     tile: 'fiesta-club', tone: '#e9a23b', ink: '#1e1a16',
   },
