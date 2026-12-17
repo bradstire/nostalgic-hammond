@@ -400,7 +400,7 @@ const NAMES: Place[] = [
     line: 'The discount store under five hexagon letters.',
     story: [
       'Zodys was a discount department store chain from Hartfield Stores, a Los Angeles women\'s clothing company. The first one opened in Garden Grove in June 1960, and by 1962 the company had renamed itself Hartfield-Zodys.',
-      'The Canoga Park store opened at 8201 Topanga Canyon Boulevard, at Roscoe, on September 27, 1962. The Valley Times photographed the crowd pressing in that morning and reported that the doors were opened by a radio signal, at the same moment as a new store in West Covina. Northridge already had a Zodys, Burbank got one that December and North Hollywood followed in 1969.',
+      'The Canoga Park store opened at 8201 Topanga Canyon Boulevard, at Roscoe, on September 27, 1962. The Valley Times photographed the crowd pressing in that morning and reported that the doors swung open on a radio wave bounced off Mt. Wilson by a helicopter, at the same moment as a new store in West Covina. The caption counts the two as the chain\'s fifth and sixth stores. Northridge already had a Zodys, Burbank got one that December and North Hollywood followed in 1969.',
       'The Valley had four, by the store list on Wikipedia: Northridge, 10201 Reseda Boulevard, opened October 27, 1961; Canoga Park, 8201 Topanga Canyon Boulevard, September 27, 1962; Burbank, 1000 North San Fernando Road, December 6, 1962; and North Hollywood, 12727 Sherman Way, October 19, 1969.',
       'The chain grew to 37 stores by 1979. Its parent began closing them in 1984, and the last California stores shut in March 1986. Many of the locations were sold to the owner of the Ralphs supermarkets and to HomeClub.',
       'Our tee is redrawn from a photo of the Canoga Park canopy sign: five hexagon boxes with one letter in each. The letters are traced.',
@@ -716,7 +716,7 @@ const NAMES: Place[] = [
       'In April 1962 the Valley Times photographed the groundbreaking at 15945 Ventura Blvd. in Encino for the Encino Bowl, which its caption called "a 30-lane pin center."',
       'A 2011 column by Hal Lifson says it first opened in 1962 under co-owners Irv Miro and Harry Grant, who ran other Valley alleys, the Victory Bowl among them. The 1962 caption names a different co-owner, Arnold Feuerstein; we give both.',
       'Lifson remembered it as the place after school for birthday parties, with a coffee shop that served crinkle-cut french fries in red plastic baskets, a babysitting room for toddlers, rows of pinball machines, and Grant\'s own tournament, the Grant Classic, on Monday evenings.',
-      'In January 1965 the Valley Times pictured its new Bowlers of the Year, who had topped a field of 72.',
+      'In January 1965 the Valley Times pictured its new Bowlers of the Year, who had topped a field of 72 at the Ventura Blvd. center: the men\'s winner rolled a 671 series, the women\'s a 642.',
       'It closed in the late 1980s, as Grant later told a friend; no source we have read gives the year or month. Harry Grant died in 2009 at 95.',
       'Lifson recalled the sign in yellow-orange and avocado green. Our tee is traced from it: ENCINO, BOWL and Coffee Shop are the sign\'s own letters; the EB drum on top is drawn by us, and the address line under it is set in type.',
     ],
