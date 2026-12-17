@@ -64,6 +64,13 @@ const jsonld = [{
   </div>
   <section class="hb-section--tight">
     <div class="hb-wrap" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start" data-place-hero>
+      {/* The picture comes first in the source: on a phone it sits above the text, and placing it there with CSS order made the text jump 266 px as the page arrived. */}
+      <div style={`border-radius:var(--radius);overflow:hidden;background:${pl.tone};border:1px solid rgba(30,26,22,.12)`}>
+        <picture>
+          <source type="image/avif" srcset={`${PLACE_DIR}/${pl.tile}-600.avif 600w, ${PLACE_DIR}/${pl.tile}-900.avif 900w`} sizes="(max-width: 900px) 100vw, 560px" />
+          <img src={`${PLACE_DIR}/${pl.tile}-900.webp`} srcset={`${PLACE_DIR}/${pl.tile}-600.webp 600w, ${PLACE_DIR}/${pl.tile}-900.webp 900w`} sizes="(max-width: 900px) 100vw, 560px" width="900" height={big ? 900 : 675} alt={tileAlt} fetchpriority="high" />
+        </picture>
+      </div>
       <div>
         {pl.era && <p class="hb-eyebrow"><span class="hb-era">{pl.era}</span></p>}
         <h1 class="hb-h1" style="font-size:clamp(2rem,4.4vw,3.4rem)" set:html={nw(pl.name)} />
@@ -82,12 +89,6 @@ const jsonld = [{
           {pl.facts.map((f) => <div><dt class="hb-card__place">{f.k}</dt><dd style="margin:2px 0 0;font-weight:650">{f.v}</dd></div>)}
         </dl>}
         <a class="hb-btn hb-btn--primary" href="#pieces" style="margin-top:24px" data-jump="end">{jump}</a>
-      </div>
-      <div style={`border-radius:var(--radius);overflow:hidden;background:${pl.tone};border:1px solid rgba(30,26,22,.12)`}>
-        <picture>
-          <source type="image/avif" srcset={`${PLACE_DIR}/${pl.tile}-600.avif 600w, ${PLACE_DIR}/${pl.tile}-900.avif 900w`} sizes="(max-width: 900px) 100vw, 560px" />
-          <img src={`${PLACE_DIR}/${pl.tile}-900.webp`} srcset={`${PLACE_DIR}/${pl.tile}-600.webp 600w, ${PLACE_DIR}/${pl.tile}-900.webp 900w`} sizes="(max-width: 900px) 100vw, 560px" width="900" height={big ? 900 : 675} alt={tileAlt} fetchpriority="high" />
-        </picture>
       </div>
     </div>
   </section>
@@ -145,7 +146,8 @@ const jsonld = [{
   document.querySelectorAll<HTMLFormElement>('main [data-signup]').forEach((f) => signup(f));
 </script>
 <style>
-  @media (max-width: 900px) { [data-place-hero] { grid-template-columns: 1fr !important; } [data-place-hero] > div:last-child { order: -1; } }
+  @media (max-width: 900px) { [data-place-hero] { grid-template-columns: 1fr !important; } }
+  @media (min-width: 901px) { [data-place-hero] > div:first-child { grid-column: 2; grid-row: 1; } [data-place-hero] > div:last-child { grid-column: 1; grid-row: 1; } }
   [data-jump='top'] { display: none; margin-top: 14px; }
   @media (max-width: 900px) { [data-jump='top'] { display: inline-flex; } [data-jump='end'] { display: none; } }
   .hb-peek1 { display: inline-flex; align-items: center; gap: 14px; max-width: 100%; box-sizing: border-box; margin-top: 14px; padding: 8px 18px 8px 8px; border: 1.5px solid var(--ink); border-radius: var(--radius); background: var(--card); color: var(--ink); text-decoration: none; }
