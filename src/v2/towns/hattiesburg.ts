@@ -100,6 +100,8 @@ const PLACES: Place[] = [
       // dragstriplist.com/mississippi (read 2026-12-15), which works from Hattiesburg American reports and ads
       'The strip opened on September 20, 1964, on Eatonville Road, built and owned by Odell McLaurin. Paul VanderLey took top stock eliminator that day at 127.5 mph, and his picture ran in the Hattiesburg American. Races were held every Sunday, with more than a hundred acres for free parking.',
       'On November 1, 1964 it ran a Super Stock Invitational with $250 for first place. Bill “Maverick” Golden came with his 426 Hemi Dodge, VanderLey with his 427 Comet. Mr. and Mrs. O. A. Drennan bought the track in the fall of 1965, so the 1966 ad on our shirt is from their time.',
+      // [Q301, read 2026-12-17] the original clipping (two ads, one above the other); the part about the sky divers and the prices is not on our shirt
+      'That ad was for Sunday, May 22, 1966. The gates opened at 8 a.m. and eliminations began at 2 p.m., with eight brackets, one of them for motorcycles, and a “Christmas Tree” starting system. The main event was a best-of-five match race: a fuel-injected 1965 Mustang from Wickersham Ford of Orange, Texas, against a 1966 Corvair from Memphis with a 396 Chevy engine in the middle. At 1 p.m. the Sky Rangers Sky Diving Club was to jump, “with descents made right on the track.” General admission was $1.50, or $1 with the ad, and 50 cents for children under 12.',
       'Later it was known as Hub City Dragway. Jerry Mooney owned it in 1975, when it ran under NHRA sanction; IHRA sanctioned it in 1979; Mooney was back as owner and promoter in 1990 and sold it in the fall of 1995 to Ralph Abraham, George Davis and Todd Nace. By 2012 the name was Hub City Raceway.',
       // Meridian Star / Roy Howard Community Journalism Center, Aug. 15, 2025; Dragzine
       'It closed in 2018. A local track owner told reporters in 2025 that noise complaints were the reason. Garrett Rudd, who owns a strip in Collinsville, set out to reopen it, but the same 2025 report could not confirm substantial progress since 2023.',
@@ -110,7 +112,8 @@ const PLACES: Place[] = [
     facts: [
       { k: 'Opened', v: 'Sept. 20, 1964' },
       { k: 'Location', v: 'Eatonville Road, off I-59 at the Eatonville exit' },
-      { k: 'Ad restored from', v: '1966' },
+      { k: 'Ad restored from', v: 'May 22, 1966' },
+      { k: 'Admission that day', v: '$1.50; under 12, 50¢' },
       { k: 'Closed', v: '2018' },
     ],
     sources: [
@@ -134,6 +137,8 @@ const PLACES: Place[] = [
     story: [
       'Albert Speed\'s Restaurant stood at 304 Broadway Drive on U.S. 11, serving fresh seafood and steaks. The building later housed Chez Paul, then Austin\'s, and has since been torn down.',
       'The sign on our tees follows a 1966 postcard photograph: cream block capitals on brick-red panels, and the tall roadside pylon. The sign read “fresh sea food” and “choice steaks.”',
+      // [Q301, read 2026-12-17] color postcard, a black-and-white photo and a three-view postcard
+      'In the old pictures a second sign stood over it, taller than the building, spelling “GOOD FOOD” down its length, and a smaller board below offered charcoal-broiled steaks in all cuts. The building was low, with a flat roof and tall slanted windows, and the words “Restaurant” and “Lounge” stood in separate letters along the roof edge. One postcard shows the inside: a dining room with white tablecloths, and a second room with padded booths, a bar with high stools and a checkerboard floor.',
       'Before the interstates, U.S. 11 was a main route between New Orleans and Meridian, and Broadway Drive filled with motels and restaurants for travelers; the Park-Lane Motel stood a little to the north, at West Pine Street. The restaurant\'s spot is now an auto-parts store, set further back from the road behind a larger parking lot.',
     ],
     facts: [
@@ -143,6 +148,7 @@ const PLACES: Place[] = [
     ],
     sources: [
       { label: 'Postcard photograph of the restaurant and its sign, 1966' },
+      { label: 'Two more views, undated: a black-and-white photograph of the building, and a postcard with the dining room and the bar' },
       { label: 'Later history of the site: Hattiesburg Memory, a local-history wiki (Speed\'s Restaurant)', url: 'https://hattiesburgmemory.org/wiki/Speed%27s_Restaurant' },
       { label: 'Sam Miller, Hattiesburg repeat-photography project: Albert Speed\'s Restaurant, 304 Broadway Drive (Highway 11)', url: 'https://motosambo.wordpress.com/' },
     ],
@@ -246,6 +252,8 @@ const NAMES: Place[] = [
       'Camelot Music opened at Cloverleaf Mall in 1974 and appears in the mall\'s grand-opening tenant list. A 1995 company store list still carried it as store #38, at 999 Broadway.',
       'The chain began in Ohio in 1956, when Paul David started a service that stocked record racks in other people\'s stores. The first shop under the Camelot Music name opened in 1965, and by May 1998 the company ran 455 stores in 37 states. Trans World Entertainment bought it later that year and went on to rename its mall stores FYE.',
       'People who shopped the Cloverleaf store remember the $2 cut-out bin, and paying for tapes with paper-route money.',
+      // [Q301, read 2026-12-17] concert ad: "Friday, March 28th", latest album "Tear Me Apart" (1979); March 28 was a Friday in 1975, 1980 and 1986
+      'It was also a place to buy concert tickets. A newspaper ad for Tanya Tucker, one night only at the Stone Toad, the music venue on Highway 49 South, lists three places for tickets: Beautiful Day, Camelot Music and the Stone Toad itself. The ad says Friday, March 28 and gives no year; the album it calls her latest came out in 1979 and the next one in 1980, so the show was almost certainly in 1980.',
       'Our Camelot pieces follow the 1974 storefront sign and the chain\'s 1970s paper bag, with its red-and-blue rainbow arch.',
     ],
     facts: [
@@ -256,6 +264,9 @@ const NAMES: Place[] = [
     sources: [
       { label: 'Cloverleaf Mall grand-opening ad, Hattiesburg American, Aug. 27, 1974, p. 25 (Camelot Music in the tenant list)' },
       { label: 'Camelot Music corporate store list, Mar. 15, 1995: store #38, Cloverleaf Mall, 999 Broadway' },
+      { label: 'Newspaper ad for Tanya Tucker at the Stone Toad, Highway 49 South, Friday, March 28 (clipping, no year printed)' },
+      { label: 'Hattiesburg Memory: The Stone Toad', url: 'https://hattiesburgmemory.org/wiki/The_Stone_Toad' },
+      { label: 'Wikipedia: Tear Me Apart, her 1979 album', url: 'https://en.wikipedia.org/wiki/Tear_Me_Apart' },
       { label: 'Wikipedia: Camelot Music', url: 'https://en.wikipedia.org/wiki/Camelot_Music' },
       { label: 'Memories shared by people who shopped there (Hattiesburg local-history group, Nov. 2026)' },
     ],
@@ -273,16 +284,20 @@ const NAMES: Place[] = [
     story: [
       'Mississippi Britches was the jeans and clothing store at Cloverleaf Mall, the shopping center at 999 Broadway that held its grand opening in August 1974.',
       'The record we have is thin. Hattiesburg Memory, a local-history wiki, lists the store at Cloverleaf Mall in 1983 and, on another page, places a Mississippi Britches on Hardy Street opposite Temple Baptist Church. The store\'s 1987 newspaper ad set the name in plain lowercase letters. We have not found the year it opened or the year it closed.',
+      // [Q301, read 2026-12-17] the 1987 ad and two undated fall-fashion clippings; the models' names stay out
+      'That 1987 ad was for back to school: a ten-button henley, regularly $30, for $19.99, and layaway for $10 down. The store was open Monday to Saturday from 10 a.m. to 9 p.m. and Sunday from 1 to 5. Two other newspaper clippings, undated, show its fall clothes: acid-wash denim, with Jordache, Esprit Sport and Guess among the labels.',
       'If you shopped or worked there, tell us what you remember. What can be confirmed gets added to this page.',
       'Our tee carries that lowercase logotype, redrawn from the ad, over the line "Cloverleaf Mall · Hattiesburg, Miss." The hat has the name embroidered in white.',
     ],
     facts: [
       { k: 'Where', v: 'Cloverleaf Mall, 999 Broadway' },
       { k: 'Sold', v: 'Jeans and clothing' },
+      { k: 'Hours in 1987', v: 'Mon–Sat 10 to 9, Sun 1 to 5' },
       { k: 'Ad we drew from', v: '1987' },
     ],
     sources: [
       { label: 'Mississippi Britches newspaper ad, 1987 (clipping)' },
+      { label: 'Two newspaper fashion pictures with Mississippi Britches captions, undated (clippings)' },
       { label: 'Cloverleaf Mall grand-opening ad, Hattiesburg American, Aug. 27, 1974, p. 25' },
       { label: 'Hattiesburg Memory: 1983 (store list)', url: 'https://hattiesburgmemory.org/wiki/1983' },
       { label: 'Hattiesburg Memory: Mississippi Britches', url: 'https://hattiesburgmemory.org/wiki/Mississippi_Britches' },
