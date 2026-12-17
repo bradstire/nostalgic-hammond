@@ -244,14 +244,15 @@ const PLACES: Place[] = [
       // [brief]
       'The Magnolia Inn was a motel and 24-hour restaurant at 1111 W. Thomas St. in Hammond in the 1970s.',
       // [brief] wave 2 art: the sign from a 1970s postcard
-      'Our tee redraws its roadside sign from a 1970s postcard.',
+      'Our tee redraws its roadside sign from a 1970s postcard. The copy we worked from was mailed from Hammond in August 1978. Its back reads “Motel & 24-Hour Restaurant” and “In town, close to everything,” on the U.S. 190 city route.',
       'The postcard is our only source. We have found no written history of the inn. If you ate there or stayed there, we\'d love to hear from you.',
     ],
     facts: [
-      { k: 'Address', v: '1111 W. Thomas St.' },
+      { k: 'Address', v: '1111 W. Thomas St. (U.S. 190 city route)' },
       { k: 'Restaurant', v: 'Open 24 hours' },
+      { k: 'Postcard mailed', v: 'August 1978' },
     ],
-    sources: [{ label: 'Postcard of the Magnolia Inn and its sign, 1970s' }],
+    sources: [{ label: 'Postcard of the Magnolia Inn and its sign, front and back, postmarked Hammond, August 1978' }],
     prefixes: ['magnolia-inn'],
     tile: 'magnolia-inn', tone: '#dfe9e6', ink: '#1e1a16',
     note: 'Not affiliated with any current business using the name.',
@@ -263,7 +264,7 @@ const PLACES: Place[] = [
     line: 'Southern fried chicken, Hammond, La.',
     story: [
       // [brief] nothing else is documented
-      'Didi-Wa Restaurant served Southern fried chicken in Hammond, La. That\'s what its roadside sign says, and it\'s nearly all we know.',
+      'Didi-Wa Restaurant served Southern fried chicken in Hammond, La. The photo we worked from shows the roadside sign out front and a long “Southern fried chicken” board across the gable, over striped awnings. That\'s nearly all we know.',
       'Our tee is redrawn from a photo of the sign shared by locals. If you remember it, we\'d love to hear from you.',
     ],
     facts: [],
