@@ -1,6 +1,16 @@
 @import '@fontsource-variable/fraunces/soft.css';
 @import '@fontsource-variable/inter/index.css';
 
+/* Stand-ins shown for the moment before our fonts arrive: the phone's own fonts, scaled to the same width as ours,
+   so a heading or paragraph keeps its line breaks when the real font comes in. Widths measured on our own headings
+   and paragraphs (Georgia and Arial on Apple and Windows, Noto Serif and Roboto on Android). */
+@font-face { font-family: 'Fraunces Stand-in G'; font-weight: 100 900; src: local('Georgia Bold'), local('Georgia-Bold'); size-adjust: 97.4%; ascent-override: 100.4%; descent-override: 26.2%; line-gap-override: 0%; }
+@font-face { font-family: 'Fraunces Stand-in N'; font-weight: 100 900; src: local('Noto Serif Bold'), local('NotoSerif-Bold'); size-adjust: 99.4%; ascent-override: 98.4%; descent-override: 25.7%; line-gap-override: 0%; }
+@font-face { font-family: 'Inter Stand-in A'; font-weight: 100 599; src: local('Arial'), local('ArialMT'); size-adjust: 106.3%; ascent-override: 91.1%; descent-override: 22.7%; line-gap-override: 0%; }
+@font-face { font-family: 'Inter Stand-in A'; font-weight: 600 900; src: local('Arial Bold'), local('Arial-BoldMT'); size-adjust: 101.2%; ascent-override: 95.7%; descent-override: 23.8%; line-gap-override: 0%; }
+@font-face { font-family: 'Inter Stand-in R'; font-weight: 100 599; src: local('Roboto'), local('Roboto-Regular'); size-adjust: 107.1%; ascent-override: 90.5%; descent-override: 22.5%; line-gap-override: 0%; }
+@font-face { font-family: 'Inter Stand-in R'; font-weight: 600 900; src: local('Roboto Bold'), local('Roboto-Bold'); size-adjust: 107.7%; ascent-override: 90%; descent-override: 22.4%; line-gap-override: 0%; }
+
 :root {
   --paper: #f4ede0;
   --paper-2: #ebe1cd;
@@ -20,8 +30,8 @@
   --tile: #e9e0cc;
   --tile-line: #ddd2bb;
   --shadow: 0 1px 2px rgba(30, 26, 22, .06), 0 8px 24px rgba(30, 26, 22, .08);
-  --display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
-  --sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --display: 'Fraunces Variable', 'Fraunces Stand-in G', 'Fraunces Stand-in N', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter Variable', 'Inter Stand-in A', 'Inter Stand-in R', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --max: 1240px;
   --gutter: clamp(16px, 4vw, 40px);
 }
@@ -457,6 +467,9 @@ p, li, figcaption { text-wrap: pretty; }
   /* Four steps (a business-name page under its place): wrap, so the page's own name is never cut away. */
   .hb-crumbs ol:has(li:nth-child(4)) { flex-wrap: wrap; white-space: normal; }
   .hb-crumbs ol:has(li:nth-child(4)) li { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  /* ...and leave out Home (the logo above goes there), so the line does not spill to a second or third row. */
+  .hb-crumbs ol:has(li:nth-child(4)) li:first-child { display: none; }
+  .hb-crumbs ol:has(li:nth-child(4)) li:nth-child(2)::before { content: none; }
   .hb-thumbs { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
     margin: -5px calc(var(--gutter) * -1); padding: 5px var(--gutter); scroll-padding: 0 var(--gutter); }   /* 5px: room for the focus ring */
   .hb-thumbs::-webkit-scrollbar { display: none; }

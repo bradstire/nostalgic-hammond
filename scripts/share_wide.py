@@ -11,9 +11,14 @@ twitter:image when the file exists. Structured data and the Google feed keep the
 
 Reads the og:image of every page in the given build folders, so only pictures in use are written.
   python3 scripts/share_wide.py dist_hammond dist_hattiesburg dist_sfv
+  python3 scripts/share_wide.py --check dist_hammond dist_hattiesburg dist_sfv
+--check writes nothing: it ends with an error if a page's picture has no wide copy, or the picture has changed since
+its wide copy was made (the source's checksum is kept in src/v2/share-wide.json; git does not keep file dates).
 Re-run after a place picture or a product's first picture changes, then build again.
 """
 import glob
+import hashlib
+import json
 import os
 import re
 import sys
@@ -23,6 +28,7 @@ from PIL import Image
 
 PUB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'public')
 W, H = 1200, 630
+STAMPS = os.path.join(os.path.dirname(PUB), 'src', 'v2', 'share-wide.json')
 SHIRT = re.compile(r'tee|t-shirt|shirt')
 
 
@@ -80,8 +86,38 @@ def wide(im, shirt):
     return Image.fromarray(b), 'fit'
 
 
+def sha(p):
+    return hashlib.sha256(open(p, 'rb').read()).hexdigest()[:16]
+
+
+def is_wide(p):
+    w, h = Image.open(p).size
+    return abs(w / h - W / H) < 0.02
+
+
+def check(dirs):
+    stamps = json.load(open(STAMPS))
+    srcs = sources(dirs)
+    bad = []
+    for src in srcs:
+        p = PUB + src
+        if not os.path.exists(p):
+            bad.append('source picture missing: ' + src)
+        elif is_wide(p):
+            continue
+        elif not os.path.exists(p.replace('.jpg', '-wide.jpg')):
+            bad.append('no wide copy: ' + src)
+        elif stamps.get(src) != sha(p):
+            bad.append('picture changed since its wide copy: ' + src)
+    print('\n'.join(bad + [f'{len(srcs)} pictures checked, {len(bad)} to fix']))
+    return 1 if bad or not srcs else 0
+
+
 def main():
+    if sys.argv[1:2] == ['--check']:
+        sys.exit(check(sys.argv[2:]))
     n = {}
+    stamps = json.load(open(STAMPS)) if os.path.exists(STAMPS) else {}
     for src in sources(sys.argv[1:]):
         p = PUB + src
         im = Image.open(p).convert('RGB')
@@ -90,8 +126,11 @@ def main():
         out, how = wide(im, bool(SHIRT.search(os.path.basename(src))) and '/places/' not in src)
         assert out.size == (W, H), (src, out.size)
         out.save(p.replace('.jpg', '-wide.jpg'), quality=84, optimize=True, progressive=True)
+        stamps[src] = sha(p)
         n[how] = n.get(how, 0) + 1
         print(how, src)
+    json.dump(dict(sorted(stamps.items())), open(STAMPS, 'w'), indent=1)
+    open(STAMPS, 'a').write('\n')
     print(n)
 
 

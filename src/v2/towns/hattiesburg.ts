@@ -35,7 +35,7 @@ const PLACES: Place[] = [
     seoTitle: 'Beverly Drive-In Theatre, Hattiesburg (1948–2005)',
     seoDescription: 'The Beverly Drive-In Theatre, 5320 U.S. Hwy 49 S., Hattiesburg: opened May 29, 1948, closed after Katrina in 2005. Our tee is redrawn from its marquee script.',
     prefixes: ['beverly-drive-in'],
-    tile: 'beverly-drive-in', tileTall: true, tone: '#14171c', ink: '#f4ecdd',
+    tile: 'beverly-drive-in', tone: '#14171c', ink: '#f4ecdd',
   },
   {
     slug: 'cloverleaf-mall',

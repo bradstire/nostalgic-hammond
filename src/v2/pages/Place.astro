@@ -9,6 +9,7 @@ import { siteConfig, town } from '../../config/site.config';
 import { TILE_ALT } from '../tile-alt';
 import { nw } from '../nw';
 import { clip } from '../clip';
+import { imgSize } from '../imgsize';
 import { money, cdn, srcset, avifSet, isCut } from '../catalog';
 import Pic from '../components/Pic.astro';
 interface Props { pl: Place }
@@ -20,7 +21,7 @@ const siblings = parent ? liveNames(all).filter((n) => n.parent === parent.slug 
 const items = all.filter((p) => p.lead && (parent || pl.theme ? inName(pl, p.handle) : p.place?.slug === pl.slug)).sort((a, b) => TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type) || rank(a.handle) - rank(b.handle));
 const names = liveNames(all).filter((n) => n.parent === pl.slug || (n.theme && n.slug !== pl.slug && items.some((p) => inName(n, p.handle))));
 const others = livePlaces(all).filter((x) => x.slug !== pl.slug);
-const big = !!pl.tileTall;
+const tileSize = imgSize(`${PLACE_DIR}/${pl.tile}-900.jpg`) || { width: 900, height: pl.tileTall ? 900 : 675 }; // read from the file, so the space held for the picture is always its real shape
 const tileAlt = TILE_ALT[town.slug]?.[pl.tile] || `${(pl.piecesTitle && items[0]?.baseTitle) || pl.name} artwork from the ${siteConfig.brandName} collection`;
 const handles = all.map((p) => p.handle);
 const story = placeStory(pl, handles);
@@ -68,7 +69,7 @@ const jsonld = [{
       <div style={`border-radius:var(--radius);overflow:hidden;background:${pl.tone};border:1px solid rgba(30,26,22,.12)`}>
         <picture>
           <source type="image/avif" srcset={`${PLACE_DIR}/${pl.tile}-600.avif 600w, ${PLACE_DIR}/${pl.tile}-900.avif 900w`} sizes="(max-width: 900px) 100vw, 560px" />
-          <img src={`${PLACE_DIR}/${pl.tile}-900.webp`} srcset={`${PLACE_DIR}/${pl.tile}-600.webp 600w, ${PLACE_DIR}/${pl.tile}-900.webp 900w`} sizes="(max-width: 900px) 100vw, 560px" width="900" height={big ? 900 : 675} alt={tileAlt} fetchpriority="high" />
+          <img src={`${PLACE_DIR}/${pl.tile}-900.webp`} srcset={`${PLACE_DIR}/${pl.tile}-600.webp 600w, ${PLACE_DIR}/${pl.tile}-900.webp 900w`} sizes="(max-width: 900px) 100vw, 560px" width={tileSize.width} height={tileSize.height} alt={tileAlt} fetchpriority="high" />
         </picture>
       </div>
       <div>
