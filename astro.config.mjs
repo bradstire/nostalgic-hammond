@@ -79,7 +79,8 @@ const sitemapImage = (item) => {
     const path = new URL(item.url).pathname;
     const html = fs.readFileSync(new URL(`./dist${path}index.html`, import.meta.url), 'utf8');
     const og = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
-    if (og && !/\/og\.jpg$/.test(og)) item.img = [{ url: og }];
+    const own = og?.replace('-wide.jpg', '.jpg'); // image search gets the original picture, not the link-preview copy
+    if (og && !/\/og\.jpg$/.test(og)) item.img = [{ url: own }];
     const h = contentHash(html), prev = lastmodTown[path];
     const d = prev && prev.h === h ? prev.d : commitDate;
     lastmodSeen[path] = { h, d };
