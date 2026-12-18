@@ -48,7 +48,7 @@ const PLACES: Place[] = [
     era: 'Opened 1974',
     line: 'Records at Camelot, jeans at Britches.',
     seoTitle: 'Cloverleaf Mall, Hattiesburg MS: Stores, Food Court, Cinema',
-    seoDescription: 'The stores of Cloverleaf Mall, Hattiesburg\'s first enclosed mall (1974): Sears, Penney\'s, Waldoff\'s, Camelot Music, Mississippi Britches, the food court.',
+    seoDescription: 'Cloverleaf, Hattiesburg\'s old mall and its first enclosed one (1974): Sears, Penney\'s, Waldoff\'s, Camelot Music, Mississippi Britches, the food court.',
     story: [
       'Cloverleaf Mall opened in 1974 at Broadway Drive and U.S. Highway 49. It was Hattiesburg\'s first enclosed, air-conditioned shopping mall, and Sears, J.C. Penney, Fine Brothers, Waldoff\'s and The Vogue moved out from downtown to fill it.',
       'Camelot Music opened at Cloverleaf Mall in 1974 and appears in the mall\'s grand-opening tenant list. Our Camelot pieces follow the 1974 storefront sign and the chain\'s 1970s paper bag, with its red-and-blue rainbow arch.',

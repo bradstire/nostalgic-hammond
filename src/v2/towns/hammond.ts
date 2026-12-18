@@ -14,6 +14,7 @@ import opaqueImages from './hammond-opaque-images.json';
 const PLACES: Place[] = [
   {
     slug: 'cave-tangi',
+    seoTitle: 'The Cave Tangi, Hammond, LA (1938)',
     name: 'The Cave Tangi',
     short: 'Cave Tangi',   // reads "More from Cave Tangi"; headings add the article
     era: '1938',
@@ -187,13 +188,14 @@ const PLACES: Place[] = [
       { label: 'Tangipahoa Parish (myhammond.com): Hammond Historic District, the 1930s landmarks', url: 'https://myhammond.com/tangi/historic/hammond-historic-district' },
     ],
     // GSC Nov 4 - Dec 1: 18 impressions, 0 clicks; queries "toggery shop", "toggery hours". Say up front that it is history (Q124).
-    seoTitle: 'The Toggery Shop, Hammond (closed 2002)',
+    seoTitle: 'The Toggery Shop, Hammond, LA (closed 2002)',
     seoDescription: 'The Toggery Shop, the men\'s clothier at 105 W. Thomas St. in Hammond, closed in 2002. Its Art Deco neon sign still hangs downtown; our tee and hat follow it.',
     prefixes: ['toggery-shop'],
     tile: 'toggery-shop', tone: '#efe5cf', ink: '#1e1a16',
   },
   {
     slug: 'joy-galaxy-drive-in',
+    seoTitle: 'Joy Twin / Galaxy Drive-In, Hammond, LA (1968–1992)',
     name: 'Joy Twin / Galaxy Drive-In',
     short: 'Joy / Galaxy Drive-In',
     era: '1968–1992',
@@ -270,6 +272,7 @@ const PLACES: Place[] = [
   },
   {
     slug: 'didi-wa',
+    seoTitle: 'Didi-Wa Restaurant, Hammond, LA',
     name: 'Didi-Wa Restaurant',
     short: 'Didi-Wa Restaurant',
     line: 'Southern fried chicken, Hammond, La.',
@@ -285,6 +288,7 @@ const PLACES: Place[] = [
   },
   {
     slug: 'fiesta-club',
+    seoTitle: 'Fiesta Club, Hammond, LA: Town & Country Plaza',
     seoDescription: 'The Fiesta Club at Town & Country Plaza in Hammond, LA: live bands Thursday to Saturday and a couples\' dance contest in April 1977. Our tee follows its logo.',
     name: 'Fiesta Club',
     short: 'Fiesta Club',
