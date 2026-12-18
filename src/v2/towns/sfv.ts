@@ -423,13 +423,13 @@ const NAMES: Place[] = [
   {
     slug: 'white-front',
     name: 'White Front',
-    seoTitle: 'White Front Stores: Locations of the L.A. Discount Chain (1929–1974)',
+    seoTitle: 'White Front Stores: L.A. Discount Department Store Locations, 1929–1974',
     seoDescription: 'White Front store locations in opening order: Central Avenue (1929), 16040 Sherman Way, Van Nuys (1957), Anaheim, Covina, Torrance, Canoga Park, Pacoima.',
     short: 'White Front',
     era: '1929–1974',
     line: 'The discount store behind the giant arch.',
     story: [
-      'White Front began in 1929 as a small self-service grocery on Central Avenue in Los Angeles, opened by Harry Blackman and named for the color of its storefront. It grew into a discount store known for appliances, opened a second store on Sherman Way in Van Nuys in October 1957, and was bought by Interstate Department Stores in April 1959.',
+      'White Front began in 1929 as a small self-service grocery on Central Avenue in Los Angeles, opened by Harry Blackman and named for the color of its storefront. It grew into a chain of discount department stores known for appliances, opened a second store on Sherman Way in Van Nuys in October 1957, and was bought by Interstate Department Stores in April 1959.',
       'The first eleven stores, in opening order: 7651 S. Central Avenue, Florence (1929); 16040 Sherman Way, Van Nuys (October 1957); Harbor Boulevard and Wilken Way, Anaheim (November 1960); Olympic Boulevard, East Los Angeles (October 1961); Azusa Avenue, Covina (March 1962); Orange Show Road, San Bernardino (October 1962); Jefferson and Hauser boulevards, West Los Angeles (November 1962); Torrance Boulevard, Torrance (March 1963); Roscoe Boulevard, Canoga Park (May 1963); Hegenberger Road, Oakland, the first in Northern California (early October 1963); and Laurel Canyon Boulevard, Pacoima (late October 1963). The Van Nuys store, then the chain\'s oldest, closed in April 1968.',
       'The Canoga Park store opened on Roscoe Boulevard in May 1963. The Valley Times counted it as the ninth White Front in Southern California and the second in the Valley. A third Valley store followed in Pacoima that fall, billed as the chain\'s largest in California; the Valley Times photo of its opening, dated Nov. 1, 1963, names the actor Troy Donahue and the actress Gail Davis among the movie people on hand.',
       'The stores were known for their fronts: an enormous, sweeping archway with the name spelled out in letters fanned across the top. At its height in mid-1972 the chain had 37 stores in three states. That December Interstate announced it would close 21 of them, and the rest shut in 1974, when the parent company filed for bankruptcy.',
