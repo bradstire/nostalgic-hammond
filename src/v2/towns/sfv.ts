@@ -541,7 +541,17 @@ const NAMES: Place[] = [
       { label: 'Water and Power Associates: Tiny Naylor\'s', url: 'https://waterandpower.org/Museum2/Tiny_Naylors.html' },
       { label: 'Patric Kuh, Los Angeles magazine, Nov. 21, 2017', url: 'https://www.lamag.com/mag-features/vintage-diners/' },
       { label: 'Wikipedia: Tiny Naylor\'s', url: 'https://en.wikipedia.org/wiki/Tiny_Naylor%27s' },
+      { label: 'Wikipedia: Panorama Mall (8401 Van Nuys Blvd.; The Broadway, 1955)', url: 'https://en.wikipedia.org/wiki/Panorama_Mall' },
+      { label: 'Mike\'s Pizza menu cover: "Serving since 1954", 8160 Van Nuys Blvd., Panorama City' },
     ],
+    list: {
+      h: 'The same stretch of Van Nuys Blvd.',
+      intro: 'Biff\'s No. 5 stood at 8510 Van Nuys Blvd., at Chase St. in Panorama City. Two more Valley names a few blocks south on the same boulevard:',
+      items: [
+        { n: 'Panorama City shopping center', t: '8401 Van Nuys Blvd., north of Roscoe. The Broadway opened there October 10, 1955', slug: 'shopping' },
+        { n: 'Mike\'s Pizza', t: '8160 Van Nuys Blvd., near Roscoe. “Serving since 1954” on the menu, closed 1993', slug: 'mikes-pizza' },
+      ],
+    },
     prefixes: ['biffs-restaurants'],
     parent: 'coffee-shops',
     tile: 'biffs', tileTall: true, tone: '#2b422e', ink: '#f4ecdd',
