@@ -16,12 +16,15 @@ const PLACES: Place[] = [
       'The Beverly was listed on the National Register of Historic Places in 2008. A fire destroyed what was left in 2010, and the site is now the Village at the Beverly apartments.',
       // [Q181] Wikipedia: Beverly Drive-In Theatre (read 2026-12-11 in the built-in browser; cites the NRHP registration form and Cinema Treasures)
       'The main screen measured 105 by 75 feet, with paved parking for 500 cars, and the back of the screen tower carried the Beverly name in neon with a moon and shooting stars. The original owners built their home beneath the main screen, and the theatre was named for one of their daughters. A second screen, 80 by 40 feet, was added in March 1979.',
+      // [Q307] Hattiesburg American clippings with the pairs sources: a submitted photo stamped April 17, 1960, and the story beside it (after 2001)
+      'In April 1960 the Beverly opened a putting course in front of the screen tower; a photo stamped April 17, 1960, shows customers playing it under the lights two days after it opened. After the 2001 reopening, a Hattiesburg American story counted the Beverly as one of only four drive-ins still operating in Mississippi, with those in Iuka, Guntown and Pontotoc.',
       'By 2005 the Beverly was the oldest drive-in still operating in Mississippi. In 2007 the Mississippi Heritage Trust named it one of the ten most endangered historic places in the state.',
       'Our lettering is redrawn from the theatre\'s marquee script.',
     ],
     facts: [
       { k: 'Opened', v: 'May 29, 1948' },
       { k: 'Main screen', v: '105 × 75 ft, 500 cars' },
+      { k: 'Putting course', v: 'April 1960' },
       { k: 'Second screen', v: 'March 1979' },
       { k: 'National Register', v: '2008' },
       { k: 'Today', v: 'Village at the Beverly apartments' },
@@ -30,6 +33,7 @@ const PLACES: Place[] = [
       { label: 'Wikipedia: Beverly Drive-In Theatre', url: 'https://en.wikipedia.org/wiki/Beverly_Drive-In_Theatre' },
       { label: 'Mississippi Dept. of Archives and History, historic resources database' },
       { label: 'National Park Service, National Register record 08000761 (5320 U.S. Hwy 49 S.)', url: 'https://npgallery.nps.gov/AssetDetail/NRIS/08000761' },
+      { label: 'Hattiesburg American: putting-course photo, April 17, 1960, and a story on the 2001 reopening' },
       { label: 'MultifamilyBiz, May 25, 2016: the Village at the Beverly apartments open on the site', url: 'https://www.multifamilybiz.com/news/6946/site_of_former_drivein_theater_becomes_apartment_c' },
     ],
     seoTitle: 'Beverly Drive-In Theatre, Hattiesburg (1948–2005)',
