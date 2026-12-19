@@ -298,12 +298,25 @@ const NAMES: Place[] = [
     sources: [
       { label: 'Cloverleaf Mall grand-opening ad, Hattiesburg American, Aug. 27, 1974, p. 25 (Camelot Music in the tenant list)' },
       { label: 'Camelot Music corporate store list, Mar. 15, 1995: store #38, Cloverleaf Mall, 999 Broadway' },
+      { label: 'The same list as posted to alt.video.laserdisc, Mar. 20, 1995 (\"all known Camelot stores as of 3/15/95\")', url: 'https://groups.google.com/g/alt.video.laserdisc/c/VPACtoXERs8' },
       { label: 'Newspaper ad for Tanya Tucker at the Stone Toad, Highway 49 South, Friday, March 28 (clipping, no year printed)' },
       { label: 'Hattiesburg Memory: The Stone Toad', url: 'https://hattiesburgmemory.org/wiki/The_Stone_Toad' },
       { label: 'Wikipedia: Tear Me Apart, her 1979 album', url: 'https://en.wikipedia.org/wiki/Tear_Me_Apart' },
       { label: 'Wikipedia: Camelot Music', url: 'https://en.wikipedia.org/wiki/Camelot_Music' },
       { label: 'Memories shared by people who shopped there (Hattiesburg local-history group, Nov. 2026)' },
     ],
+    // [Q324, read 2026-12-19] Mississippi rows of the Mar. 15, 1995 list, verbatim apart from "Mail" -> "Mall"
+    list: {
+      h: 'Camelot Music stores in Mississippi, 1995',
+      intro: 'The chain\'s store list of March 15, 1995 names five Mississippi stores. It lists about 400 stores in all, and 20 in Mississippi, Louisiana and Alabama together.',
+      items: [
+        { n: '#38 Cloverleaf Mall', t: '999 Broadway, Hattiesburg' },
+        { n: '#76 Metrocenter', t: 'Jackson' },
+        { n: '#109 Greenville Mall', t: 'Greenville' },
+        { n: '#131 Leigh Mall', t: '1404 Aberdeen Road, Columbus' },
+        { n: '#168 Northpark Mall', t: '1200 E. County Line Road, Ridgeland' },
+      ],
+    },
     prefixes: ['camelot-music'],
     parent: 'cloverleaf-mall',
     tile: 'camelot-music', tone: '#f6f1e6', ink: '#1e1a16',
