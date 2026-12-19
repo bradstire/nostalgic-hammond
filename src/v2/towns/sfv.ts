@@ -210,7 +210,7 @@ const PLACES: Place[] = [
         { n: 'Biff\'s', t: 'North Hollywood, 11146 Magnolia Blvd., and 8510 Van Nuys Blvd. at Chase St. The chain began in Hollywood in 1948', slug: 'biffs' },
         { n: 'Mike\'s Pizza', t: 'Panorama City, 8160 Van Nuys Blvd. “Serving since 1954” on the menu, closed 1993; a second one opened in Encino in 1959', slug: 'mikes-pizza' },
         { n: 'Encino Bowl', t: 'Encino, 15945 Ventura Blvd. Thirty lanes and a coffee shop, 1962 to the late 1980s', slug: 'encino-bowl' },
-        { n: 'Rusty\'s Hacienda', t: 'North Hollywood, 6439 Lankershim Blvd., near Victory. Menu dated about 1965', slug: 'rustys-hacienda' },
+        { n: 'Rusty\'s Hacienda', t: 'North Hollywood, 6439 Lankershim Blvd., near Victory, with sister restaurants in Glendale and El Monte. Take-out menu of about 1965: the Fiesta plate $1.60', slug: 'rustys-hacienda' },
         { n: 'The Jolly Roger', t: 'Sherman Oaks and Canoga Park. Menu from the 1970s; we have no street address yet', slug: 'jolly-roger' },
       ],
     },
@@ -696,7 +696,8 @@ const NAMES: Place[] = [
     era: 'c. 1965 menu',
     line: 'Mexican food and a cocktail lounge on Lankershim.',
     story: [
-      'The written record of Rusty\'s Hacienda is thin. The Los Angeles Public Library\'s Menu Collection holds one Rusty\'s Hacienda menu, dated about 1965.',
+      'The written record of Rusty\'s Hacienda is thin. The Los Angeles Public Library\'s Menu Collection holds one Rusty\'s Hacienda menu, dated about 1965: a take-out menu headed "Bienvenidos, Amigos" and "Enjoy a Delicious Margarita Cocktail While You\'re Waiting."',
+      'It lists three Rusty\'s: Glendale at 1635 West Glenoaks Blvd., No. Hollywood at 6439 Lankershim Blvd., and El Monte at 10632 East Lower Azusa Road. The Fiesta, a taco, enchilada, tamale or relleno, any three, with refried beans, Spanish rice and tortillas, was $1.60; the Ranchero, one of them, was $1.10. Rusty\'s Tostada was $1.00 ("it\'s a meal"), Monterey Pollo, Rusty\'s own oven-roasted chicken, $1.65, and a cheese enchilada a la carte 45 cents.',
       'Everything else we know is printed on the restaurant\'s own advertising: Family Restaurants, Mexican food, a cocktail lounge, banquets, food to go and entertainment, at the No. Hollywood Hacienda, 6439 Lankershim Blvd., near Victory.',
       'We have found no opening date, no closing date and no owner\'s name. If you remember Rusty\'s, tell us.',
       'Our tee is traced from that ad as it was printed: the hand-lettered name, the sombrero and the ad\'s own type.',
@@ -704,9 +705,11 @@ const NAMES: Place[] = [
     facts: [
       { k: 'On the ad', v: '6439 Lankershim Blvd., near Victory' },
       { k: 'Library menu', v: 'c. 1965' },
+      { k: 'Locations on the menu', v: 'Glendale, No. Hollywood, El Monte' },
+      { k: 'The Fiesta plate', v: '$1.60' },
     ],
     sources: [
-      { label: 'Los Angeles Public Library, Menu Collection: Rusty\'s Hacienda, circa 1965 (MENU-002225)', url: 'https://tessa2.lapl.org/digital/collection/menus/id/3082' },
+      { label: 'Los Angeles Public Library, Menu Collection: Rusty\'s Hacienda take-out menu, circa 1965 (MENU-002225): the three addresses and the prices', url: 'https://tessa2.lapl.org/digital/collection/menus/id/3082' },
       { label: 'Rusty\'s Hacienda advertisement (the address and the list of what it offered)' },
     ],
     prefixes: ['rustys-hacienda'],
