@@ -278,6 +278,7 @@ const NAMES: Place[] = [
   {
     slug: 'camelot-music',
     name: 'Camelot Music',
+    seoTitle: 'Camelot Music Store, Cloverleaf Mall, Hattiesburg (Store #38, from 1974)',
     short: 'Camelot Music',
     era: 'From 1974',
     line: 'Records, tapes and the rainbow bag at Cloverleaf Mall.',
