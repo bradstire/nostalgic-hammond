@@ -527,7 +527,7 @@ const NAMES: Place[] = [
     story: [
       'Biff\'s was the coffee shop chain of W. W. "Tiny" Naylor, who came to Los Angeles after running waffle shops in central California. The first Biff\'s opened in 1948 at Yucca and Cahuenga in Hollywood, named for his son. A year later he opened the first Tiny Naylor\'s, the drive-in at Sunset and La Brea.',
       'A Biff\'s menu in the Los Angeles Public Library, dated 1948 to 1951, lists three shops: Beverly Hills, Hollywood and 11146 Magnolia Blvd. in North Hollywood. The 1950s menu cover our tee comes from prints "Six Locations," and two are in the Valley: No. 3, Magnolia at Lankershim, and No. 5, 8510 Van Nuys Blvd. at Chase St.',
-      'Tiny Naylor died in August 1959 and Biff Naylor took over the business. Together, Biff\'s and Tiny Naylor\'s came to more than 40 restaurants in Los Angeles and Orange counties. We have not found a dated record of when the two Valley shops closed.',
+      'Tiny Naylor died in August 1959 and Biff Naylor took over the business. Together, Biff\'s and Tiny Naylor\'s came to more than 40 restaurants in Los Angeles and Orange counties. The Valley had a Tiny Naylor\'s too: a photograph of Ventura Boulevard in Studio City from about 1962, looking west toward Laurel Canyon, shows it among the shops of the business section, with Du-par\'s, Thrifty Drug and the Studio City Theatre. We have not found a dated record of when the two Valley shops closed.',
       'Our tee is traced from that menu cover, shared by the Valley Relics Museum: the restaurant and its tower with the neon script, the Biff\'s signature and RESTAURANTS on its climb, in the cover\'s own cream, yellow and red.',
     ],
     facts: [
@@ -538,6 +538,7 @@ const NAMES: Place[] = [
     sources: [
       { label: 'Biff\'s Restaurants menu cover, 1950s: "Six Locations" (posted by the Valley Relics Museum)' },
       { label: 'Calisphere: Biffs menu, 1948–1951, Los Angeles Public Library Menu Collection', url: 'https://calisphere.org/item/1f9e8dd94dcadcd536623fe612490440/' },
+      { label: 'Ventura Boulevard, Studio City, photograph c. 1962 (Los Angeles Public Library, Herald-Examiner Collection): Tiny Naylor\'s and Du-par\'s on the boulevard', url: 'https://calisphere.org/item/0f9f8b5c2c459fb1ec387ad7231d47da/' },
       { label: 'Water and Power Associates: Tiny Naylor\'s', url: 'https://waterandpower.org/Museum2/Tiny_Naylors.html' },
       { label: 'Patric Kuh, Los Angeles magazine, Nov. 21, 2017', url: 'https://www.lamag.com/mag-features/vintage-diners/' },
       { label: 'Wikipedia: Tiny Naylor\'s', url: 'https://en.wikipedia.org/wiki/Tiny_Naylor%27s' },
