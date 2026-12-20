@@ -993,15 +993,19 @@ const NAMES: Place[] = [
     story: [
       'June Ellen\'s was a donut shop on Van Nuys Boulevard. Its rooftop sign read June Ellen\'s in script over six lit panels spelling DONUTS.',
       'In November 1973 the CSUN Daily Sundial wrote up Rick McCloskey\'s photo show "Van Nuys Blvd." (the paper spells him McClosky): 500 pictures, all shot on Wednesday nights. He told the paper that the largest crowd on the boulevard, the "low riders," gathered "on the south part of the street known as the June Ellens side."',
-      'That article and McCloskey\'s photos are all we have found; we do not know when the shop opened or closed. If you bought donuts there, tell us the years.',
+      'Looking back for LAist in 2014, McCloskey put the shop at the southern end of Van Nuys Boulevard: its parking lot "was the \'turn-around\' spot for cruising," and many of his photos were shot there "in front of the wonderful glowing \'June Ellen\'s\' sign." In his 1972 essay it is one of the popular stops, with Bob\'s Big Boy and A&W Root Beer.',
+      'Those pieces and McCloskey\'s photos are all we have found; we do not know when the shop opened or closed. If you bought donuts there, tell us the years.',
       'Our tee redraws the sign from McCloskey\'s 1972 photos: the DONUTS letters are traced from the sign; the script is set in the face of our Cruise Night tee, and the S, cut off in the only usable photo, is set in type. The locator line is ours.',
     ],
     facts: [
       { k: 'Daily Sundial', v: 'Nov. 6, 1973, p. 3' },
       { k: 'Photographed', v: '1972, Rick McCloskey' },
+      { k: 'Where', v: 'Southern end of Van Nuys Blvd., the cruisers\' turn-around' },
     ],
     sources: [
       { label: 'Meredith Besser, "1950\'s alive on Van Nuys Blvd.," Northridge Daily Sundial, Nov. 6, 1973, p. 3 (CSUN Oviatt Library)', url: 'https://digital-collections.csun.edu/digital/collection/Sundial/id/16350' },
+      { label: '"Photos: Cruising On Van Nuys Blvd. In The 1970s," LAist, June 18, 2014', url: 'https://laist.com/news/entertainment/photos-cruising-on-van-nuys' },
+      { label: '"Photos: Cruising Van Nuys Boulevard In The Summer Of \'72," LAist, Nov. 16, 2016', url: 'https://laist.com/news/entertainment/cruising-van-nuys-boulevard' },
     ],
     prefixes: ['june-ellens'],
     parent: 'cruise-night',
