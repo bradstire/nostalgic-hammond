@@ -393,8 +393,8 @@ const NAMES: Place[] = [
   {
     slug: 'zodys',
     name: 'Zodys',
-    seoTitle: 'Zodys Department Store Locations, San Fernando Valley (1961–1986)',
-    seoDescription: 'Zodys department stores in the Valley: Northridge, 10201 Reseda Blvd.; Canoga Park, 8201 Topanga Canyon; Burbank; North Hollywood, 12727 Sherman Way. Closed 1986.',
+    seoTitle: 'Zodys (Zody\'s) Department Store Locations, San Fernando Valley (1961–1986)',
+    seoDescription: 'Zodys (also written Zody\'s) department stores in the Valley: Northridge, 10201 Reseda Blvd.; Canoga Park, 8201 Topanga Canyon; Burbank; North Hollywood, 12727 Sherman Way. Closed 1986.',
     short: 'Zodys',
     era: '1960–1986',
     line: 'The discount store under five hexagon letters.',
