@@ -82,7 +82,7 @@ const PLACES: Place[] = [
         { n: 'Department stores', t: 'Sears, J.C. Penney, McRae\'s, Waldoff\'s, Fine Brothers' },
         { n: 'Clothing and shoes', t: 'The Vogue, Kate and Carter (children\'s), Randy Price & Company (from 1986), Smart Shoe Store' },
         { n: 'Other shops', t: 'KB Toys, Radio Shack, Bookland, Gordon\'s Jewelers, K&B Pharmacy, Happi Cook, Happi Names' },
-        { n: 'Food', t: 'Chick-fil-A (from 1989), Sbarro, Orange Julius, Karmelkorn, Morrison\'s Cafeteria' },
+        { n: 'Places to eat (food court from 1989)', t: 'Chick-fil-A (from 1989), Sbarro, Orange Julius, Karmelkorn, Morrison\'s Cafeteria' },
         { n: 'Cinema', t: 'Two screens in 1974, three from 1983, closed Dec. 1, 2004' },
       ],
     },
