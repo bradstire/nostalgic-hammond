@@ -16,6 +16,7 @@ export const towns = {
     stateName: 'Louisiana',
     tagline: 'Hammond, Louisiana',
     brandName: 'Nostalgic Hammond',
+    iconDir: '/images/hm',
     siteUrl: 'https://www.nostalgichammond.com',
     contactEmail: 'info@nostalgichammond.com',
     // Meta (Facebook) Business Manager domain verification token.
