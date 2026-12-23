@@ -1048,7 +1048,7 @@ const NAMES: Place[] = [
     era: 'June 20–22, 1969',
     line: 'Three days in Northridge, two months before Woodstock.',
     locality: 'Northridge',
-    seoTitle: 'Newport \'69 Pop Festival, Devonshire Downs: Lineup by Day',
+    seoTitle: 'Newport \'69 Pop Festival, Devonshire Downs, June 1969: Lineup by Day',
     seoDescription: 'Newport \'69 at Devonshire Downs, Northridge, June 20–22, 1969: who was billed on Friday, Saturday and Sunday, the crowd of about 200,000, and how it ended.',
     story: [
       'Newport \'69 was a three-day rock festival at Devonshire Downs, the fairground at Devonshire Street and Zelzah Avenue in Northridge, on June 20, 21 and 22, 1969. The Los Angeles Times put the crowd at about 200,000 over the weekend and called it the largest rock concert up to then. Woodstock came two months later.',
