@@ -1159,11 +1159,11 @@ const NAMES: Place[] = [
     line: 'Boat rides, birds and a monorail beside the brewery on Roscoe.',
     locality: 'Van Nuys',
     seoTitle: 'Busch Gardens, Van Nuys (1966–1979): Location, Rides, Parrots',
-    seoDescription: 'Where Busch Gardens was in Van Nuys, when it opened and closed, the rides and monorail, what happened to the birds, and the bridge that is still there.',
+    seoDescription: 'Busch Gardens in Van Nuys, Los Angeles: where it stood on Roscoe Blvd., when it opened and closed, the rides and monorail, where the birds went, the old bridge.',
     story: [
       'From 1966 to 1979 the San Fernando Valley had its own Busch Gardens. It stood beside the Anheuser-Busch brewery at 15800 Roscoe Boulevard in Van Nuys, just west of the 405, on about 17 acres of lagoons, waterfalls and tropical birds.',
       'It opened on May 26, 1966, with a ribbon cutting for a monorail that carried visitors through the brewery. Boats ran on the lagoons, there were bird shows, and the beer was free. In 1972 the park added five acres across the railroad tracks, with a log flume, a giant aviary where parrots flew free and a longer monorail.',
-      'It closed in two steps. The theme park shut in December 1976, and the grounds reopened on January 5, 1977 as a bird sanctuary with about 1,500 birds. That closed on Valentine\'s Day 1979, to make room for a bigger brewery.',
+      'It closed in two steps. August A. Busch III, who ran it, said at the time that "the Los Angeles Gardens has never been profitable." The theme park shut in December 1976, and the grounds reopened on January 5, 1977 as a bird sanctuary with about 1,500 birds. That closed on Valentine\'s Day 1979, to make room for a bigger brewery.',
       'The birds went to the Los Angeles Zoo and to the company\'s other parks. Whether the wild parrots over the Valley come from here is an old argument: many people are sure of it, while the Historical Marker Database says no and points to a Pasadena pet store fire in 1959.',
       'The brewery is still there, and the old garden is inside its fence, closed to the public. A steel footbridge over the railroad tracks near Woodley Avenue is still standing, connected to nothing, and parts of the monorail track can be seen from Roscoe.',
       'We do not make a Busch Gardens shirt. The pieces here are from elsewhere in Van Nuys and the Valley. If you rode the boats, tell us what you remember.',
