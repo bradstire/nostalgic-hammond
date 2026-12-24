@@ -8,6 +8,8 @@ const CITY: Record<string, string> = {
   'the-sugar-shack-tee': 'North Hollywood', 'the-jolly-roger-menu-tee': 'Sherman Oaks', 'valley-plaza-sign-tee': 'North Hollywood',
   'valley-music-theatre-tee': 'Woodland Hills', 'june-ellens-donuts-tee': 'Van Nuys Blvd.', 'the-pass-club-tee': 'Santa Susana Pass',
   'moby-disc-records-tee': 'San Fernando Valley', 'gemco-membership-card-tee': 'San Fernando Valley',
+  // HM toggery tee, GSC 28 days to Dec 22: 8 impressions pos 16.6, queries "the toggery", "the toggery monroe la" (another shop) (Q378)
+  'toggery-shop-logo-tee': 'Hammond, LA', 'toggery-shop-hat': 'Hammond, LA',
 };
 // Whole titles for tees people look for by kind ("drag strip t shirts", "old drag racing t shirts", "san fernando drag strip",
 // read 2026-12-15): the design's own words first, then what it is. The shirts are new; nothing here calls them vintage.
