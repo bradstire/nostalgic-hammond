@@ -392,6 +392,8 @@ const NAMES: Place[] = [
       ],
     },
     piecesTitle: 'From a Hammond store before the mall',
+    // HM's top Google page (GSC 28 days 6/108 pos 8.5): its only products are the Toggery's, so the row links the Toggery story (Q385)
+    piecesLink: { slug: 'toggery-shop', label: 'The Toggery Shop story, 105 W. Thomas St. →' },
     sources: [
       { label: 'Hammond Square: About (the 1977 and 1979 openings, the redevelopment)', url: 'https://www.hammondsquare.com/about' },
       { label: 'Wikipedia: Hammond Square', url: 'https://en.wikipedia.org/wiki/Hammond_Square' },
