@@ -16,6 +16,8 @@ const CITY: Record<string, string> = {
 const FULL: Record<string, string> = {
   'hub-city-drag-raceway-tee': 'Hub City Drag Raceway T-Shirt, 1966 Drag Strip Ad',
   'san-fernando-raceway-tee': 'San Fernando Raceway Drag Strip T-Shirt, 1955–1969',
+  // "zodys shirt" / "zodys t shirt" (Google, read 2026-12-24): ours 18th / 12th; the rest of the first page says "Discount Department Store" (Q381)
+  'zodys-canoga-park-tee': 'Zodys Discount Department Store T-Shirt, Canoga Park',
 };
 export function productTitle(handle: string, name: string, town: string, suffix: string): string {
   if (FULL[handle]) return FULL[handle];
