@@ -148,6 +148,7 @@ const PLACES: Place[] = [
       { label: 'D. J. Waldie, "For the vanished discounters of suburban L.A.," PBS SoCal (2014)', url: 'https://www.pbssocal.org/commentary/for-the-vanished-discounters-of-suburban-l-a-retail-nostalgia' },
     ],
     prefixes: ['valley-plaza', 'gemco', 'zodys', 'white-front', 'builders-emporium'],
+    piecesFirst: ['valley-plaza'], // Q394: searchers land here for the malls; Valley Plaza is our one mall design
     // [sources read 2026-12-16] Fallbrook: 1963 (Mall Hall of Fame) or 1964 (LA Almanac), both given
     list: {
       h: 'San Fernando Valley malls by opening year',

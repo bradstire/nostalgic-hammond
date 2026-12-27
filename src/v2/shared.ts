@@ -48,6 +48,7 @@ export type Place = {
   listFirst?: boolean;   // the list is the answer people came for: show it above the products
   piecesTitle?: string;  // product heading where we sell nothing under the page's own name
   piecesLink?: { slug: string; label: string };  // with piecesTitle: link to the page the products come from
+  piecesFirst?: string[]; // handle prefixes shown first in the products row (the designs the page's searchers came for)
 };
 
 // color pins a variant of a multi-colour product; label only names the colour of a single-colour product.

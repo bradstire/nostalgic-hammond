@@ -16,9 +16,10 @@ interface Props { pl: Place }
 const { pl } = Astro.props;
 const all = await getCatalog();
 const rank = (h: string) => { const i = SHOP_ORDER.indexOf(h); return i < 0 ? 1e4 : i; };
+const first = (h: string) => Number(!(pl.piecesFirst || []).some((x) => h.startsWith(x)));
 const parent = pl.parent ? PLACES.find((x) => x.slug === pl.parent) || null : null;
 const siblings = parent ? liveNames(all).filter((n) => n.parent === parent.slug && n.slug !== pl.slug) : [];
-const items = all.filter((p) => p.lead && (parent || pl.theme ? inName(pl, p.handle) : p.place?.slug === pl.slug)).sort((a, b) => TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type) || rank(a.handle) - rank(b.handle));
+const items = all.filter((p) => p.lead && (parent || pl.theme ? inName(pl, p.handle) : p.place?.slug === pl.slug)).sort((a, b) => first(a.handle) - first(b.handle) || TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type) || rank(a.handle) - rank(b.handle));
 const names = liveNames(all).filter((n) => n.parent === pl.slug || (n.theme && n.slug !== pl.slug && items.some((p) => inName(n, p.handle))));
 const others = livePlaces(all).filter((x) => x.slug !== pl.slug);
 const tileSize = imgSize(`${PLACE_DIR}/${pl.tile}-900.jpg`) || { width: 900, height: pl.tileTall ? 900 : 675 }; // read from the file, so the space held for the picture is always its real shape
