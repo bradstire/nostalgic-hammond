@@ -18,6 +18,9 @@ const FULL: Record<string, string> = {
   'san-fernando-raceway-tee': 'San Fernando Raceway Drag Strip T-Shirt, 1955–1969',
   // "zodys shirt" / "zodys t shirt" (Google, read 2026-12-24): ours 18th / 12th; the rest of the first page says "Discount Department Store" (Q381)
   'zodys-canoga-park-tee': 'Zodys Discount Department Store T-Shirt, Canoga Park',
+  // the colour list pushed this title past 60 characters, so the town was dropped; americanretroapparel.com sells a "Speed's Restaurant" tee
+  // titled for Hattiesburg (read 2026-12-27, Q401)
+  'albert-speeds-restaurant-sign-tee': 'Albert Speed\'s Restaurant Sign T-Shirt, White, Hattiesburg',
 };
 export function productTitle(handle: string, name: string, town: string, suffix: string): string {
   if (FULL[handle]) return FULL[handle];
