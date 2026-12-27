@@ -13,6 +13,10 @@ export const HOLIDAY_CUTOFF: string = '';
 // order-by date has passed (Printful's page gives no later date and no express date for US orders; read 2026-11-25). The note
 // carries data-until and the layout removes it in the browser after that day, so no push is needed on Dec 26. Set to '' next season.
 export const HOLIDAY_PASSED: string = ''; export const HOLIDAY_PASSED_UNTIL = '2026-12-25';
+// Q389: the Dec 10-15 US Express notes (product page, gift page, home pairs note and Express Pair) are built into the HTML only
+// while this is true; their dated scripts then show them between their dates. false after the season, so no expired block ships.
+// Next season: set true and move the dates in Pdp, Gifts, Home and CartDrawer to Printful's new ones.
+export const XMAS_EXPRESS: boolean = false;
 // Printful: fulfillment 2–5 business days; US standard shipping 3–4 business days after fulfillment.
 export const SHIP_MAKE = '2–5'; export const SHIP_TRANSIT = '3–4';
 

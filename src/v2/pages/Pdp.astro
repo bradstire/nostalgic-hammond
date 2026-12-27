@@ -3,7 +3,7 @@ import { productTitle } from '../titles';
 import V2Layout from '../V2Layout.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { getCatalog, cdn, srcset, money, storyOf, specsOf, shareImg, hasShare, localFor, isCut, type V2Product, type V2Image } from '../catalog';
-import { FREE_SHIP, HOLIDAY_CUTOFF, HOLIDAY_PASSED, HOLIDAY_PASSED_UNTIL, SIZE_CHART, SOCK_CHART, FRAME_SIZE, MEMBER_LABEL, SHIP_MAKE, SHIP_TRANSIT, NOTE_BY_PREFIX, HIDDEN_FROM_GRID, PAIRS, blankFor, START_HERE, MATE_FALLBACK, nameFor } from '../data';
+import { XMAS_EXPRESS, FREE_SHIP, HOLIDAY_CUTOFF, HOLIDAY_PASSED, HOLIDAY_PASSED_UNTIL, SIZE_CHART, SOCK_CHART, FRAME_SIZE, MEMBER_LABEL, SHIP_MAKE, SHIP_TRANSIT, NOTE_BY_PREFIX, HIDDEN_FROM_GRID, PAIRS, blankFor, START_HERE, MATE_FALLBACK, nameFor } from '../data';
 import { clip } from '../clip';
 import { siteConfig } from '../../config/site.config';
 import { nw } from '../nw';
@@ -208,9 +208,9 @@ const HAS_SIGNUP = !!import.meta.env.PUBLIC_KLAVIYO_LIST;
               read 2026-12-09 23:3xZ, Christmas 2026, fulfilled in and shipped to the US) gives Express Dec 15 for apparel and for home &
               living and accessories, and Standard Dec 10 for home & living. Hidden in the HTML; the dated script below shows each line
               only between its dates (Pacific), so neither needs a push to appear or to go. */}
-          {EXPRESS_US.has(p.handle) && <p class="hb-note" style="margin:4px 0 0" hidden data-xmas-from="2026-12-10" data-xmas-to="2026-12-15"><strong>Need it by Christmas?</strong> Choose US Express at checkout by December 15: that is Printful's last day for Express to arrive by December 25. A cart with an item that has no Express option ships Standard.</p>}
-          {p.type === 'Framed print' && <p class="hb-note" style="margin:4px 0 0" hidden data-xmas-from="2026-12-10" data-xmas-to="2026-12-10" data-xmas-frame><strong>Still in time for Christmas:</strong> Printful's last day for framed prints with standard US shipping is today, December 10.</p>}
-          <script is:inline>
+          {XMAS_EXPRESS && EXPRESS_US.has(p.handle) && <p class="hb-note" style="margin:4px 0 0" hidden data-xmas-from="2026-12-10" data-xmas-to="2026-12-15"><strong>Need it by Christmas?</strong> Choose US Express at checkout by December 15: that is Printful's last day for Express to arrive by December 25. A cart with an item that has no Express option ships Standard.</p>}
+          {XMAS_EXPRESS && p.type === 'Framed print' && <p class="hb-note" style="margin:4px 0 0" hidden data-xmas-from="2026-12-10" data-xmas-to="2026-12-10" data-xmas-frame><strong>Still in time for Christmas:</strong> Printful's last day for framed prints with standard US shipping is today, December 10.</p>}
+          {XMAS_EXPRESS && <script is:inline>
             /* Q165: show [data-xmas-from]/[data-xmas-to] lines only between those dates (Pacific). On a framed print on its last day,
                drop the "order-by date has passed" sentence that the countdown script or the Dec 10 patch adds to the assure line; on an
                Express item, say that sentence is about standard shipping. */
@@ -240,7 +240,7 @@ const HAS_SIGNUP = !!import.meta.env.PUBLIC_KLAVIYO_LIST;
                 window.addEventListener('load', fix);
               } catch (e) {}
             })();
-          </script>
+          </script>}
         </div>
 
         {isFamily && (
