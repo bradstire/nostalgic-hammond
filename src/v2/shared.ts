@@ -12,7 +12,7 @@ export const HOLIDAY_CUTOFF: string = '';
 // After the deadline: while HOLIDAY_CUTOFF is empty and this is set, the product page, gift page and shipping page say the
 // order-by date has passed (Printful's page gives no later date and no express date for US orders; read 2026-11-25). The note
 // carries data-until and the layout removes it in the browser after that day, so no push is needed on Dec 26. Set to '' next season.
-export const HOLIDAY_PASSED: string = 'December 9'; export const HOLIDAY_PASSED_UNTIL = '2026-12-25';
+export const HOLIDAY_PASSED: string = ''; export const HOLIDAY_PASSED_UNTIL = '2026-12-25';
 // Printful: fulfillment 2–5 business days; US standard shipping 3–4 business days after fulfillment.
 export const SHIP_MAKE = '2–5'; export const SHIP_TRANSIT = '3–4';
 
