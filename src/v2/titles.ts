@@ -7,7 +7,7 @@ const CITY: Record<string, string> = {
   'mikes-pizza-menu-tee': 'Panorama City', 'rustys-hacienda-tee': 'North Hollywood', 'phils-diner-tee': 'North Hollywood',
   'the-sugar-shack-tee': 'North Hollywood', 'the-jolly-roger-menu-tee': 'Sherman Oaks', 'valley-plaza-sign-tee': 'North Hollywood',
   'valley-music-theatre-tee': 'Woodland Hills', 'june-ellens-donuts-tee': 'Van Nuys Blvd.', 'the-pass-club-tee': 'Santa Susana Pass',
-  'moby-disc-records-tee': 'San Fernando Valley', 'gemco-membership-card-tee': 'San Fernando Valley',
+  'moby-disc-records-tee': 'San Fernando Valley',
   // HM toggery tee, GSC 28 days to Dec 22: 8 impressions pos 16.6, queries "the toggery", "the toggery monroe la" (another shop) (Q378)
   'toggery-shop-logo-tee': 'Hammond, LA', 'toggery-shop-hat': 'Hammond, LA',
 };
@@ -20,6 +20,11 @@ const FULL: Record<string, string> = {
   'zodys-canoga-park-tee': 'Zodys Discount Department Store T-Shirt, Canoga Park',
   // the colour list pushed this title past 60 characters, so the town was dropped; americanretroapparel.com sells a "Speed's Restaurant" tee
   // titled for Hattiesburg (read 2026-12-27, Q401)
+  // "gemco shirt" / "builders emporium shirt" (Google, read 2026-12-27, Q405): ours not in the first 8–9; the first page says
+  // "Department Store" and "Hardware Store"; both descriptions come from the place pages (GEMCO: membership department store;
+  // Builders Emporium: the Van Nuys hardware store that became a chain)
+  'gemco-membership-card-tee': 'GEMCO Department Store Membership Card T-Shirt',
+  'builders-emporium-van-nuys-tee': 'Builders Emporium Hardware Store T-Shirt, Van Nuys',
   'albert-speeds-restaurant-sign-tee': 'Albert Speed\'s Restaurant Sign T-Shirt, White, Hattiesburg',
 };
 export function productTitle(handle: string, name: string, town: string, suffix: string): string {
