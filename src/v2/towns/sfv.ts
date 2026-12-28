@@ -1103,7 +1103,7 @@ const NAMES: Place[] = [
     seoTitle: 'Van Nuys Drive-In Theater, 15040 Roscoe Blvd. (1948–1996)',
     seoDescription: 'Where the Van Nuys Drive-In was, when it closed and what is there now, plus the Valley\'s other drive-in theaters: Reseda, Sepulveda, Pickwick, Winnetka.',
     story: [
-      'The Van Nuys Drive-In stood at 15040 Roscoe Boulevard, on the south side of the street, several blocks west of Van Nuys Boulevard. It opened on July 30, 1948 with "Buffalo Bill" and "Wings of the Morning," and held about 890 cars.',
+      'The Van Nuys Drive-In stood at 15040 Roscoe Boulevard, on the south side of the street, several blocks west of Van Nuys Boulevard. It opened on July 30, 1948 with "Buffalo Bill" and "Wings of the Morning," and held about 890 cars. In August 1955 it was showing Jack Webb\'s "Pete Kelly\'s Blues," at the same time as the San Val in Burbank.',
       'Its screen tower carried a mural, as many Pacific Theatres drive-ins did. The tower came down in 1982, and on June 24, 1983 the drive-in reopened with three screens and room for 1,400 cars.',
       'It closed on September 2, 1996. The marquee said "closed for the season." A car dealership stored cars on the lot, the theater was demolished in 1998, and a school stands there now.',
       'It is the drive-in in Quentin Tarantino\'s "Once Upon a Time... in Hollywood" (2019), where Brad Pitt\'s character lives in a trailer beside it. The real one was long gone: the marquee was rebuilt full size in Saugus and the screen tower was a 1/24 scale model.',
@@ -1136,6 +1136,8 @@ const NAMES: Place[] = [
       { label: 'Los Angeles Theatres: Van Nuys Drive-In (opening, remodel, closing, the 2019 film)', url: 'https://losangelestheatres.blogspot.com/2020/02/van-nuys-drive-in.html' },
       { label: 'Cinema Treasures: Van Nuys Drive-In (the mural, "closed for the season")', url: 'https://cinematreasures.org/theaters/3823' },
       { label: 'Los Angeles Public Library photo, 1964: aerial view of the Van Nuys Drive-In (Calisphere)', url: 'https://calisphere.org/item/1fea0973fefb72f61f8ca850a9b60571/' },
+      { label: 'Elisa Leonelli photo, 1978: the mural on the screen tower (Calisphere)', url: 'https://calisphere.org/item/679c92ab6a14851c3531e7ed1f27c26c/' },
+      { label: 'Valley Times photo caption, Aug. 15, 1955: "Pete Kelly\'s Blues" at the San Val and Van Nuys Drive-in Theaters (LAPL, Calisphere)', url: 'https://calisphere.org/item/e60117ae09b7440081a5839b8d7b53c2/' },
       { label: 'Los Angeles Theatres: San Val Drive-In', url: 'https://losangelestheatres.blogspot.com/2020/01/san-val-drive-in.html' },
       { label: 'Los Angeles Theatres: Reseda Drive-In', url: 'https://losangelestheatres.blogspot.com/2025/11/reseda-drive-in.html' },
       { label: 'Los Angeles Theatres: Pickwick Drive-In', url: 'https://losangelestheatres.blogspot.com/2020/01/pickwick-drive-in.html' },
