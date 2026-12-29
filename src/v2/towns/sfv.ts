@@ -1120,7 +1120,7 @@ const NAMES: Place[] = [
       h: 'Drive-in theaters of the San Fernando Valley',
       intro: 'In the order they opened. The Van Nuys and the Winnetka both closed in 1996, and our sources differ on which was last.',
       items: [
-        { n: 'San Val', t: 'Burbank, 2720 Winona Ave. June 1938 to June 1975. The second drive-in in California; Walt Disney came to the opening' },
+        { n: 'San Val', t: 'Burbank, 2720 Winona Ave. June 1938 to June 1975. The second drive-in in California; Walt Disney came to the opening. In May 1974 also an RTD Park \'n\' Ride lot, like the Van Nuys' },
         { n: 'Van Nuys', t: 'Van Nuys, 15040 Roscoe Blvd. July 30, 1948 to September 2, 1996' },
         { n: 'Reseda', t: 'Reseda, 18441 Vanowen St., just east of Reseda Blvd. April 7, 1949 to January 1978. Most of Peter Bogdanovich\'s "Targets" (1968) takes place here' },
         { n: 'Pickwick', t: 'Burbank, 1100 W. Alameda Ave. May 12, 1949 to September 10, 1989. "Blazing Saddles" was shown to an audience on horseback here on February 6, 1974' },
