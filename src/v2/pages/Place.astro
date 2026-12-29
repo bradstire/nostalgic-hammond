@@ -35,8 +35,10 @@ const jumpPrice = !items.length ? '' : !onePrice ? ` · from ${money(lo)}` : ite
 const jump = (items.length === 1 ? `Shop the ${items[0].type.toLowerCase()}${items[0].family.length > 1 ? ` · ${items[0].family.length} colors` : ''}` : `Shop ${items.length} designs`) + jumpPrice;
 // Q265: the product itself, in the first screen. On a phone the piece used to start about two screens down, after the
 // whole story. Not on pages whose products only come from the neighbourhood (piecesTitle): nothing there is the place's own shirt.
-const peek = pl.piecesTitle ? [] : items.filter((p) => p.available && p.images[0]).slice(0, 4);
-const one = items.length === 1 ? peek[0] : undefined;
+// Q429: pages whose products come from the neighbourhood show them too, under their own label (the piecesTitle), so the
+// row never reads as the place's own shirt.
+const peek = items.filter((p) => p.available && p.images[0]).slice(0, 4);
+const one = items.length === 1 && !pl.piecesTitle ? peek[0] : undefined;
 // Q280: a search visitor who lands on a page with one or two designs saw only text links to the rest of the town. Four more tees,
 // with photos: the same part of town first, then the shop's own order; one per named place, and one per part of town outside this one; tees before hats and prints.
 const placeOf = (p: (typeof all)[number]) => liveNames(all).find((n) => !n.theme && inName(n, p.handle))?.slug || p.handle;
@@ -81,10 +83,10 @@ const jsonld = [{
             <Pic avif={avifSet(one.images[0].url)} class={isCut(one.images[0].url) ? 'hb-cut' : undefined} src={cdn(one.images[0].url, 360)} srcset={srcset(one.images[0].url)} sizes="104px" width="104" height="104" alt="" decoding="async" />
             <span class="hb-peek1__b"><span class="hb-peek1__t" set:html={nw(one.baseTitle)} /><span class="hb-peek1__m">{money(one.price)}{oneNote && ` · ${oneNote}`}</span><span class="hb-peek1__go">See the {one.type.toLowerCase()} →</span></span>
           </a>
-        ) : peek.length > 1 ? (
-          <ul class="hb-peek" data-peek>{peek.map((p) => <li><a href={`/products/${p.handle}`} aria-label={`${p.baseTitle}, ${money(p.price)}`}>
+        ) : peek.length > (pl.piecesTitle ? 0 : 1) ? (
+          <>{pl.piecesTitle && <p class="hb-peek__label" set:html={nw(pl.piecesTitle)} />}<ul class="hb-peek" data-peek>{peek.map((p) => <li><a href={`/products/${p.handle}`} aria-label={`${p.baseTitle}, ${money(p.price)}`}>
             <Pic avif={avifSet(p.images[0].url)} class={isCut(p.images[0].url) ? 'hb-cut' : undefined} src={cdn(p.images[0].url, 360)} srcset={srcset(p.images[0].url)} sizes="(max-width: 900px) 23vw, 120px" width="120" height="120" alt="" decoding="async" />
-          </a></li>)}</ul>
+          </a></li>)}</ul></>
         ) : null}{!one && <a class="hb-btn hb-btn--primary" href="#pieces" data-jump="top">{jump}</a>}
         {story.map((s, i) => <p class={i === 0 ? 'hb-lede' : ''} style={i ? 'color:var(--ink-2);max-width:36em' : ''}>{s}</p>)}
         {pl.facts.length > 0 && <dl style="display:flex;flex-wrap:wrap;gap:12px 28px;margin:22px 0 0">
@@ -160,6 +162,8 @@ const jsonld = [{
   .hb-peek1__go { font-weight: 700; color: var(--brick); }
   .hb-peek1:hover .hb-peek1__go { text-decoration: underline; text-underline-offset: 3px; }
   .hb-peek { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 500px; margin: 14px 0 0; padding: 0; }
+  .hb-peek__label { margin: 14px 0 0; font-size: 14.5px; font-weight: 650; color: var(--ink-2); }
+  .hb-peek__label + .hb-peek { margin-top: 6px; }
   .hb-peek a { display: block; border-radius: 10px; overflow: hidden; background: var(--tile); border: 1px solid var(--tile-line); }
   .hb-peek :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
 </style>
