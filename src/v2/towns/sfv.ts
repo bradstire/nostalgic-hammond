@@ -245,6 +245,7 @@ const PLACES: Place[] = [
       'For the under-21 crowd there was the Sugar Shack, 12458 Magnolia, "L.A.\'s most popular teenage night club" in the 1970s: dancing, games, snacks and a light show. Up in the Santa Susana Pass, just over the county line, the Pass Club dealt cards under four suit panels.',
       // [sources read 2026-12-16] they differ on the opening (1949 in four, March 10, 1951 in Toluca Lake Magazine) and on the year the Thomas brothers bought it
       'The best known of them all was country. The Palomino Club, 6907 Lankershim Blvd. in North Hollywood, was started by the bandleader Hank Penny around 1949 and run for decades by two brothers from Indiana, Tommy and Billy Thomas. Johnny Cash, Willie Nelson, Emmylou Harris and Jerry Lee Lewis played it, a young Linda Ronstadt sang on its Thursday talent nights, and Clint Eastwood filmed "Every Which Way but Loose" there. It closed in 1995 and is not open as a club today: the building became a banquet hall, and the neon sign is at the Valley Relics Museum. We do not make a Palomino shirt.',
+      'Its ads in CSUN\'s Daily Sundial in November 1975 give the week: the house band, Jerry Inman & Palomino Rider, played nightly; Monday was singles night with all-you-can-eat prime rib, and Thursday was talent night with a $100 first prize. B.J. Thomas played Nov. 20 and 21 and Don Williams Nov. 22, with the Palomino Queen of the Year beauty contest on the 19th.',
       'The signs, matchbook and coupon art are traced from the originals; only lines too small to trace are re-set.',
     ],
     facts: [
@@ -259,6 +260,8 @@ const PLACES: Place[] = [
       { label: 'Mary Mallory, "Hollywood Heights – Studio City Nightlife," L.A. Daily Mirror (June 14, 2021): Sasch at 11345 Ventura Blvd.', url: 'https://ladailymirror.com/2021/06/14/mary-mallory-hollywood-heights-studio-city-nightlife-3/' },
       { label: 'Queer Maps: The Sugar Shack, 12458 Magnolia, 1975 to 1978', url: 'https://queermaps.org/place/sugarshack' },
       { label: 'Valley Times photo article, Oct. 14, 1963 (Los Angeles Public Library): the Pass Club and its suit panels', url: 'https://calisphere.org/item/73bd32bb39376c0d356622bfe63e74ed/' },
+      { label: 'Daily Sundial (CSUN), Nov. 7, 1975: Palomino ad, 6907 Lankershim, North Hollywood', url: 'https://digital-collections.csun.edu/digital/collection/Sundial/id/15817' },
+      { label: 'Daily Sundial (CSUN), Nov. 14, 1975: Palomino ad, the same week', url: 'https://digital-collections.csun.edu/digital/collection/Sundial/id/12003' },
       { label: 'PBS SoCal, "The Palomino Club: North Hollywood\'s Grand Ole Opry West" (Feb. 28, 2014)', url: 'https://pbssocal.org/history-society/the-palomino-club-north-hollywoods-grand-ole-opry-west' },
       { label: 'Los Angeles magazine, "The Palomino: An Oral History" (June 18, 2014)', url: 'https://lamag.com/news/the-palomino-an-oral-history-2' },
       { label: 'Mary Mallory, "The Palomino Club," Toluca Lake Magazine (May 28, 2025): the 1951 opening date and the sign', url: 'https://tolucalake.com/2025/05/the-palomino-club' },
@@ -910,6 +913,7 @@ const NAMES: Place[] = [
     story: [
       'Sasch was a nightclub at 11345 Ventura Blvd. in Studio City.',
       'The building had been a nightclub since at least the 1940s, Mary Mallory writes: Grace Hayes Lodge, then Larry Potter\'s Supper Club in the 1950s, Bob Eubanks\'s Cinnamon Cinder, where the Beatles gave a press conference on Aug. 23, 1964, the Magic Mushroom, Dick Clark\'s country club the V.I.S. Club from March 1969, and a rock club called Point After.',
+      'CSUN\'s Daily Sundial dates the Cinnamon Cinder there. Its ads ran from October 1962, "Bob Eubank\'s Cinnamon Cinder, 11345 Ventura Blvd., Studio City," through spring 1963, when they added "When in Houston visit the Cinnamon Cinder." In May 1967 the ad read "W.C. Fields Band now playing at the Cinnamon Cinder," with Lyme & Cybill in person that Friday, singing their hit "Follow Me"; the phone was 877-9971.',
       'By the 1980s it was called Sasch and played rock \'n\' roll and rock videos. A listing she reproduces, for Feb. 22, 1987, has Curves, Rhythm Tramps and Talkin With Roscoe on the bill.',
       'Sometime after 2000 it became Platinum Live, which closed the year before her article of June 2021.',
       'Music Connection, the Los Angeles musicians\' magazine, shows Sasch booking bands by spring 1986: its issue of May 12–25, 1986 reviews a set there by Tomorrow\'s Game. Its Live Action Chart, which printed the three top-drawing acts at a rotating list of clubs as reported by each club\'s booker, carried Sasch, Studio City, in the issues of Nov. 10–23, 1986, Feb. 23–Mar. 8, 1987 and May 4–17, 1987; the February issue also lists Rhythm Tramps and Talkin\' With Roscoe at Sasch on the 24th.',
@@ -920,9 +924,14 @@ const NAMES: Place[] = [
     facts: [
       { k: 'Address', v: '11345 Ventura Blvd., Studio City' },
       { k: 'Name in use', v: '1980s; in Music Connection 1986–1988' },
+      { k: 'Cinnamon Cinder', v: 'In Daily Sundial ads 1962–1967' },
     ],
     sources: [
       { label: 'Mary Mallory, "Hollywood Heights – Studio City Nightlife," L.A. Daily Mirror (June 14, 2021)', url: 'https://ladailymirror.com/2021/06/14/mary-mallory-hollywood-heights-studio-city-nightlife-3/' },
+      { label: 'Daily Sundial (CSUN), Oct. 12, 1962: Bob Eubank\'s Cinnamon Cinder ad, 11345 Ventura Blvd., Studio City', url: 'https://digital-collections.csun.edu/digital/collection/Sundial/id/1296' },
+      { label: 'Daily Sundial (CSUN), Mar. 1, 1963: Cinnamon Cinder ad, "When in Houston visit the Cinnamon Cinder"', url: 'https://digital-collections.csun.edu/digital/collection/Sundial/id/1686' },
+      { label: 'Daily Sundial (CSUN), May 3, 1967: Cinnamon Cinder ad, W.C. Fields Band, Lyme & Cybill', url: 'https://digital-collections.csun.edu/digital/collection/Sundial/id/4327' },
+      { label: 'Daily Sundial (CSUN), May 5, 1967: the same ad', url: 'https://digital-collections.csun.edu/digital/collection/Sundial/id/5368' },
       { label: 'Music Connection, May 12–25, 1986 (review: Tomorrow\'s Game at Sasch)', url: 'https://www.worldradiohistory.com/Archive-All-Music/Music-Connection/80/1986-Vol-10/Music-Connection-Volume-10-05-12.pdf' },
       { label: 'Music Connection, Nov. 10–23, 1986 (Live Action Chart)', url: 'https://www.worldradiohistory.com/Archive-All-Music/Music-Connection/80/1987-Vol-11/Music-Connection-Volume-10-11-10.pdf' },
       { label: 'Music Connection, Feb. 23–Mar. 8, 1987 (Live Action Chart; shows)', url: 'https://www.worldradiohistory.com/Archive-All-Music/Music-Connection/80/1987-Vol-11/Music-Connection-1987-02-23.pdf' },
