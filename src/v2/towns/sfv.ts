@@ -498,15 +498,23 @@ const NAMES: Place[] = [
       'Valley Plaza opened at Laurel Canyon and Victory boulevards in North Hollywood on August 12, 1951. The idea was developer Bob Symonds\'s, going back to 1942: a shopping center built for people arriving by car, with parking for 4,000. Sears opened that September, and J. C. Penney added a two-level store in February 1959.',
       'By 1956 the Valley Times was reporting it as the largest shopping center on the West Coast and the third largest in the country. In 1960 the Los Angeles Federal Savings and Loan tower, now called the Valley Plaza Tower, was finished; it was the tallest building in the Valley when it opened.',
       'Newer malls drew shoppers away, and the 1994 Northridge earthquake hurt it further. Sears closed in 2019. In August 2025 the city declared six empty buildings a public nuisance, and demolition began on October 29, 2025.',
+      // [Q473, read 2026-12-30] CSUN Daily Sundial ads, page by page; each address in 2+ issues
+      'Ads in CSUN\'s Daily Sundial name some of its shops and their addresses. In the fall of 1961 the Embassy Campus Shop, with Continental and Ivy styles for young men, gave its Valley Plaza store as 6444 Bellingham, behind Sears (four ads, Sept. 22 to Oct. 3), and a men\'s shop advertised from 6551 Laurel Canyon Blvd. “in Valley Plaza,” open Monday and Friday from noon to nine (Oct. 17 and 31). In December 1966 a beauty-supply classified placed its shop in Valley Plaza across from Van de Kamp\'s, and in May 1968 Luau Resort Wear advertised from 6209 Laurel Canyon Blvd., opposite the May Co. (three ads, May 10 to 24).',
       'Our tee is redrawn from a photo of the Valley Plaza pole sign: the stepped panel, the double border and the tall channel letters.',
     ],
     facts: [
       { k: 'Opened', v: 'Aug. 12, 1951' },
       { k: 'Corner', v: 'Laurel Canyon & Victory, North Hollywood' },
+      { k: 'In 1960s ads', v: 'Sears, Van de Kamp\'s, May Co.' },
       { k: 'Demolition began', v: 'Oct. 29, 2025' },
     ],
     sources: [
       { label: 'Wikipedia: Valley Plaza', url: 'https://en.wikipedia.org/wiki/Valley_Plaza' },
+      { label: 'Daily Sundial (CSUN), Sept. 22, 1961, p. 2: Embassy Campus Shop ad, 6444 Bellingham, behind Sears', url: 'https://digital-collections.csun.edu/digital/collection/Sundial/id/1008' },
+      { label: 'Daily Sundial (CSUN), Oct. 3, 1961, p. 6: Embassy Campus Shop ad (also Sept. 26 and 29)', url: 'https://digital-collections.csun.edu/digital/collection/Sundial/id/904' },
+      { label: 'Daily Sundial (CSUN), Oct. 17, 1961, p. 4: men\'s shop ad, 6551 Laurel Canyon Blvd., in Valley Plaza (also Oct. 31)', url: 'https://digital-collections.csun.edu/digital/collection/Sundial/id/625' },
+      { label: 'Daily Sundial (CSUN), Dec. 6, 1966, p. 7: classified, Valley Plaza across from Van de Kamp\'s (also Dec. 16)', url: 'https://digital-collections.csun.edu/digital/collection/Sundial/id/3855' },
+      { label: 'Daily Sundial (CSUN), May 17, 1968, p. 11: Luau Resort Wear ad, 6209 Laurel Canyon Blvd., opp. May Co. (also May 10 and 24)', url: 'https://digital-collections.csun.edu/digital/collection/Sundial/id/5825' },
     ],
     prefixes: ['valley-plaza'],
     parent: 'shopping',
