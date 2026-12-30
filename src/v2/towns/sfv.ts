@@ -246,6 +246,7 @@ const PLACES: Place[] = [
       // [sources read 2026-12-16] they differ on the opening (1949 in four, March 10, 1951 in Toluca Lake Magazine) and on the year the Thomas brothers bought it
       'The best known of them all was country. The Palomino Club, 6907 Lankershim Blvd. in North Hollywood, was started by the bandleader Hank Penny around 1949 and run for decades by two brothers from Indiana, Tommy and Billy Thomas. Johnny Cash, Willie Nelson, Emmylou Harris and Jerry Lee Lewis played it, a young Linda Ronstadt sang on its Thursday talent nights, and Clint Eastwood filmed "Every Which Way but Loose" there. It closed in 1995 and is not open as a club today: the building became a banquet hall, and the neon sign is at the Valley Relics Museum. We do not make a Palomino shirt.',
       'Its ads in CSUN\'s Daily Sundial in November 1975 give the week: the house band, Jerry Inman & Palomino Rider, played nightly; Monday was singles night with all-you-can-eat prime rib, and Thursday was talent night with a $100 first prize. B.J. Thomas played Nov. 20 and 21 and Don Williams Nov. 22, with the Palomino Queen of the Year beauty contest on the 19th.',
+      'The October 1975 ads, the same bill in two to three issues, give the month before: Billy Thunderkloud & the Chieftones with Lamar Morris and the Morris Code Oct. 9 and 10, the Hangers on the 11th, Hank Thompson & the Brazos Valley Boys Oct. 17 and 18, Tom T. Hall & the Storytellers Oct. 21 and 22, Phil Everly Oct. 24 and 25, and T.G. Sheppard with Jerry Naylor on Halloween. Tuesday nights all drinks were 75 cents, and the Monday prime rib was $3.50.',
       'The signs, matchbook and coupon art are traced from the originals; only lines too small to trace are re-set.',
     ],
     facts: [
@@ -262,6 +263,10 @@ const PLACES: Place[] = [
       { label: 'Valley Times photo article, Oct. 14, 1963 (Los Angeles Public Library): the Pass Club and its suit panels', url: 'https://calisphere.org/item/73bd32bb39376c0d356622bfe63e74ed/' },
       { label: 'Daily Sundial (CSUN), Nov. 7, 1975: Palomino ad, 6907 Lankershim, North Hollywood', url: 'https://digital-collections.csun.edu/digital/collection/Sundial/id/15817' },
       { label: 'Daily Sundial (CSUN), Nov. 14, 1975: Palomino ad, the same week', url: 'https://digital-collections.csun.edu/digital/collection/Sundial/id/12003' },
+      { label: 'Daily Sundial (CSUN), Oct. 3, 1975: Palomino ad, the October bill', url: 'https://digital-collections.csun.edu/digital/collection/Sundial/id/16622' },
+      { label: 'Daily Sundial (CSUN), Oct. 10, 1975: Palomino ad, the same bill', url: 'https://digital-collections.csun.edu/digital/collection/Sundial/id/13434' },
+      { label: 'Daily Sundial (CSUN), Oct. 17, 1975: Palomino ad, Hank Thompson to T.G. Sheppard', url: 'https://digital-collections.csun.edu/digital/collection/Sundial/id/12094' },
+      { label: 'Daily Sundial (CSUN), Oct. 31, 1975: Palomino ad, T.G. Sheppard and Jerry Naylor, Oct. 31', url: 'https://digital-collections.csun.edu/digital/collection/Sundial/id/13712' },
       { label: 'PBS SoCal, "The Palomino Club: North Hollywood\'s Grand Ole Opry West" (Feb. 28, 2014)', url: 'https://pbssocal.org/history-society/the-palomino-club-north-hollywoods-grand-ole-opry-west' },
       { label: 'Los Angeles magazine, "The Palomino: An Oral History" (June 18, 2014)', url: 'https://lamag.com/news/the-palomino-an-oral-history-2' },
       { label: 'Mary Mallory, "The Palomino Club," Toluca Lake Magazine (May 28, 2025): the 1951 opening date and the sign', url: 'https://tolucalake.com/2025/05/the-palomino-club' },
