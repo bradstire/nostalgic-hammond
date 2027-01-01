@@ -11,6 +11,11 @@ const CITY: Record<string, string> = {
   'moby-disc-records-tee': 'Van Nuys & Sherman Oaks',
   // HM toggery tee, GSC 28 days to Dec 22: 8 impressions pos 16.6, queries "the toggery", "the toggery monroe la" (another shop) (Q378)
   'toggery-shop-logo-tee': 'Hammond, LA', 'toggery-shop-hat': 'Hammond, LA',
+  // GSC 28 days to Dec 31 (Q517): HM product pages at pos 6.6–9.1 with 0 clicks (Casa 0/7, Cave Tangi hat 0/6, black 0/5, white 0/2,
+  // Joy 0/5, Didi-Wa 0/1); their place pages' titles all say "Hammond, LA"; HB Britches tee 0/5 pos 7.0 (page: Hattiesburg)
+  'casa-de-fresa-hotel-front-back-tee': 'Hammond, LA', 'cave-tangi-dad-hat-khaki': 'Hammond, LA', 'cave-tangi-tee-black': 'Hammond, LA',
+  'cave-tangi-tee-white': 'Hammond, LA', 'joy-drive-in-courtesy-pass-tee': 'Hammond, LA', 'didi-wa-restaurant-sign-tee': 'Hammond, LA',
+  'mississippi-britches-tee': 'Hattiesburg, MS',
 };
 // Whole titles for tees people look for by kind ("drag strip t shirts", "old drag racing t shirts", "san fernando drag strip",
 // read 2026-12-15): the design's own words first, then what it is. The shirts are new; nothing here calls them vintage.
