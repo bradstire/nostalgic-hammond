@@ -24,6 +24,8 @@ const FULL: Record<string, string> = {
   // "Department Store" and "Hardware Store"; both descriptions come from the place pages (GEMCO: membership department store;
   // Builders Emporium: the Van Nuys hardware store that became a chain)
   'gemco-membership-card-tee': 'GEMCO Department Store Membership Card T-Shirt',
+  // GSC 28 days to Dec 31 (Q513): tee 0 / 4 pos 7.8, queries hidden; the White Front page title says "Discount Department Store" (Q316)
+  'white-front-canoga-park-tee': 'White Front Discount Department Store T-Shirt, Canoga Park',
   'builders-emporium-van-nuys-tee': 'Builders Emporium Hardware Store T-Shirt, Van Nuys',
   'albert-speeds-restaurant-sign-tee': 'Albert Speed\'s Restaurant Sign T-Shirt, White, Hattiesburg',
 };
