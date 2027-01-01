@@ -7,7 +7,8 @@ const CITY: Record<string, string> = {
   'mikes-pizza-menu-tee': 'Panorama City', 'rustys-hacienda-tee': 'North Hollywood', 'phils-diner-tee': 'North Hollywood',
   'the-sugar-shack-tee': 'North Hollywood', 'the-jolly-roger-menu-tee': 'Sherman Oaks', 'valley-plaza-sign-tee': 'North Hollywood',
   'valley-music-theatre-tee': 'Woodland Hills', 'june-ellens-donuts-tee': 'Van Nuys Blvd.', 'the-pass-club-tee': 'Santa Susana Pass',
-  'moby-disc-records-tee': 'San Fernando Valley',
+  // GSC 28 days to Dec 31 (Q516): tee 0 / 11 pos 21.5 while /places/moby-disc/ ("Van Nuys, Sherman Oaks & Canoga Park") sold #1005
+  'moby-disc-records-tee': 'Van Nuys & Sherman Oaks',
   // HM toggery tee, GSC 28 days to Dec 22: 8 impressions pos 16.6, queries "the toggery", "the toggery monroe la" (another shop) (Q378)
   'toggery-shop-logo-tee': 'Hammond, LA', 'toggery-shop-hat': 'Hammond, LA',
 };
