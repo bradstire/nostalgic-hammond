@@ -19,6 +19,8 @@ const CITY: Record<string, string> = {
   // GSC 28 days to Dec 31 (Q523): Camelot hat 0/2 pos 5.0, tri-stripe 0/1 5.0; the brand suffix is their only town word, and the
   // Camelot page title says "Cloverleaf Mall, Hattiesburg"
   'camelot-music-hat': 'Hattiesburg, MS', 'camelot-music-hat-dark': 'Hattiesburg, MS', 'camelot-music-tri-stripe-tee': 'Hattiesburg, MS',
+  // GSC 28 days to Jan 1 (Q527): Rainbow Bag tee 0/6 pos 16.2, no town in its title; socks 0 impressions (left as is)
+  'camelot-music-1974-bag-tee': 'Hattiesburg, MS',
 };
 // Whole titles for tees people look for by kind ("drag strip t shirts", "old drag racing t shirts", "san fernando drag strip",
 // read 2026-12-15): the design's own words first, then what it is. The shirts are new; nothing here calls them vintage.
