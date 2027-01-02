@@ -987,7 +987,7 @@ const NAMES: Place[] = [
   {
     slug: 'moby-disc',
     name: 'Moby Disc',
-    seoTitle: 'Moby Disc Records: Van Nuys, Sherman Oaks & Canoga Park',
+    seoTitle: 'Moby Disc Records: Record Stores in Van Nuys & Sherman Oaks',
     seoDescription: 'Moby Disc Records: 14626 Victory Blvd., Van Nuys (open by 1973), 14410 Ventura Blvd., Sherman Oaks, Canoga Park, and the sale in 2000 that ended it.',
     short: 'Moby Disc',
     era: 'Closed early 2000s',
